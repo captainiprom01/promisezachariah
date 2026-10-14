@@ -1,0 +1,5 @@
+{
+  "name": "promise-portfolio",
+  "private": true,
+  "engines": { "node": ">=18" }
+}
