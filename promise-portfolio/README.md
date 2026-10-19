@@ -15,6 +15,12 @@ It emails you through Resend (free tier, https://resend.com). In Vercel -> Proje
 - `RECAPTCHA_SECRET` (optional) — also paste the *site* key into `RECAPTCHA_SITE_KEY` in build.py / the form markup.
 Redeploy after adding variables. Test locally with `npx vercel dev`.
 
+## Music player (api/music.js + js/music.js)
+Bottom-left player: Mix (alternates ~90s of trending hits and ~90s of lo-fi), Trending, or Lo-fi. Visitors can skip, go back,
+switch source and change volume. It plays official 30-second Apple Music previews (no API key needed). The Vercel function
+caches for 1 hour, so the lists refresh hourly (the lo-fi search term also changes every hour); open tabs re-fetch hourly too.
+Browsers block sound until a visitor taps play, so it can never autoplay. The single-file artifact preview does not include it.
+
 ## Deploy (Vercel)
 Import the folder / run `vercel` — no build step, output directory is the root.
 
