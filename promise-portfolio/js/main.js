@@ -12,7 +12,7 @@
     if (!reduce && !sessionStorage.getItem('pz-boot')) {
       sessionStorage.setItem('pz-boot', '1');
       var b = document.createElement('div'); b.id = 'boot'; b.innerHTML = '<div class="boot-box"><img class="boot-logo" src="assets/logo-mark.png" alt=""><div class="boot-text"></div></div>'; document.body.appendChild(b);
-      var lines = ['$ booting portfolio…', '$ loading 9 works… ok', '$ waking up the bot… ok', '$ ready.'], li = 0, out = b.querySelector('.boot-text');
+      var lines = ['$ booting portfolio…', '$ loading 11 works… ok', '$ waking up the bot… ok', '$ ready.'], li = 0, out = b.querySelector('.boot-text');
       var iv = setInterval(function () {
         out.textContent += (li ? '\n' : '') + lines[li++];
         if (li >= lines.length) { clearInterval(iv); setTimeout(function () { b.classList.add('out'); setTimeout(function () { b.remove(); }, 600); }, 350); }
@@ -180,14 +180,17 @@
   var W = []; try { W = JSON.parse($('#works-data').textContent); } catch (err) { W = []; }
   var modal = $('#modal'), lastFocus = null;
   var gal = { set: 'web', i: 0 };
+  function gSets(w) { return ['web', 'mobile'].filter(function (k) { return w.gallery[k] && w.gallery[k].length; }); }
   function galHtml(w) {
-    var list = w.gallery[gal.set], it = list[gal.i];
-    return '<div class="m-gal"><div class="m-gal-tabs"><button class="m-tab' + (gal.set === 'web' ? ' on' : '') + '" data-set="web">Desktop · ' + w.gallery.web.length + '</button><button class="m-tab' + (gal.set === 'mobile' ? ' on' : '') + '" data-set="mobile">Mobile · ' + w.gallery.mobile.length + '</button></div>' +
+    var sets = gSets(w); if (sets.indexOf(gal.set) < 0) { gal.set = sets[0]; gal.i = 0; }
+    var list = w.gallery[gal.set], it = list[gal.i], lab = { web: 'Desktop', mobile: 'Mobile' };
+    var tabs = sets.length > 1 ? '<div class="m-gal-tabs">' + sets.map(function (k) { return '<button class="m-tab' + (gal.set === k ? ' on' : '') + '" data-set="' + k + '">' + lab[k] + ' · ' + w.gallery[k].length + '</button>'; }).join('') + '</div>' : '';
+    return '<div class="m-gal">' + tabs +
       '<div class="m-gal-stage" data-set="' + gal.set + '"><img src="' + esc(it.src) + '" alt="' + esc(w.title + ' — ' + it.title) + '"></div>' +
       '<div class="m-gal-bar"><button class="m-nav" data-d="-1" aria-label="Previous screen">‹</button><div class="m-gal-cap"><b>' + (gal.i + 1) + ' / ' + list.length + ' · ' + esc(it.title) + '</b>' + esc(it.desc) + '</div><button class="m-nav" data-d="1" aria-label="Next screen">›</button></div></div>';
   }
   function curWork() { return W.filter(function (x) { return x.id === modal.dataset.id; })[0]; }
-  function galStep(d) { var w = curWork(); if (!w || !w.gallery || !$('.m-gal', modal)) return; var n = w.gallery[gal.set].length; gal.i = (gal.i + d + n) % n; $('.m-media', modal).innerHTML = galHtml(w); }
+  function galStep(d) { var w = curWork(); if (!w || !w.gallery || !$('.m-gal', modal)) return; if (!w.gallery[gal.set]) return; var n = w.gallery[gal.set].length; gal.i = (gal.i + d + n) % n; $('.m-media', modal).innerHTML = galHtml(w); }
   function mediaHtml(w) {
     if (w.gallery) return galHtml(w);
     return w.img ? '<img src="' + esc(w.img) + '" alt="' + esc(w.title) + ' screenshot">'
