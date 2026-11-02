@@ -32,7 +32,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav id="siteNav" aria-label="Main"><div class="nav-inner"><a class="bot-logo" href="index.html" aria-label="Promise Captain Zachariah — home"><canvas id="bot" width="56" height="56" aria-hidden="true"></canvas><span class="bot-fallback">PZ</span></a><ul class="nav-links" id="navLinks"><li><a href="index.html">Home</a></li><li><a href="about.html" class="active" aria-current="page">About</a></li><li><a href="services.html">Services</a></li><li><a href="projects.html">Works</a></li><li><a href="contact.html">Contact</a></li></ul><div class="nav-cta"><div class="swatches" role="group" aria-label="Accent colour"><button class="sw" data-c="#f5b94a" style="--c:#f5b94a" aria-label="Accent colour amber"></button><button class="sw" data-c="#ff7a6b" style="--c:#ff7a6b" aria-label="Accent colour coral"></button><button class="sw" data-c="#34d399" style="--c:#34d399" aria-label="Accent colour mint"></button><button class="sw" data-c="#7dd3fc" style="--c:#7dd3fc" aria-label="Accent colour sky"></button></div><button class="kbd-btn" id="cmdkBtn" aria-label="Open command menu">Ctrl K</button><a class="btn-ghost nav-resume" href="assets/resume.pdf" download="Promise-Captain-Zachariah-CV.pdf" data-resume>Resume</a><button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button></div></div></nav>
+<nav id="siteNav" aria-label="Main"><div class="nav-inner"><a class="bot-logo" href="index.html" aria-label="Promise Captain Zachariah — home"><canvas id="bot" width="56" height="56" aria-hidden="true"></canvas><span class="bot-fallback">PZ</span></a><ul class="nav-links" id="navLinks"><li><a href="index.html">Home</a></li><li><a href="about.html" class="active" aria-current="page">About</a></li><li><a href="services.html">Services</a></li><li><a href="projects.html">Works</a></li><li><a href="contact.html">Contact</a></li><li class="only-mobile"><a href="#terminal" data-term>Terminal</a></li></ul><div class="nav-cta"><div class="swatches" role="group" aria-label="Accent colour"><button class="sw" data-c="#f5b94a" style="--c:#f5b94a" aria-label="Accent colour amber"></button><button class="sw" data-c="#ff7a6b" style="--c:#ff7a6b" aria-label="Accent colour coral"></button><button class="sw" data-c="#34d399" style="--c:#34d399" aria-label="Accent colour mint"></button><button class="sw" data-c="#7dd3fc" style="--c:#7dd3fc" aria-label="Accent colour sky"></button></div><button class="kbd-btn" id="termBtn" aria-label="Open developer terminal">›_</button><button class="kbd-btn" id="cmdkBtn" aria-label="Open command menu">Ctrl K</button><a class="btn-ghost nav-resume" href="assets/resume.pdf" download="Promise-Captain-Zachariah-CV.pdf" data-resume>Resume</a><button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button></div></div></nav>
 <main id="main"><header class="page-hero" data-tour="Intro"><div class="wrap"><div class="eyebrow hero-enter d1">About</div><h1 class="hero-enter d2">Design that thinks like an engineer.</h1><p class="hero-enter d3">Who I am, what I work with, and how a project goes from sketch to shipped.</p></div></header><section id="about" data-tour="About">
   <div class="wrap">
     <div class="about-grid reveal">
@@ -49,7 +49,13 @@
       </div>
     </div>
   </div>
-</section><section id="skills" data-tour="Toolkit">
+</section>
+<section id="constellation" data-tour="Constellation"><div class="wrap">
+  <div class="eyebrow reveal">Skills constellation</div><h2 class="reveal">Explore what I work with.</h2>
+  <p class="section-intro reveal">Seven skill areas, connected to the projects they appear in. Select an area to see its tools, how I use it and the related work.</p>
+  <div class="const reveal"><div class="const-stage"><noscript>Skill areas: software development, UI/UX design, AI, cybersecurity, networking, graphic design, photography and cinematography.</noscript></div><div class="const-panel" tabindex="-1" aria-live="polite"></div></div>
+</div></section>
+<section id="skills" data-tour="Toolkit">
   <div class="wrap">
     <div class="eyebrow reveal">Toolkit</div>
     <h2 class="reveal">What I build and design with.</h2>
@@ -135,6 +141,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="js/bot.js"></script>
 <script src="js/main.js"></script>
+<script src="js/hero3d.js"></script>
+<script src="js/experience.js"></script>
 <script src="js/music.js"></script>
 </body>
 </html>

@@ -123,7 +123,7 @@
   function afterSwap() {
     untilt(); mag = null; hpImg = null;
     setMenu(false);
-    watch(); watchCounts(); buildTour(); onScroll();
+    watch(); watchCounts(); buildTour(); onScroll(); if (window.pzExp) window.pzExp.init();
   }
   window.addEventListener('popstate', function () { if (!bundle && location.pathname !== curPath) go(location.href, false); });
 
@@ -136,7 +136,7 @@
     document.title = cur.dataset.title; document.body.classList.remove('leaving');
     $$('.nav-links a').forEach(function (a) { var on = a.getAttribute('href') === '#/' + cur.dataset.view; a.classList.toggle('active', on); });
     window.scrollTo(0, 0); cur.style.animation = 'none'; void cur.offsetWidth; cur.style.animation = '';
-    watch(cur); buildTour(); onScroll();
+    watch(cur); buildTour(); onScroll(); if (window.pzExp) window.pzExp.init();
   }
   window.addEventListener('hashchange', route);
 
@@ -319,6 +319,7 @@
     var mail = $('.foot-links a[href^="mailto:"]');
     if (mail) it.push({ t: 'Copy email address', k: 'Action', run: function () { copy(mail.getAttribute('href').slice(7)); } });
     $$('.foot-links a[target]').forEach(function (a) { it.push({ t: 'Open ' + a.textContent, k: 'Link', run: function () { window.open(a.href, '_blank', 'noopener'); } }); });
+    if (window.pzExp) it.push({ t: 'Open developer terminal', k: 'Action', run: window.pzExp.openTerminal });
     if (window.pzMusic) { it.push({ t: 'Play / pause music', k: 'Music', run: window.pzMusic.toggle }); it.push({ t: 'Next song', k: 'Music', run: window.pzMusic.next }); }
     it.push({ t: 'View resume', k: 'Action', run: function () { var r = $('a[data-resume]'); if (r) r.click(); } });
     return it;
@@ -367,6 +368,7 @@
     if (p > 0.96 && !said.end) { said.end = 1; say('That’s the end — say hello on the Contact page!'); }
   }, { passive: true });
 
+  window.pzOpenWork = openModal; window.pzW = function () { return W; }; window.pzToast = toast;
   if (bundle) route(); else buildTour();
   onScroll();
 })();
