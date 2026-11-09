@@ -262,7 +262,7 @@ app.post('/api/enquiries', rateLimit({ windowMs: 60 * 60 * 1000, max: 8 }), same
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: new URLSearchParams({ secret: process.env.RECAPTCHA_SECRET, response: String(b.token || '') }),
       }).then((r) => r.json());
-      if (!v.success) return res.status(400).json({ ok: false, errors: { form: 'Please complete the "I\'m not a robot" check.' } });
+      if (!v.success) return res.status(400).json({ ok: false, errors: { form: 'The spam check could not be completed. Please refresh the page and try again.' } });
     } catch {
       return res.status(502).json({ ok: false, errors: { form: 'Could not verify the captcha. Please try again.' } });
     }
