@@ -1,0 +1,581 @@
+{
+  "profile": {
+    "name": "Promise Captain Zachariah",
+    "shortName": "Promise Captain Zachariah",
+    "role": "Full-Stack Developer · UI/UX Designer · Creative Technologist",
+    "tagline": "I design how a product looks and feels, then build the parts that make it work.",
+    "location": "Abuja, Nigeria",
+    "availability": "I'm open to entry-level roles, internships and freelance projects, and I work remotely from Abuja.",
+    "email": "promisecaptainzachariah@gmail.com",
+    "whatsapp": "https://wa.me/2349067796989",
+    "github": "https://github.com/captainiprom01",
+    "linkedin": "https://linkedin.com/in/promise-captain-zachariah",
+    "resume": "assets/resume.pdf",
+    "portfolioUrl": "https://promisezachariah.vercel.app/",
+    "intro": "I work where design and engineering meet. Most projects start as a problem someone describes to me: I map out the flows, sketch the interface, then build the front end, back end and database. What ships is what was designed.",
+    "philosophy": "Good design disappears into function. Good code disappears into experience.",
+    "strengths": [
+      "Systems thinking across design and code",
+      "Interface design grounded in how the product works",
+      "Full-stack delivery from schema to screen",
+      "Fast, deliberate learning of new tools"
+    ],
+    "interests": [
+      "AI-assisted product workflows",
+      "IoT and physical systems",
+      "Fintech clarity",
+      "Security and networking fundamentals",
+      "Photography and cinematography"
+    ],
+    "ambitions": [
+      "Build products that solve real Nigerian problems",
+      "Grow deeper into application and mobile development",
+      "Keep developing security and networking practice"
+    ]
+  },
+  "stats": [
+    { "value": 11, "label": "Projects built" },
+    { "value": 10, "label": "Disciplines" },
+    { "value": 7, "label": "Skill areas" }
+  ],
+  "timeline": [
+    {
+      "period": "Foundation",
+      "title": "Self-taught design and code",
+      "body": "Started with graphics and interface design, then moved into front-end development — learning by rebuilding real interfaces and shipping them.",
+      "tags": ["Figma", "Adobe XD", "HTML/CSS/JS"]
+    },
+    {
+      "period": "Practice",
+      "title": "UI/UX for real products",
+      "body": "Designed dashboards, storefronts, banking flows and transport systems — each one starting from a practical problem rather than a visual trend.",
+      "tags": ["Dashboards", "Fintech", "E-commerce"]
+    },
+    {
+      "period": "Build",
+      "title": "From mockup to full-stack",
+      "body": "Moved from handing off designs to building them: React and Next.js front ends connected to Node.js APIs and PostgreSQL/MongoDB databases.",
+      "tags": ["React", "Next.js", "Node.js", "Databases"]
+    },
+    {
+      "period": "Now",
+      "title": "Shipping and widening the stack",
+      "body": "KinvoHub is live, more projects are in development, and I am deepening app development, cybersecurity and networking while working with AI-assisted workflows.",
+      "tags": ["KinvoHub", "AI workflows", "Security"]
+    }
+  ],
+  "skills": [
+    {
+      "id": "dev",
+      "name": "Software Development",
+      "short": "Software",
+      "tools": ["HTML5", "CSS3", "JavaScript", "React", "Next.js", "Node.js", "Express", "REST APIs", "PostgreSQL", "MongoDB", "Git & GitHub"],
+      "projects": ["kinvohub", "duka", "pos", "school"],
+      "description": "Front-end and back-end web development: responsive interfaces connected to APIs and databases, then deployed.",
+      "application": "Building full-stack web apps, connecting interfaces to back-end services, and deploying them on Render, Vercel and Railway.",
+      "note": "App development is still in progress."
+    },
+    {
+      "id": "design",
+      "name": "UI/UX & Product Design",
+      "short": "UI/UX",
+      "tools": ["Figma", "Adobe XD", "Wireframing", "UI design", "Responsive layouts", "Design systems", "Prototyping"],
+      "projects": ["seepoint", "trustpay", "chopnow", "easytp", "smarttank", "solemn", "lawfirm", "school", "kinvohub"],
+      "description": "Designing web and mobile interfaces from wireframes to responsive, prototyped screens.",
+      "application": "Turning product ideas into interface designs in Figma and carrying them through to working front ends."
+    },
+    {
+      "id": "ai",
+      "name": "AI & Emerging Technologies",
+      "short": "AI",
+      "tools": ["Prompt engineering", "AI-assisted coding", "AI API integration", "Code review & refinement", "Figma AI"],
+      "projects": ["lawfirm", "solemn"],
+      "description": "Using AI tools to accelerate design and development, then checking and refining the output for correctness and quality.",
+      "application": "Structured prompts for design, coding and prototyping, and iterating on AI-generated code and interfaces."
+    },
+    {
+      "id": "security",
+      "name": "Cybersecurity",
+      "short": "Security",
+      "status": "In progress",
+      "tools": ["Security fundamentals", "Threat awareness", "Secure configuration"],
+      "projects": [],
+      "description": "Foundational security practice, with structured learning still in progress.",
+      "application": "Applying secure defaults and basic threat awareness while building and deploying."
+    },
+    {
+      "id": "network",
+      "name": "Networking & Infrastructure",
+      "short": "Networking",
+      "status": "In progress",
+      "tools": ["IP addressing", "Router configuration", "Network troubleshooting", "CCTV installation", "Camera configuration", "Deployment & hosting"],
+      "projects": ["smarttank", "kinvohub"],
+      "description": "Hands-on networking and CCTV work from industrial training, plus deploying and troubleshooting hosted applications.",
+      "application": "Setting up routers and IP addressing, installing and configuring CCTV cameras, and fixing hosting and configuration issues."
+    },
+    {
+      "id": "graphic",
+      "name": "Branding & Graphic Design",
+      "short": "Graphics",
+      "tools": ["Flyer & poster design", "Brand identity", "Visual communication", "Promotional materials"],
+      "projects": [],
+      "description": "Visual design for flyers, posters and brand identity.",
+      "application": "Creating promotional materials and practising brand identity design."
+    },
+    {
+      "id": "media",
+      "name": "Photography & Cinematography",
+      "short": "Photo & Film",
+      "tools": ["Photography", "Cinematography", "Visual content creation", "Editing"],
+      "projects": [],
+      "description": "Visual storytelling through still and moving images.",
+      "application": "Producing photos and cinematic footage for digital content."
+    }
+  ],
+  "services": [
+    {
+      "id": "web",
+      "title": "Web Development",
+      "kicker": "Core",
+      "blurb": "Fast, responsive websites and web apps built to match the design — not a template with your logo dropped in.",
+      "capabilities": ["Marketing sites", "Web applications", "Responsive builds", "Performance & accessibility"],
+      "tech": ["React", "Next.js", "HTML/CSS/JS", "Tailwind CSS"],
+      "projects": ["kinvohub", "duka", "school"],
+      "icon": "globe"
+    },
+    {
+      "id": "fullstack",
+      "title": "Full-Stack Development",
+      "kicker": "Core",
+      "blurb": "The whole system: interface, API, database and deployment working as one.",
+      "capabilities": ["REST APIs", "Database design", "Authentication", "Deployment"],
+      "tech": ["Node.js", "Express", "PostgreSQL", "MongoDB"],
+      "projects": ["pos", "kinvohub", "duka"],
+      "icon": "layers"
+    },
+    {
+      "id": "ux",
+      "title": "UI/UX & Product Design",
+      "kicker": "Core",
+      "blurb": "Interfaces designed around the job the user came to do, from first flow to final handoff.",
+      "capabilities": ["UX flows", "Wireframes", "UI design", "Prototyping", "Design systems"],
+      "tech": ["Figma", "Adobe XD"],
+      "projects": ["seepoint", "trustpay", "easytp", "smarttank"],
+      "icon": "pen"
+    },
+    {
+      "id": "mobile",
+      "title": "Mobile Application Development",
+      "kicker": "Growing",
+      "blurb": "Mobile-first product design and app development, currently growing from interface work into full app builds.",
+      "capabilities": ["Mobile UI", "App flows", "Responsive product design"],
+      "tech": ["React Native (learning)", "Figma Mobile"],
+      "projects": ["chopnow", "seepoint", "solemn"],
+      "icon": "phone",
+      "note": "App development is in progress — design work is delivered today."
+    },
+    {
+      "id": "ai",
+      "title": "AI Integration",
+      "kicker": "Emerging",
+      "blurb": "Practical AI in products: assistant experiences, structured prompts and AI-assisted build workflows.",
+      "capabilities": ["AI assistant integration", "Prompt engineering", "AI-assisted prototyping"],
+      "tech": ["LLM APIs", "Prompt design", "Figma AI"],
+      "projects": ["solemn", "lawfirm"],
+      "icon": "spark"
+    },
+    {
+      "id": "security",
+      "title": "Cybersecurity",
+      "kicker": "Learning",
+      "blurb": "Security fundamentals applied to how systems are configured, deployed and explained.",
+      "capabilities": ["Secure defaults", "Access control basics", "Threat awareness"],
+      "tech": ["Security fundamentals"],
+      "projects": [],
+      "icon": "shield",
+      "note": "Structured cybersecurity learning is in progress."
+    },
+    {
+      "id": "network",
+      "title": "Networking & Infrastructure",
+      "kicker": "Systems",
+      "blurb": "Networks, camera systems and the hosting layer that keeps an application reachable.",
+      "capabilities": ["IP addressing", "Router configuration", "CCTV installation", "Deployment & troubleshooting"],
+      "tech": ["Networking", "CCTV", "Render", "Vercel", "Railway"],
+      "projects": ["smarttank", "kinvohub"],
+      "icon": "network"
+    },
+    {
+      "id": "brand",
+      "title": "Branding & Graphic Design",
+      "kicker": "Creative",
+      "blurb": "Visual identity and promotional design that carries into the product itself.",
+      "capabilities": ["Brand identity", "Flyers & posters", "Promotional materials"],
+      "tech": ["Figma", "Adobe tools"],
+      "projects": [],
+      "icon": "palette"
+    },
+    {
+      "id": "media",
+      "title": "Photography & Cinematography",
+      "kicker": "Visual",
+      "blurb": "Stills and cinematic footage — portraits, products, events and visual storytelling.",
+      "capabilities": ["Photography", "Cinematography", "Visual content"],
+      "tech": ["Camera", "Editing"],
+      "projects": [],
+      "icon": "camera"
+    }
+  ],
+  "projects": [
+    {
+      "id": "smarttank",
+      "title": "SmartTank IoT",
+      "kicker": "IoT · Dashboard UI/UX",
+      "description": "A water-intelligence dashboard for monitoring tanks across facilities: live fill levels, normal / low / critical / high status, alerts, devices, analytics and reports. Shown with simulated data.",
+      "problem": "Facilities with many water tanks need to see levels and problems across the whole network at a glance.",
+      "solution": "An operations dashboard with overview stats (total tanks, water available, average fill, needs attention), a card per tank with fill level, volume and status, plus alerts, devices, analytics and reports.",
+      "role": "UI/UX design and dashboard interaction design",
+      "tech": ["Figma", "IoT", "Dashboard UI", "UX Flow Design"],
+      "categories": ["ai-iot", "design"],
+      "status": "prototype",
+      "statusNote": "UI prototype — metrics shown are simulated.",
+      "image": "assets/smarttank-preview.jpg",
+      "links": [["View Design", "https://spray-casual-52963315.figma.site"]],
+      "playground": "smarttank",
+      "featured": true,
+      "year": "2025"
+    },
+    {
+      "id": "duka",
+      "title": "Duka & Vendora",
+      "kicker": "E-Commerce · Full-Stack",
+      "description": "A pair of e-commerce platforms built for online storefronts — covering product catalogs, cart and checkout flow, and the storefront design behind both.",
+      "problem": "Two separate merchant brands needed their own storefronts without duplicating effort on cart and checkout logic.",
+      "solution": "Designed both storefront identities in Figma, then built a shared catalog, cart and checkout system flexible enough for both brands.",
+      "role": "Full-stack development and storefront UI",
+      "tech": ["Next.js", "React", "Figma", "UI/UX"],
+      "categories": ["web", "creative"],
+      "status": "completed",
+      "statusNote": "In-house product build.",
+      "image": null,
+      "links": [],
+      "playground": "duka",
+      "featured": true,
+      "year": "2025"
+    },
+    {
+      "id": "pos",
+      "title": "POS System",
+      "kicker": "Retail Tech · Full-Stack",
+      "description": "A point-of-sale system for recording sales, tracking inventory and giving small retail operations a fast, reliable checkout flow.",
+      "problem": "A small retail operation needed a faster, more reliable way to record sales and track stock than manual logs.",
+      "solution": "A checkout-first interface backed by a database that tracks inventory as sales happen.",
+      "role": "Full-stack development, checkout flow and database design",
+      "tech": ["React", "Node.js", "Database Design"],
+      "categories": ["web"],
+      "status": "completed",
+      "statusNote": "In-house product build.",
+      "image": null,
+      "links": [],
+      "playground": "pos",
+      "featured": true,
+      "year": "2025"
+    },
+    {
+      "id": "school",
+      "title": "School Database & Websites",
+      "kicker": "Education · Full-Stack",
+      "description": "A database and website system for schools — organizing student and academic records alongside a public-facing site for each institution.",
+      "problem": "Schools needed student and academic records organized in one place, plus a public-facing site for each institution.",
+      "solution": "Modeled the academic database structure first, then designed and built a matching public website per school.",
+      "role": "Database design, UI/UX and front-end build",
+      "tech": ["Database Design", "Next.js", "UI/UX"],
+      "categories": ["web"],
+      "status": "completed",
+      "statusNote": "Reusable system deployable across schools.",
+      "image": "assets/school-dashboard-preview.jpg",
+      "links": [["View Design", "https://knee-agent-54110588.figma.site/"]],
+      "playground": null,
+      "featured": false,
+      "year": "2025"
+    },
+    {
+      "id": "trustpay",
+      "title": "TrustPay",
+      "kicker": "Fintech · UI/UX",
+      "description": "Interface design for a middleman-purchase platform — a trusted third step holds a transaction until buyer and seller confirm, designed to feel simple rather than bureaucratic.",
+      "problem": "Buyers and sellers needed a trusted middle step for a purchase, without it feeling slow or bureaucratic.",
+      "solution": "Mapped the full trust-transaction flow in Figma and Adobe XD, keeping each confirmation step light and clear.",
+      "role": "Product and interaction design",
+      "tech": ["Figma", "Adobe XD", "UX Flow Design"],
+      "categories": ["fintech", "design"],
+      "status": "design-concept",
+      "statusNote": "Design concept — not a live payment system.",
+      "image": "assets/trustpay-preview.jpg",
+      "links": [["View Design", "https://beaver-target-40306346.figma.site/"]],
+      "playground": null,
+      "featured": true,
+      "year": "2025"
+    },
+    {
+      "id": "kinvohub",
+      "title": "KinvoHub",
+      "kicker": "Education · Full-Stack · Live",
+      "description": "Formerly EduFlow — a smart campus assistant, live and in use, helping students and staff navigate campus life digitally.",
+      "problem": "Students and staff needed an easier, digital way to navigate day-to-day campus life.",
+      "solution": "Designed the assistant's flow first, then built it full-stack and deployed it live.",
+      "role": "Product design and full-stack development",
+      "tech": ["Next.js", "Node.js", "UI/UX"],
+      "categories": ["web", "ai-iot"],
+      "status": "live",
+      "statusNote": "Live at kinvohub.onrender.com.",
+      "image": "assets/eduflow-preview.png",
+      "links": [["Visit Live Site", "https://kinvohub.onrender.com"], ["View Design", "https://widget-role-98098625.figma.site/"]],
+      "playground": "kinvohub",
+      "featured": true,
+      "year": "2025"
+    },
+    {
+      "id": "solemn",
+      "title": "SOLEMN",
+      "kicker": "Messaging & Commerce · UI/UX",
+      "description": "An e-commerce messaging app — personal chat, business messaging and storefront blended into one WhatsApp-style experience, currently in design.",
+      "problem": "Buyers and sellers wanted the ease of a chat app combined with real business and storefront features, in one place.",
+      "solution": "Designing the experience in Figma AI — merging personal messaging, a business-messaging layer and an e-commerce flow.",
+      "role": "Product and UX design",
+      "tech": ["Figma AI", "UX Flow Design", "E-Commerce"],
+      "categories": ["mobile", "creative"],
+      "status": "in-development",
+      "statusNote": "In active design, ahead of the full-stack build.",
+      "image": null,
+      "links": [["Design 1", "https://sew-path-63818728.figma.site"], ["Design 2", "https://peach-bounce-29076114.figma.site"]],
+      "playground": null,
+      "featured": false,
+      "year": "2026"
+    },
+    {
+      "id": "lawfirm",
+      "title": "Law Firm Platform",
+      "kicker": "Legal · Web Design",
+      "description": "Responsive web design for a law firm platform — services and lawsuit enquiries presented in a clean, professional interface that does not look like a template.",
+      "problem": "A law firm needed a credible, professional web presence for its services and lawsuit enquiries.",
+      "solution": "Designed responsive layouts in Figma AI, deliberately avoiding a generic template feel.",
+      "role": "Web and responsive UI design",
+      "tech": ["Figma AI", "Responsive Design", "Web Design"],
+      "categories": ["web", "design"],
+      "status": "design-concept",
+      "statusNote": "Design concept — ready for development.",
+      "image": null,
+      "links": [["View Design", "https://chute-hungry-91507129.figma.site"]],
+      "playground": null,
+      "featured": false,
+      "year": "2025"
+    },
+    {
+      "id": "seepoint",
+      "title": "Seepoint Banking Platform",
+      "kicker": "Fintech · Web & Mobile UI/UX",
+      "description": "Web and mobile design for a digital bank built around one idea — money made clear enough to act on. A safe-to-spend balance, plain-language search, guided transfers, goals and security explained in context.",
+      "problem": "Everyday banking can feel noisy and hard to read — people want to see what is safe to spend and understand each step before they act.",
+      "solution": "Designed a desktop web experience and a matching mobile layout: safe-to-spend balance, plain-language search, transfers with a confirmation moment, savings goals with a simulator, card controls, and security and fees explained up front.",
+      "role": "Product design, UX flows and responsive UI",
+      "tech": ["Figma", "Web UI", "Mobile UI", "UX Flow Design"],
+      "categories": ["fintech", "design", "mobile"],
+      "status": "design-concept",
+      "statusNote": "Design concept — 12 desktop and 16 mobile screens. Not a real bank.",
+      "image": "assets/seepoint/web-01.jpg",
+      "gallery": {
+        "web": [
+          { "src": "assets/seepoint/web-01.jpg", "title": "Home: hero section", "desc": "Headline, primary actions and phone preview." },
+          { "src": "assets/seepoint/web-03.jpg", "title": "Everyday account", "desc": "Balance card with safe-to-spend ring and Available now / Upcoming / Set aside." },
+          { "src": "assets/seepoint/web-04.jpg", "title": "Transfers", "desc": "Move money with a moment to confirm." },
+          { "src": "assets/seepoint/web-05.jpg", "title": "Savings", "desc": "Goal card with progress ring and bar." },
+          { "src": "assets/seepoint/web-07.jpg", "title": "Security", "desc": "Protected quietly, explained clearly." },
+          { "src": "assets/seepoint/web-12.jpg", "title": "Secure sign-in", "desc": "Split sign-in layout with passkey options." }
+        ],
+        "mobile": [
+          { "src": "assets/seepoint/mob-01.jpg", "title": "Hero / landing", "desc": "Headline with open account and how-it-works actions." },
+          { "src": "assets/seepoint/mob-03.jpg", "title": "Everyday account", "desc": "Balance card with safe-to-spend ring." },
+          { "src": "assets/seepoint/mob-07.jpg", "title": "Spending insights", "desc": "June spending breakdown and next-step insight." },
+          { "src": "assets/seepoint/mob-10.jpg", "title": "Personal banking", "desc": "One calm place for everyday money." },
+          { "src": "assets/seepoint/mob-14.jpg", "title": "FAQ", "desc": "Clear answers before you begin." }
+        ]
+      },
+      "links": [["View Design", "https://footer-pop-58533307.figma.site"]],
+      "playground": "seepoint",
+      "featured": true,
+      "year": "2025"
+    },
+    {
+      "id": "chopnow",
+      "title": "ChopNow",
+      "kicker": "Food Delivery · Mobile UI/UX",
+      "description": "A food delivery app built around local favourites — a warm welcome screen with full-bleed food photography, a 30-minute delivery promise and a one-tap start.",
+      "problem": "Ordering local food should feel quick and appetising, not like filling in forms.",
+      "solution": "Mobile-first onboarding with full-bleed food photography, a clear delivery promise and a single get-started action.",
+      "role": "Mobile UI and onboarding design",
+      "tech": ["Figma", "Mobile UI", "Food Delivery", "UX Flow Design"],
+      "categories": ["mobile", "design", "creative"],
+      "status": "design-concept",
+      "statusNote": "Mobile UI concept covering welcome and onboarding.",
+      "image": "assets/chopnow-preview.jpg",
+      "links": [["View Design", "https://tofu-unique-59319723.figma.site"]],
+      "playground": null,
+      "featured": false,
+      "year": "2025"
+    },
+    {
+      "id": "easytp",
+      "title": "EasyTp",
+      "kicker": "Transport · Admin Dashboard UI/UX",
+      "description": "Transport simplified — an admin workspace for an online transport company: bookings, trips and schedules, fleet, drivers, routes, customers, payments and analytics in one place. Shown with simulated data.",
+      "problem": "A transport operator needs bookings, trips, fleet, drivers and money in one place — on desktop and on a phone.",
+      "solution": "An admin workspace with slide-out navigation, an overview of bookings, revenue and active trips, and responsive cards that stack cleanly on mobile.",
+      "role": "Dashboard UI/UX and responsive design",
+      "tech": ["Figma", "Dashboard UI", "Responsive", "Mobile UI"],
+      "categories": ["web", "design"],
+      "status": "design-concept",
+      "statusNote": "Responsive admin dashboard UI shown with simulated data.",
+      "image": "assets/easytp-overview.jpg",
+      "gallery": {
+        "mobile": [
+          { "src": "assets/easytp-overview.jpg", "title": "Overview", "desc": "Bookings, revenue, active trips, occupancy and fleet at a glance." },
+          { "src": "assets/easytp-menu.jpg", "title": "Workspace menu", "desc": "Slide-out navigation across bookings, fleet, payments and analytics." }
+        ]
+      },
+      "links": [["View Design", "https://bit-dart-36852544.figma.site"]],
+      "playground": null,
+      "featured": false,
+      "year": "2025"
+    }
+  ],
+  "caseStudies": [
+    {
+      "id": "kinvohub",
+      "projectId": "kinvohub",
+      "title": "KinvoHub — a campus assistant that shipped",
+      "summary": "How a campus-navigation idea moved from an interface flow to a live, deployed product.",
+      "overview": "KinvoHub, formerly EduFlow, is a smart campus assistant built to help students and staff navigate campus life digitally. It is the project in this portfolio that has moved furthest: designed, built full-stack and deployed live.",
+      "background": "Campus life is spread across notice boards, group chats and word of mouth. The goal was to give students and staff one place to find what they need.",
+      "research": "Mapped the everyday questions students and staff ask — where something is, what is happening, who to speak to — and reduced them to a small set of assistant interactions.",
+      "design": "Designed the assistant conversation and supporting screens first, keeping the entry point simple and the answers scannable.",
+      "architecture": "Next.js front end with a Node.js backend, deployed on Render. The build prioritised a working assistant flow over unnecessary surface area.",
+      "challenges": "Keeping a campus assistant useful without overpromising: the interface had to stay honest about what it could answer.",
+      "outcome": "A live product at kinvohub.onrender.com, with the design file available alongside it.",
+      "next": "Deepening the assistant's coverage and adding more of the day-to-day campus workflows.",
+      "stack": ["Next.js", "Node.js", "UI/UX", "Render"]
+    },
+    {
+      "id": "seepoint",
+      "projectId": "seepoint",
+      "title": "Seepoint — making money readable",
+      "summary": "A digital-banking concept built on clarity: safe-to-spend, plain language, and confirmation before action.",
+      "overview": "Seepoint is a web and mobile design concept for a digital bank built around one idea — money made clear enough to act on.",
+      "background": "Most banking interfaces show balances and transactions but leave the user to work out what is actually safe to spend and what each step will do.",
+      "research": "Started from the questions people ask before a transaction: what will this cost, what happens next, and can I undo it.",
+      "design": "A safe-to-spend ring, plain-language activity search, guided transfers with a confirmation moment, savings goals with a simulator, and security explained in context.",
+      "architecture": "Design system delivered as 12 desktop and 16 mobile screens, with a shared component language across both.",
+      "challenges": "Explaining fees and security without turning the interface into a wall of legal text.",
+      "outcome": "A complete concept covering landing, account, transfers, savings, cards, security, FAQ and sign-in.",
+      "next": "Validate the flow with users before any build, then implement the account and transfer surfaces first.",
+      "stack": ["Figma", "Web UI", "Mobile UI", "UX Flows"]
+    },
+    {
+      "id": "smarttank",
+      "projectId": "smarttank",
+      "title": "SmartTank — water intelligence at a glance",
+      "summary": "An IoT dashboard for seeing every tank, every level and every problem in one view.",
+      "overview": "SmartTank is a water-intelligence dashboard concept for monitoring tanks across facilities: live fill levels, status, alerts, devices, analytics and reports.",
+      "background": "Facilities with many tanks have no single view of how much water they have or which tank needs attention.",
+      "research": "Modelled the operations view around four questions: how much water, which tank, is anything wrong, and what changed over time.",
+      "design": "Overview stats, a status-labelled card per tank, an alerts feed, device health, analytics and reports.",
+      "architecture": "Dashboard UI designed in Figma, structured for a hardware sensor feed and a simulated-data demonstration.",
+      "challenges": "Making critical states obvious without turning the whole dashboard red.",
+      "outcome": "A complete dashboard UI, shown with simulated data, paired with the smart-tank hardware project.",
+      "next": "Connect the interface to live sensor data and validate alert thresholds with operators.",
+      "stack": ["Figma", "IoT", "Dashboard UI", "UX"]
+    },
+    {
+      "id": "pos",
+      "projectId": "pos",
+      "title": "POS System — checkout that keeps stock honest",
+      "summary": "A checkout-first retail system where every sale updates inventory in the same step.",
+      "overview": "A point-of-sale system for recording sales, tracking inventory and giving small retail operations a fast, reliable checkout flow.",
+      "background": "Small retailers often record sales manually, which makes stock counts drift and reporting unreliable.",
+      "research": "Observed the checkout moment: speed matters more than features, and stock must update without a second step.",
+      "design": "A checkout-first interface with a product catalogue, cart, quantity adjustment and receipt generation.",
+      "architecture": "React front end with a Node.js API and a relational database designed around sales and stock movements.",
+      "challenges": "Keeping the checkout fast while every action has to remain consistent with inventory.",
+      "outcome": "A working POS system that records sales and updates stock in the same step.",
+      "next": "Add reporting for daily reconciliation and support multiple terminals per store.",
+      "stack": ["React", "Node.js", "Database Design"]
+    },
+    {
+      "id": "easytp",
+      "projectId": "easytp",
+      "title": "EasyTp — one workspace for a transport company",
+      "summary": "A responsive admin dashboard that puts bookings, fleet, drivers and money in one place.",
+      "overview": "EasyTp is an admin workspace concept for an online transport company: bookings, trips and schedules, fleet, drivers, routes, customers, payments and analytics.",
+      "background": "Transport operators juggle bookings, vehicle availability and payments across disconnected tools.",
+      "research": "Grouped the operator's day into three jobs: what is booked, what is moving, and what has been paid.",
+      "design": "An overview of bookings, revenue, active trips and occupancy, with slide-out navigation and responsive cards that stack cleanly on mobile.",
+      "architecture": "Responsive dashboard UI designed in Figma, with desktop and mobile navigation patterns.",
+      "challenges": "Keeping a dense operations dashboard usable on a phone.",
+      "outcome": "A responsive admin dashboard UI shown with simulated data.",
+      "next": "Build the bookings and fleet modules first, with role-based access for staff.",
+      "stack": ["Figma", "Dashboard UI", "Responsive", "Mobile UI"]
+    }
+  ],
+  "process": [
+    {
+      "step": "01",
+      "title": "Frame the problem",
+      "body": "Start with the real task — a tank to watch, a sale to record, a payment to trust — and write down what success looks like before opening a design tool.",
+      "mode": "Product"
+    },
+    {
+      "step": "02",
+      "title": "Design the flow",
+      "body": "Map the journey in Figma or Adobe XD. Screens come after the flow makes sense; the interface is the result of a decision, not the decision itself.",
+      "mode": "Design"
+    },
+    {
+      "step": "03",
+      "title": "Build the system",
+      "body": "Front end, API and database built to match the plan. I keep the design tokens in code so the shipped product still looks like the design.",
+      "mode": "Engineering"
+    },
+    {
+      "step": "04",
+      "title": "Test against the task",
+      "body": "Check the product against the job it was built for, on a phone and a laptop, with slow networks and real content — then fix what breaks.",
+      "mode": "QA"
+    },
+    {
+      "step": "05",
+      "title": "Ship and refine",
+      "body": "Deploy, watch how it behaves, and improve the parts people actually use. AI-assisted workflows speed up the loop, but nothing ships unchecked.",
+      "mode": "Delivery"
+    }
+  ],
+  "commandCenter": {
+    "building": [
+      "App development — in progress",
+      "SOLEMN — messaging and commerce app, in design"
+    ],
+    "learning": ["Python", "Cybersecurity — in progress", "Networking — in progress"],
+    "tools": ["Figma", "React & Node.js", "Git, GitHub, VS Code", "PostgreSQL"],
+    "interests": ["AI-assisted workflows", "IoT interfaces", "Fintech clarity"],
+    "recent": ["KinvoHub — live", "SmartTank — UI prototype", "EasyTp — dashboard UI"]
+  },
+  "assistant": {
+    "suggestions": [
+      "Who is Promise Captain Zachariah?",
+      "Show me his best projects",
+      "What technologies does he use?",
+      "Does he offer UI/UX services?",
+      "Can he build a complete web application?",
+      "How can I contact him?"
+    ]
+  }
+}
