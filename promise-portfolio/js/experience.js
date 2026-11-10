@@ -220,7 +220,7 @@
     },
     clear: function () { T.out.innerHTML = ''; return []; },
     exit: function () { setTimeout(closeTerm, 200); return ['bye 👋']; },
-    sudo: function (a) { if (a.join(' ').toLowerCase() === 'hire promise') { setTimeout(function () { closeTerm(); var c = $('.nav-links a[href$="contact.html"], .nav-links a[href="#/contact"]'); if (c) c.click(); }, 900); return ['<span class="tg">permission granted.</span> taking you to the contact page…']; } return ['<span class="te">sudo: nice try</span>']; }
+    sudo: function (a) { if (a.join(' ').toLowerCase() === 'hire promise') { setTimeout(function () { closeTerm(); var c = $('.nav-links a[href$="contact"], .nav-links a[href="#/contact"]'); if (c) c.click(); }, 900); return ['<span class="tg">permission granted.</span> taking you to the contact page…']; } return ['<span class="te">sudo: nice try</span>']; }
   };
   function termPrint(lines, done) {
     var i = 0; busy = true;

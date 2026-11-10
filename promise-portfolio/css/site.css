@@ -752,3 +752,8 @@ strong { font-weight: 600; color: var(--ink); }
 .bot-say::before { content: ""; position: absolute; top: -6px; left: 24px; width: 10px; height: 10px; background: var(--panel-2); border-left: 1px solid rgba(var(--accent-rgb), 0.5); border-top: 1px solid rgba(var(--accent-rgb), 0.5); transform: rotate(45deg); }
 body.menu-open .bot-say { opacity: 0 !important; visibility: hidden; }
 @media (max-width: 560px) { .brand-mark.bot-box { width: 38px; height: 38px; } }
+
+/* profile photo used as the mark / display picture */
+.brand-mark.brand-dp { border-radius: 50%; object-fit: cover; object-position: 50% 18%; background: var(--panel-2); border: 1px solid rgba(var(--accent-rgb), 0.45); }
+.assistant-launch .a-dot.a-dp { object-fit: cover; object-position: 50% 18%; border: 1px solid rgba(var(--accent-rgb), 0.5); }
+.a-head .a-avatar.a-dp { object-fit: cover; object-position: 50% 18%; border: 1px solid rgba(var(--accent-rgb), 0.5); }

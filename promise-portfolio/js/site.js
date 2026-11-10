@@ -301,7 +301,7 @@
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-label', 'Analytics consent');
     el.innerHTML =
-      '<p>This site can collect privacy-conscious, aggregate stats — page views and which sections are read. No cookies, no personal data, no third-party trackers. <a href="/privacy.html">Details</a></p>' +
+      '<p>This site can collect privacy-conscious, aggregate stats — page views and which sections are read. No cookies, no personal data, no third-party trackers. <a href="/privacy">Details</a></p>' +
       '<div class="btn-row"><button class="btn btn-sm" data-consent="denied">Decline</button><button class="btn btn-primary btn-sm" data-consent="granted">Allow analytics</button></div>';
     document.body.appendChild(el);
     requestAnimationFrame(function () { el.classList.add('show'); });
@@ -511,15 +511,15 @@
   /* ---------------------------------------------------------------- */
   var palette = null;
   var actions = [
-    { label: 'Home', desc: 'Introduction and overview', href: '/index.html', icon: '⌂' },
-    { label: 'About', desc: 'Story, timeline and philosophy', href: '/index.html#about', icon: '◐' },
-    { label: 'Expertise', desc: 'Skills constellation', href: '/index.html#expertise', icon: '✦' },
-    { label: 'Services', desc: 'What I build and design', href: '/index.html#services', icon: '◇' },
-    { label: 'Projects', desc: 'Filter and search all work', href: '/projects.html', icon: '▦' },
-    { label: 'Case Studies', desc: 'Deep dives into selected projects', href: '/case-studies.html', icon: '▤' },
-    { label: 'Command Center', desc: 'What I am building and learning', href: '/index.html#command-center', icon: '◉' },
-    { label: 'Playground', desc: 'Interactive, simulated demos', href: '/playground.html', icon: '▶' },
-    { label: 'Contact', desc: 'Enquiry form and business card', href: '/contact.html', icon: '✉' },
+    { label: 'Home', desc: 'Introduction and overview', href: '/', icon: '⌂' },
+    { label: 'About', desc: 'Story, timeline and philosophy', href: '/#about', icon: '◐' },
+    { label: 'Expertise', desc: 'Skills constellation', href: '/#expertise', icon: '✦' },
+    { label: 'Services', desc: 'What I build and design', href: '/#services', icon: '◇' },
+    { label: 'Projects', desc: 'Filter and search all work', href: '/projects', icon: '▦' },
+    { label: 'Case Studies', desc: 'Deep dives into selected projects', href: '/case-studies', icon: '▤' },
+    { label: 'Command Center', desc: 'What I am building and learning', href: '/#command-center', icon: '◉' },
+    { label: 'Playground', desc: 'Interactive, simulated demos', href: '/playground', icon: '▶' },
+    { label: 'Contact', desc: 'Enquiry form and business card', href: '/contact', icon: '✉' },
     { label: 'Open assistant', desc: 'Ask about the portfolio', action: function () { openAssistant(); }, icon: '✦' },
     { label: 'Open terminal', desc: 'Explore with commands', action: function () { openTerminal(); }, icon: '›_' },
     { label: 'Display settings', desc: 'Theme, accent and motion', action: function () { openDrawer(); }, icon: '⚙' },
@@ -563,7 +563,7 @@
       closePalette();
       if (a.action) return a.action();
       if (a.external) window.open(a.href, '_blank', 'noopener');
-      else if (a.href && a.href.indexOf('#') > -1 && location.pathname === '/index.html') {
+      else if (a.href && a.href.indexOf('#') > -1 && location.pathname === '/') {
         var el = document.querySelector(a.href.slice(a.href.indexOf('#')));
         if (el) el.scrollIntoView({ behavior: settings.motion === 'off' ? 'auto' : 'smooth' });
       } else location.href = a.href;
@@ -706,11 +706,11 @@
               var line = document.createElement('div');
               line.className = 'term-line';
               line.appendChild(document.createTextNode('• ' + p.title + ' — '));
-              line.appendChild(link('/project.html?id=' + p.id, '/project.html?id=' + p.id));
+              line.appendChild(link('/project?id=' + p.id, '/project?id=' + p.id));
               line.appendChild(document.createTextNode('  [' + p.status + ']'));
               printNode(line);
             });
-            print('Open /projects.html to filter and search them.', 'dim');
+            print('Open /projects to filter and search them.', 'dim');
           }).catch(function () { print('Project data is unavailable right now.', 'err'); });
         });
         break;
@@ -735,7 +735,7 @@
           print('whatsapp ' + k.profile.whatsapp);
           print('github   ' + k.profile.github);
           print('linkedin ' + k.profile.linkedin);
-          print('Or use /contact.html for the project enquiry form.', 'dim');
+          print('Or use /contact for the project enquiry form.', 'dim');
         });
         break;
       case 'resume':
@@ -747,7 +747,7 @@
         window.open('https://github.com/captainiprom01', '_blank', 'noopener');
         break;
       case 'playground':
-        location.href = '/playground.html';
+        location.href = '/playground';
         break;
       case 'assistant':
         closeTerminal();
@@ -781,7 +781,7 @@
         break;
       case 'goto':
       case 'open': {
-        var targets = { home: '/index.html', about: '/about.html', services: '/services.html', projects: '/projects.html', work: '/projects.html', cases: '/case-studies.html', contact: '/contact.html', playground: '/playground.html', admin: '/admin.html', privacy: '/privacy.html' };
+        var targets = { home: '/', about: '/about', services: '/services', projects: '/projects', work: '/projects', cases: '/case-studies', contact: '/contact', playground: '/playground', admin: '/admin', privacy: '/privacy' };
         var dest = targets[(arg || '').toLowerCase()];
         if (dest) { print('Navigating to ' + dest + '…', 'ok'); setTimeout(function () { location.href = dest; }, 220); }
         else print('Unknown destination. Try: ' + Object.keys(targets).join(', '), 'err');
@@ -844,7 +844,7 @@
     launch.className = 'assistant-launch';
     launch.id = 'assistantLaunch';
     launch.setAttribute('aria-label', 'Ask Promise — open the portfolio assistant');
-    launch.innerHTML = '<span class="a-dot">P</span><span>Ask Promise</span><span class="a-ping"></span>';
+    launch.innerHTML = '<img class="a-dot a-dp" src="/assets/cip-photo.jpg" alt="" aria-hidden="true"><span>Ask Promise</span><span class="a-ping"></span>';
     launch.addEventListener('click', function () { openAssistant(); });
     document.body.appendChild(launch);
 
@@ -852,7 +852,7 @@
     assistant.className = 'assistant';
     assistant.setAttribute('aria-label', 'ASK PROMISE assistant');
     assistant.innerHTML =
-      '<div class="a-head"><span class="a-avatar">P</span><div><b>ASK PROMISE</b><small><i></i> Portfolio assistant</small></div><button class="icon-btn close" aria-label="Close assistant">×</button></div>' +
+      '<div class="a-head"><img class="a-avatar a-dp" src="/assets/cip-photo.jpg" alt="" aria-hidden="true"><div><b>ASK PROMISE</b><small><i></i> Portfolio assistant</small></div><button class="icon-btn close" aria-label="Close assistant">×</button></div>' +
       '<div class="a-body" aria-live="polite"></div>' +
       '<div class="a-note">Answers come only from verified portfolio content. If it is not here, the assistant will say so.</div>' +
       '<form class="a-form"><textarea rows="1" placeholder="Ask about work, skills, services…" aria-label="Your question" maxlength="600"></textarea><button class="a-send" type="submit" aria-label="Send question"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>';
@@ -979,7 +979,7 @@
       })
       .catch(function (err) {
         typing.remove();
-        chat.push({ role: 'assistant', content: err.message + ' You can email promisecaptainzachariah@gmail.com or use /contact.html.' });
+        chat.push({ role: 'assistant', content: err.message + ' You can email promisecaptainzachariah@gmail.com or use /contact.' });
         saveChat();
         renderChat();
       })
