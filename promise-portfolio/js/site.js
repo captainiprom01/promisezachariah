@@ -397,6 +397,39 @@
   });
 
   /* ---------------------------------------------------------------- */
+  /* résumé preview + download                                        */
+  /* ---------------------------------------------------------------- */
+  var rv = null;
+  var RESUME_PAGES = ['assets/resume-1.jpg', 'assets/resume-2.jpg'];
+  function openResume() {
+    if (!rv) {
+      rv = document.createElement('div');
+      rv.className = 'resume-viewer';
+      rv.setAttribute('role', 'dialog');
+      rv.setAttribute('aria-modal', 'true');
+      rv.setAttribute('aria-label', 'Résumé preview');
+      rv.innerHTML = '<div class="rv-bar"><b>Résumé · Promise Captain Zachariah</b><span class="rv-actions">' +
+        '<a class="btn btn-primary" href="/assets/resume.pdf" download="Promise-Captain-Zachariah-CV.pdf">Download PDF ↓</a>' +
+        '<button class="icon-btn rv-close" aria-label="Close preview">×</button></span></div>' +
+        '<div class="rv-pages">' + RESUME_PAGES.map(function (src, i) { return '<img src="' + src + '" alt="Résumé page ' + (i + 1) + ' of ' + RESUME_PAGES.length + '">'; }).join('') + '</div>';
+      document.body.appendChild(rv);
+      rv.addEventListener('click', function (e) { if (e.target === rv || e.target.closest('.rv-close')) closeResume(); });
+    }
+    rv.classList.add('open');
+    document.body.classList.add('modal-open');
+    track('cta', { section: 'resume-preview' });
+    $('.rv-close', rv).focus();
+  }
+  function closeResume() { if (rv) { rv.classList.remove('open'); document.body.classList.remove('modal-open'); } }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-resume]');
+    if (!a) return;
+    e.preventDefault();
+    openResume();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && rv && rv.classList.contains('open')) closeResume(); });
+
+  /* ---------------------------------------------------------------- */
   /* settings drawer                                                  */
   /* ---------------------------------------------------------------- */
   var drawer = null;
@@ -490,7 +523,7 @@
     { label: 'Open assistant', desc: 'Ask about the portfolio', action: function () { openAssistant(); }, icon: '✦' },
     { label: 'Open terminal', desc: 'Explore with commands', action: function () { openTerminal(); }, icon: '›_' },
     { label: 'Display settings', desc: 'Theme, accent and motion', action: function () { openDrawer(); }, icon: '⚙' },
-    { label: 'Download résumé', desc: 'PDF, opens in a new tab', href: '/assets/resume.pdf', download: true, icon: '↓' },
+    { label: 'View résumé', desc: 'Preview, then download', action: function () { openResume(); }, icon: '↓' },
     { label: 'GitHub profile', desc: 'github.com/captainiprom01', href: 'https://github.com/captainiprom01', external: true, icon: '⌥' },
   ];
 
@@ -706,8 +739,8 @@
         });
         break;
       case 'resume':
-        print('Opening the résumé PDF…', 'ok');
-        window.open('/assets/resume.pdf', '_blank', 'noopener');
+        print('Opening the résumé preview…', 'ok');
+        openResume();
         break;
       case 'github':
         print('github.com/captainiprom01', 'ok');
