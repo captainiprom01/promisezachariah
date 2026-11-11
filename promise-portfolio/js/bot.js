@@ -11,10 +11,8 @@
     var T = window.THREE, R;
     try { R = new T.WebGLRenderer({ canvas: cv, alpha: true, antialias: true }); } catch (e) { return; }
     R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    R.setSize(SIZE, SIZE, false);
 
-    var sc = new T.Scene(), cam = new T.PerspectiveCamera(32, 1, 0.1, 50);
-    cam.position.set(0, 0.3, 7.6); cam.lookAt(0, 0.3, 0);
+    var sc = new T.Scene(), cam = new T.PerspectiveCamera(32, 1, 0.1, 100);
     sc.add(new T.AmbientLight(0xffffff, 0.75));
     var dl = new T.DirectionalLight(0xffffff, 0.95); dl.position.set(2.5, 3, 4); sc.add(dl);
     function M(c, o) { return new T.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.4, metalness: 0.15 }, o || {})); }
@@ -59,6 +57,29 @@
     var ORDER = [0, 1, 2, 4, 5, 1, 0];
     var st = { c: 1, o: 0, e: 1, w: 0, tilt: 0 }, tg = { c: 1, o: 0, e: 1, w: 0, tilt: 0 };
     function set(i) { var x = X[i]; tg.c = x.c; tg.o = x.o; tg.e = x.e; tg.w = x.w; }
+
+    // ---- framing: fit the whole bot (ears, antenna) inside the badge at any size ----
+    var sphere = new T.Box3().setFromObject(head).getBoundingSphere(new T.Sphere());
+    var focusY = sphere.center.y;
+    function fit() {
+      var w = box.clientWidth || SIZE;
+      var h = box.clientHeight || SIZE;
+      R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      R.setSize(w, h, false);
+      var aspect = w / h || 1;
+      var vFov = (cam.fov * Math.PI) / 180;
+      var hFov = 2 * Math.atan(Math.tan(vFov / 2) * aspect);
+      // Pull back far enough for the narrower of the two axes, plus a margin,
+      // so head turns and the antenna can never leave the frame.
+      var dist = Math.max(sphere.radius / Math.sin(vFov / 2), sphere.radius / Math.sin(hFov / 2)) * 1.16;
+      cam.aspect = aspect;
+      cam.position.set(0, focusY, dist);
+      cam.lookAt(0, focusY, 0);
+      cam.updateProjectionMatrix();
+    }
+    fit();
+    if (window.ResizeObserver) new window.ResizeObserver(fit).observe(box);
+    else window.addEventListener('resize', fit);
 
     var mx = 0, my = 0, lastY = window.scrollY, hold = 0, nextBlink = 1800, blinkAt = -1;
     window.addEventListener('pointermove', function (e) {

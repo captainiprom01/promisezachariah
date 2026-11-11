@@ -32,6 +32,7 @@
 <link rel="stylesheet" href="css/site.css?v=4">
 <link rel="stylesheet" href="css/pages.css?v=2">
 <link rel="stylesheet" href="css/glass.css?v=1">
+<link rel="stylesheet" href="css/nav.css?v=1">
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Promise Captain Zachariah","alternateName":"Promise Zachariah","jobTitle":"Full-Stack Developer & UI/UX Designer","email":"mailto:promisecaptainzachariah@gmail.com","url":"https://promisezachariah.vercel.app/","address":{"@type":"PostalAddress","addressLocality":"Abuja","addressCountry":"NG"},"sameAs":["https://github.com/captainiprom01","https://linkedin.com/in/promise-captain-zachariah"],"knowsAbout":["Full-stack development","UI/UX design","React","Next.js","Node.js","PostgreSQL","IoT dashboards","Fintech design","Cybersecurity fundamentals","Networking","CCTV installation","Graphic design","Photography","Cinematography"]}
@@ -47,13 +48,28 @@
       <span class="brand-text"><b>Promise Captain Zachariah</b><span>Creative technologist</span></span>
     </a>
     <ul class="nav-links" id="navLinks">
-      <li><a href="/" class="active" aria-current="page">Home</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#expertise">Expertise</a></li>
-      <li><a href="#services">Services</a></li>
-      <li><a href="projects">Projects</a></li>
-      <li><a href="case-studies">Case Studies</a></li>
-      <li><a href="#command-center">Command Center</a></li>
+      <li><a href="/">Home</a></li>
+      <li><a href="about">About</a></li>
+      <li><a href="services">Services</a></li>
+      <li class="nav-group">
+        <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="navWork">Work
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="nav-panel" id="navWork">
+          <a href="projects"><span class="np-glyph">&#9638;</span><span class="np-text"><b>Projects</b><small>Filter and search all work</small></span></a>
+          <a href="case-studies"><span class="np-glyph">&#9636;</span><span class="np-text"><b>Case studies</b><small>Problem, decisions, outcome</small></span></a>
+          <a href="playground"><span class="np-glyph">&#9654;</span><span class="np-text"><b>Playground</b><small>Interactive, simulated demos</small></span></a>
+        </div>
+      </li>
+      <li class="nav-group">
+        <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="navExplore">Explore
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="nav-panel" id="navExplore">
+          <a href="expertise"><span class="np-glyph">&#10022;</span><span class="np-text"><b>Expertise</b><small>Skills constellation</small></span></a>
+          <a href="command-center"><span class="np-glyph">&#9673;</span><span class="np-text"><b>Command center</b><small>What I'm building now</small></span></a>
+        </div>
+      </li>
       <li><a href="contact">Contact</a></li>
     </ul>
     <div class="nav-tools">
@@ -126,95 +142,12 @@
     </div>
   </div>
 
-  <!-- ============================== ABOUT ============================== -->
-  <section class="section" id="about" aria-labelledby="about-title">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div>
-          <div class="eyebrow">01 — About</div>
-          <h2 id="about-title">Design that thinks like an engineer.</h2>
-        </div>
-        <p class="section-note">A designer who builds, and a developer who designs. The work sits deliberately between the two.</p>
-      </div>
-
-      <div class="about-grid">
-        <div class="about-copy reveal">
-          <p class="lead">I'm Promise Captain Zachariah, a full-stack developer and UI/UX designer based in Abuja, Nigeria. I spend my time on the two parts of a product that often get split between different people: <strong>how it looks and feels</strong>, and <strong>the logic that makes it run</strong>.</p>
-          <p>I design in Figma and Adobe XD, then build what I designed instead of handing it off and hoping it survives the trip. I'm drawn to work that mirrors something physical: a tank that needs watching, a sale that needs recording, a payment that needs someone in the middle.</p>
-          <p>My stack is <strong>Next.js, React and Node.js</strong> on the code side and Figma on the design side. I'm also learning app development, cybersecurity and networking, mostly by building small things and seeing what breaks.</p>
-          <div class="fact-list">
-            <div class="fact"><span>Based</span><span>Abuja, Nigeria · remote</span></div>
-            <div class="fact"><span>Focus</span><span>Full-stack · product design</span></div>
-            <div class="fact"><span>Status</span><span>Open to roles, internships &amp; freelance</span></div>
-            <div class="fact"><span>Next</span><span>App development, security &amp; networking</span></div>
-          </div>
-        </div>
-        <div class="reveal">
-          <figure class="quote-card">
-            <blockquote>Good design disappears into <span>function</span>. Good code disappears into <span>experience</span>.</blockquote>
-            <cite>— How I approach every build</cite>
-          </figure>
-          <div class="about-portrait">
-            <img src="assets/cip-photo.jpg" alt="Portrait of Promise Captain Zachariah" width="768" height="1376" loading="lazy" decoding="async">
-            <span class="ap-label">Promise Captain Zachariah · Abuja</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="timeline reveal" id="timeline" aria-label="Learning and career journey">
-        <noscript><p class="muted">Timeline: self-taught design and code → UI/UX for real products → full-stack builds → shipping and widening the stack.</p></noscript>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================== EXPERTISE ============================== -->
-  <section class="section" id="expertise" aria-labelledby="expertise-title">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div>
-          <div class="eyebrow">02 — Expertise</div>
-          <h2 id="expertise-title">A constellation, not a checklist.</h2>
-        </div>
-        <p class="section-note">Seven connected areas. Select a node to see the tools, how I use them and the projects where they appear. No invented proficiency percentages.</p>
-      </div>
-      <div class="constellation reveal">
-        <div class="const-stage" id="constStage">
-          <canvas id="constCanvas" aria-hidden="true"></canvas>
-          <div id="constNodes"></div>
-          <span class="const-hint">Select a skill area</span>
-          <noscript><p class="muted" style="padding:24px">Software development, UI/UX, AI, cybersecurity, networking, branding and media.</p></noscript>
-        </div>
-        <div class="const-panel" id="constPanel" tabindex="-1" aria-live="polite"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================== SERVICES ============================== -->
-  <section class="section" id="services" aria-labelledby="services-title">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div>
-          <div class="eyebrow">03 — Services</div>
-          <h2 id="services-title">What I can build with you.</h2>
-        </div>
-        <p class="section-note">Core delivery is web, full-stack and product design. Some areas are growing, and each one is labelled honestly.</p>
-      </div>
-      <div class="service-grid reveal" id="serviceGrid">
-        <noscript><p class="muted">Web development, full-stack development, UI/UX and product design, mobile application development, AI integration, cybersecurity, networking and infrastructure, branding and graphic design, photography and cinematography.</p></noscript>
-      </div>
-      <div class="section-foot reveal">
-        <span class="mono muted">Every service card opens its capabilities, stack and related work.</span>
-        <a class="btn btn-ghost btn-sm" href="contact" data-cta="services">Start a conversation <span class="arrow">→</span></a>
-      </div>
-    </div>
-  </section>
-
   <!-- ============================== WORK ============================== -->
   <section class="section" id="work" aria-labelledby="work-title">
     <div class="wrap">
       <div class="section-head reveal">
         <div>
-          <div class="eyebrow">04 — Selected work</div>
+          <div class="eyebrow">01 — Selected work</div>
           <h2 id="work-title">Systems, interfaces &amp; experiments.</h2>
         </div>
         <a class="btn btn-ghost reveal" href="projects">All projects <span class="arrow">→</span></a>
@@ -226,105 +159,12 @@
     </div>
   </section>
 
-  <!-- ============================== COMMAND CENTER ============================== -->
-  <section class="section" id="command-center" aria-labelledby="cmd-title">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div>
-          <div class="eyebrow">05 — Command center</div>
-          <h2 id="cmd-title">What I'm building right now.</h2>
-        </div>
-        <p class="section-note">A live snapshot of the work, learning and tools in rotation — with real GitHub activity where it is available.</p>
-      </div>
-
-      <div class="command-grid">
-        <div class="cmd-card wide reveal">
-          <h3>Currently building</h3>
-          <ul id="cmdBuilding"><li>App development — in progress</li><li>SOLEMN — messaging and commerce app, in design</li></ul>
-        </div>
-        <div class="cmd-card reveal">
-          <h3>Local time · Abuja</h3>
-          <div class="cmd-clock"><span id="localClock">--:--</span><span>West Africa Time (GMT+1)</span></div>
-        </div>
-        <div class="cmd-card reveal">
-          <h3>Currently learning</h3>
-          <ul id="cmdLearning"><li>Python</li><li>Cybersecurity — in progress</li><li>Networking — in progress</li></ul>
-        </div>
-        <div class="cmd-card reveal">
-          <h3>Favourite technologies</h3>
-          <ul id="cmdTools"><li>Figma</li><li>React &amp; Node.js</li><li>Git, GitHub, VS Code</li></ul>
-        </div>
-        <div class="cmd-card reveal">
-          <h3>Availability</h3>
-          <p class="muted" style="margin-top:14px;font-size:13.5px;line-height:1.65">Open to entry-level roles, internships and freelance projects. Working remotely from Abuja, Nigeria.</p>
-        </div>
-        <div class="cmd-card wide reveal">
-          <h3>Latest on GitHub <span class="mono muted" style="margin-left:auto;font-size:9px">via api.github.com</span></h3>
-          <div class="gh-list" id="githubList" aria-live="polite"><p class="gh-empty">Loading public repositories…</p></div>
-        </div>
-      </div>
-
-      <div class="cmd-footer reveal">
-        <a class="btn btn-sm btn-ghost" href="https://github.com/captainiprom01" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a>
-        <a class="btn btn-sm btn-primary" href="playground" data-cta="playground">Try the interactive playground <span class="arrow">→</span></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================== BEHIND THE BUILD ============================== -->
-  <section class="section" id="behind-the-build" aria-labelledby="btb-title">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div>
-          <div class="eyebrow">06 — Behind the build</div>
-          <h2 id="btb-title">How an idea becomes a system.</h2>
-        </div>
-        <p class="section-note">Design, engineering and the testing loop between them — plus the design files and screens behind the work.</p>
-      </div>
-
-      <div class="process-list reveal" id="processList">
-        <noscript><p class="muted">Frame the problem → design the flow → build the system → test against the task → ship and refine.</p></noscript>
-      </div>
-
-      <div class="build-gallery reveal" aria-label="Design and interface gallery">
-        <button data-lightbox="build" data-src="assets/seepoint/web-01.jpg" data-title="Seepoint — landing screen">
-          <img src="assets/seepoint/web-01.jpg" alt="Seepoint landing screen design" loading="lazy" width="640" height="400"><span>Product design</span>
-        </button>
-        <button data-lightbox="build" data-src="assets/smarttank-preview.jpg" data-title="SmartTank — operations dashboard">
-          <img src="assets/smarttank-preview.jpg" alt="SmartTank dashboard design" loading="lazy" width="640" height="400"><span>Dashboard UI</span>
-        </button>
-        <button data-lightbox="build" data-src="assets/mob-07.jpg" data-title="Seepoint mobile — spending insights">
-          <img src="assets/mob-07.jpg" alt="Seepoint mobile spending insights screen" loading="lazy" width="640" height="400"><span>Mobile UI</span>
-        </button>
-        <button data-lightbox="build" data-src="assets/easytp-overview.jpg" data-title="EasyTp — transport operations overview">
-          <img src="assets/easytp-overview.jpg" alt="EasyTp transport dashboard" loading="lazy" width="640" height="400"><span>Systems design</span>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================== CASE STUDIES ============================== -->
-  <section class="section" id="case-studies" aria-labelledby="cases-title">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div>
-          <div class="eyebrow">07 — Case studies</div>
-          <h2 id="cases-title">The thinking behind the screens.</h2>
-        </div>
-        <a class="btn btn-ghost reveal" href="case-studies">All case studies <span class="arrow">→</span></a>
-      </div>
-      <div class="case-grid" id="casePreview">
-        <noscript><p class="muted">KinvoHub, Seepoint, SmartTank, POS and EasyTp case studies.</p></noscript>
-      </div>
-    </div>
-  </section>
-
   <!-- ============================== CONTACT CTA ============================== -->
   <section class="section contact-cta" id="contact" aria-labelledby="cta-title">
     <div class="wrap">
       <div class="cta-panel reveal">
         <div class="cta-copy">
-          <div class="eyebrow">08 — Next step</div>
+          <div class="eyebrow">02 — Next step</div>
           <h2 id="cta-title">Have something worth building?</h2>
           <p>Whether it is a full product, an interface that needs to feel right, or a system that has to work in the real world — tell me what you have in mind.</p>
           <div class="btn-row">
@@ -352,11 +192,11 @@
       </div>
       <div class="f-col">
         <h4>Explore</h4>
-        <a href="/#about">About</a>
+        <a href="about">About</a>
         <a href="projects">Projects</a>
         <a href="case-studies">Case studies</a>
         <a href="playground">Playground</a>
-        <a href="/#command-center">Command center</a>
+        <a href="command-center">Command center</a>
       </div>
       <div class="f-col">
         <h4>Elsewhere</h4>
@@ -378,6 +218,7 @@
 
 <script src="assets/vendor/three.min.js?v=2" defer></script>
 <script src="js/site.js?v=3" defer></script>
+<script src="js/nav.js?v=1" defer></script>
 <script src="js/bot.js?v=1" defer></script>
 <script src="js/hero.js?v=2" defer></script>
 <script src="js/home.js?v=2" defer></script>

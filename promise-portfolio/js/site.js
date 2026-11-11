@@ -512,12 +512,12 @@
   var palette = null;
   var actions = [
     { label: 'Home', desc: 'Introduction and overview', href: '/', icon: '⌂' },
-    { label: 'About', desc: 'Story, timeline and philosophy', href: '/#about', icon: '◐' },
-    { label: 'Expertise', desc: 'Skills constellation', href: '/#expertise', icon: '✦' },
-    { label: 'Services', desc: 'What I build and design', href: '/#services', icon: '◇' },
+    { label: 'About', desc: 'Story, timeline and philosophy', href: '/about', icon: '◐' },
+    { label: 'Expertise', desc: 'Skills constellation', href: '/expertise', icon: '✦' },
+    { label: 'Services', desc: 'What I build and design', href: '/services', icon: '◇' },
     { label: 'Projects', desc: 'Filter and search all work', href: '/projects', icon: '▦' },
     { label: 'Case Studies', desc: 'Deep dives into selected projects', href: '/case-studies', icon: '▤' },
-    { label: 'Command Center', desc: 'What I am building and learning', href: '/#command-center', icon: '◉' },
+    { label: 'Command Center', desc: 'What I am building and learning', href: '/command-center', icon: '◉' },
     { label: 'Playground', desc: 'Interactive, simulated demos', href: '/playground', icon: '▶' },
     { label: 'Contact', desc: 'Enquiry form and business card', href: '/contact', icon: '✉' },
     { label: 'Open assistant', desc: 'Ask about the portfolio', action: function () { openAssistant(); }, icon: '✦' },
@@ -781,7 +781,7 @@
         break;
       case 'goto':
       case 'open': {
-        var targets = { home: '/', about: '/about', services: '/services', projects: '/projects', work: '/projects', cases: '/case-studies', contact: '/contact', playground: '/playground', admin: '/admin', privacy: '/privacy' };
+        var targets = { home: '/', about: '/about', expertise: '/expertise', skills: '/expertise', services: '/services', projects: '/projects', work: '/projects', cases: '/case-studies', 'command-center': '/command-center', command: '/command-center', contact: '/contact', playground: '/playground', admin: '/admin', privacy: '/privacy' };
         var dest = targets[(arg || '').toLowerCase()];
         if (dest) { print('Navigating to ' + dest + '…', 'ok'); setTimeout(function () { location.href = dest; }, 220); }
         else print('Unknown destination. Try: ' + Object.keys(targets).join(', '), 'err');

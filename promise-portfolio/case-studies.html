@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="css/site.css?v=4">
 <link rel="stylesheet" href="css/pages.css?v=2">
 <link rel="stylesheet" href="css/glass.css?v=1">
+<link rel="stylesheet" href="css/nav.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -34,12 +35,27 @@
     </a>
     <ul class="nav-links" id="navLinks">
       <li><a href="/">Home</a></li>
-      <li><a href="/#about">About</a></li>
-      <li><a href="/#expertise">Expertise</a></li>
-      <li><a href="/#services">Services</a></li>
-      <li><a href="projects">Projects</a></li>
-      <li><a href="case-studies" class="active" aria-current="page">Case Studies</a></li>
-      <li><a href="/#command-center">Command Center</a></li>
+      <li><a href="about">About</a></li>
+      <li><a href="services">Services</a></li>
+      <li class="nav-group">
+        <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="navWork">Work
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="nav-panel" id="navWork">
+          <a href="projects"><span class="np-glyph">&#9638;</span><span class="np-text"><b>Projects</b><small>Filter and search all work</small></span></a>
+          <a href="case-studies"><span class="np-glyph">&#9636;</span><span class="np-text"><b>Case studies</b><small>Problem, decisions, outcome</small></span></a>
+          <a href="playground"><span class="np-glyph">&#9654;</span><span class="np-text"><b>Playground</b><small>Interactive, simulated demos</small></span></a>
+        </div>
+      </li>
+      <li class="nav-group">
+        <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="navExplore">Explore
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="nav-panel" id="navExplore">
+          <a href="expertise"><span class="np-glyph">&#10022;</span><span class="np-text"><b>Expertise</b><small>Skills constellation</small></span></a>
+          <a href="command-center"><span class="np-glyph">&#9673;</span><span class="np-text"><b>Command center</b><small>What I'm building now</small></span></a>
+        </div>
+      </li>
       <li><a href="contact">Contact</a></li>
     </ul>
     <div class="nav-tools">
@@ -97,7 +113,7 @@
         <h4>Explore</h4>
         <a href="projects">Projects</a>
         <a href="playground">Playground</a>
-        <a href="/#command-center">Command center</a>
+        <a href="command-center">Command center</a>
       </div>
       <div class="f-col">
         <h4>Elsewhere</h4>
@@ -115,6 +131,7 @@
 </footer>
 
 <script src="js/site.js?v=3" defer></script>
+<script src="js/nav.js?v=1" defer></script>
 <script src="js/bot.js?v=1" defer></script>
 <script src="js/cases.js?v=2" defer></script>
 </body>

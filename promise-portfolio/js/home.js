@@ -369,8 +369,8 @@
   function renderFeatured(list) {
     var host = $('#featuredProjects');
     if (!host) return;
-    var featured = list.filter(function (p) { return p.featured; }).slice(0, 6);
-    if (!featured.length) featured = list.slice(0, 6);
+    var featured = list.filter(function (p) { return p.featured; }).slice(0, 3);
+    if (!featured.length) featured = list.slice(0, 3);
     host.innerHTML = '';
     featured.forEach(function (p, i) {
       var card = el('article', 'project-card' + (i < 2 ? ' wide' : ''));
