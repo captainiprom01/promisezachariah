@@ -336,19 +336,19 @@
       "year": "2025"
     },
     {
-      "id": "solemn",
-      "title": "SOLEMN",
-      "kicker": "Messaging & Commerce · UI/UX",
-      "description": "An e-commerce messaging app — personal chat, business messaging and storefront blended into one WhatsApp-style experience, currently in design.",
-      "problem": "Buyers and sellers wanted the ease of a chat app combined with real business and storefront features, in one place.",
-      "solution": "Designing the experience in Figma AI — merging personal messaging, a business-messaging layer and an e-commerce flow.",
-      "role": "Product and UX design",
-      "tech": ["Figma AI", "UX Flow Design", "E-Commerce"],
-      "categories": ["mobile", "creative"],
+      "id": "powen",
+      "title": "POWEN",
+      "kicker": "Campus Intelligence · AI Assistant",
+      "description": "An intelligent campus assistant — students ask in plain language about timetables, courses, results, deadlines and campus life, and get one clear answer instead of hunting through five different portals.",
+      "problem": "Students lose time jumping between notice boards, group chats and separate school portals to answer simple campus questions.",
+      "solution": "Building an assistant that understands natural campus questions, answers only from verified school information, and hands off to the right office when it cannot help.",
+      "role": "Product design and full-stack development",
+      "tech": ["AI integration", "Node.js", "PostgreSQL", "UX Flow Design"],
+      "categories": ["web", "ai-iot"],
       "status": "in-development",
-      "statusNote": "In active design, ahead of the full-stack build.",
+      "statusNote": "In active development.",
       "image": null,
-      "links": [["Design 1", "https://sew-path-63818728.figma.site"], ["Design 2", "https://peach-bounce-29076114.figma.site"]],
+      "links": [],
       "playground": null,
       "featured": false,
       "year": "2026"
@@ -561,7 +561,7 @@
   "commandCenter": {
     "building": [
       "App development — in progress",
-      "SOLEMN — messaging and commerce app, in design"
+      "POWEN — intelligent campus assistant, in development"
     ],
     "learning": ["Python", "Cybersecurity — in progress", "Networking — in progress"],
     "tools": ["Figma", "React & Node.js", "Git, GitHub, VS Code", "PostgreSQL"],

@@ -500,6 +500,7 @@ strong { font-weight: 600; color: var(--ink); }
 /* ---------- forms ---------- */
 .enquiry-form { display: grid; gap: 16px; }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 620px) { .form-grid { grid-template-columns: 1fr; } }
 .field { display: flex; flex-direction: column; gap: 7px; }
 .field.full { grid-column: 1 / -1; }
 .field label { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
@@ -514,7 +515,20 @@ strong { font-weight: 600; color: var(--ink); }
 .field.invalid input, .field.invalid select, .field.invalid textarea { border-color: var(--danger); }
 .field .err { font-size: 11.5px; color: var(--danger); display: none; }
 .field.invalid .err { display: block; }
-.field select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--dim) 50%), linear-gradient(135deg, var(--dim) 50%, transparent 50%); background-position: calc(100% - 18px) 20px, calc(100% - 13px) 20px; background-size: 5px 5px; background-repeat: no-repeat; }
+.field select {
+  appearance: none; -webkit-appearance: none;
+  padding-right: 42px;
+  cursor: pointer;
+  text-overflow: ellipsis;
+  background-image: linear-gradient(45deg, transparent 50%, var(--dim) 50%), linear-gradient(135deg, var(--dim) 50%, transparent 50%);
+  background-position: calc(100% - 22px) calc(50% - 2px), calc(100% - 17px) calc(50% - 2px);
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+.field select:hover { border-color: rgba(var(--accent-rgb), 0.38); }
+[data-theme="dark"] .field select { color-scheme: dark; }
+[data-theme="light"] .field select { color-scheme: light; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .form-banner { padding: 12px 14px; border-radius: 9px; font-size: 13px; border: 1px solid var(--line); display: none; line-height: 1.5; }
 .form-banner.show { display: block; }

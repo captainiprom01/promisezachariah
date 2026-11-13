@@ -1,6 +1,6 @@
 /* ==========================================================================
    PROMISE ZACHARIAH — shared experience layer
-   Nav, reveal, settings, terminal, command palette, ASK PROMISE, analytics.
+   Nav, reveal, settings, terminal, command palette, PZ ASSISTANT, analytics.
    ========================================================================== */
 (function () {
   'use strict';
@@ -520,7 +520,7 @@
     { label: 'Command Center', desc: 'What I am building and learning', href: '/command-center', icon: '◉' },
     { label: 'Playground', desc: 'Interactive, simulated demos', href: '/playground', icon: '▶' },
     { label: 'Contact', desc: 'Enquiry form and business card', href: '/contact', icon: '✉' },
-    { label: 'Open assistant', desc: 'Ask about the portfolio', action: function () { openAssistant(); }, icon: '✦' },
+    { label: "Open Promise's assistant", desc: 'Ask his secretary', action: function () { openAssistant(); }, icon: '✦' },
     { label: 'Open terminal', desc: 'Explore with commands', action: function () { openTerminal(); }, icon: '›_' },
     { label: 'Display settings', desc: 'Theme, accent and motion', action: function () { openDrawer(); }, icon: '⚙' },
     { label: 'View résumé', desc: 'Preview, then download', action: function () { openResume(); }, icon: '↓' },
@@ -833,29 +833,29 @@
   /* ---------------------------------------------------------------- */
   var assistant = null, aBody = null, aInput = null, aSend = null;
   var chat = [];
-  try { chat = JSON.parse(sessionStorage.getItem('pz:chat') || '[]'); } catch (e) { chat = []; }
+  try { chat = JSON.parse(sessionStorage.getItem('pz:chat:v2') || '[]'); } catch (e) { chat = []; }
 
   function saveChat() {
-    try { sessionStorage.setItem('pz:chat', JSON.stringify(chat.slice(-24))); } catch (e) {}
+    try { sessionStorage.setItem('pz:chat:v2', JSON.stringify(chat.slice(-24))); } catch (e) {}
   }
 
   function buildAssistant() {
     var launch = document.createElement('button');
     launch.className = 'assistant-launch';
     launch.id = 'assistantLaunch';
-    launch.setAttribute('aria-label', 'Ask Promise — open the portfolio assistant');
-    launch.innerHTML = '<img class="a-dot a-dp" src="/assets/cip-photo.jpg" alt="" aria-hidden="true"><span>Ask Promise</span><span class="a-ping"></span>';
+    launch.setAttribute('aria-label', "Promise's assistant — open the secretary chat");
+    launch.innerHTML = '<img class="a-dot a-dp" src="/assets/cip-photo.jpg" alt="" aria-hidden="true"><span>Ask his assistant</span><span class="a-ping"></span>';
     launch.addEventListener('click', function () { openAssistant(); });
     document.body.appendChild(launch);
 
     assistant = document.createElement('section');
     assistant.className = 'assistant';
-    assistant.setAttribute('aria-label', 'ASK PROMISE assistant');
+    assistant.setAttribute('aria-label', "Promise's assistant — personal secretary");
     assistant.innerHTML =
-      '<div class="a-head"><img class="a-avatar a-dp" src="/assets/cip-photo.jpg" alt="" aria-hidden="true"><div><b>ASK PROMISE</b><small><i></i> Portfolio assistant</small></div><button class="icon-btn close" aria-label="Close assistant">×</button></div>' +
+      '<div class="a-head"><img class="a-avatar a-dp" src="/assets/cip-photo.jpg" alt="" aria-hidden="true"><div><b>PZ ASSISTANT</b><small><i></i> Promise\'s personal secretary</small></div><button class="icon-btn close" aria-label="Close assistant">×</button></div>' +
       '<div class="a-body" aria-live="polite"></div>' +
-      '<div class="a-note">Answers come only from verified portfolio content. If it is not here, the assistant will say so.</div>' +
-      '<form class="a-form"><textarea rows="1" placeholder="Ask about work, skills, services…" aria-label="Your question" maxlength="600"></textarea><button class="a-send" type="submit" aria-label="Send question"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>';
+      '<div class="a-note">Promise\'s secretary — I answer only from his verified portfolio, and I pass anything else on to him.</div>' +
+      '<form class="a-form"><textarea rows="1" placeholder="Ask about his work, availability, services…" aria-label="Your question" maxlength="600"></textarea><button class="a-send" type="submit" aria-label="Send question"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>';
     document.body.appendChild(assistant);
     aBody = $('.a-body', assistant);
     aInput = $('textarea', assistant);
@@ -873,7 +873,7 @@
     $('.a-form', assistant).addEventListener('submit', function (e) { e.preventDefault(); submitAssistant(); });
 
     if (!chat.length) {
-      chat.push({ role: 'assistant', content: 'Hello — I\'m ASK PROMISE, the assistant for this portfolio. I can walk you through Promise\'s work, skills, services and how to get in touch. What would you like to know?' });
+      chat.push({ role: 'assistant', content: 'Hello — I\'m Promise\'s personal assistant. Think of me as his secretary: I handle questions about his work, skills, availability and services, and I\'ll take your details if you\'d like him to follow up. What can I help you with?' });
       saveChat();
     }
     renderChat();
@@ -988,6 +988,32 @@
 
   // Build the launcher (and greeting state) on every page load.
   buildAssistant();
+
+  /* ---------------------------------------------------------------- */
+  /* source protection (deterrent, not real concealment)              */
+  /* ---------------------------------------------------------------- */
+  if (!/^\/admin/.test(location.pathname)) {
+    document.addEventListener('contextmenu', function (e) {
+      var t = e.target;
+      if (t && t.closest && t.closest('input, textarea, [contenteditable="true"]')) return;
+      e.preventDefault();
+      toast('Right-click is off', 'Ask the assistant instead — or use the contact page.', '⛔');
+    });
+    document.addEventListener('keydown', function (e) {
+      var k = (e.key || '').toLowerCase();
+      var mod = e.ctrlKey || e.metaKey;
+      var blocked =
+        k === 'f12' ||
+        (mod && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) ||
+        (mod && (k === 'u' || k === 's'));
+      if (!blocked) return;
+      e.preventDefault();
+      toast('Locked', 'The code behind this site is not available here.', '⛔');
+    });
+    document.addEventListener('dragstart', function (e) {
+      if (e.target && e.target.tagName === 'IMG') e.preventDefault();
+    });
+  }
 
   /* ---------------------------------------------------------------- */
   /* keyboard shortcuts, easter eggs                                  */

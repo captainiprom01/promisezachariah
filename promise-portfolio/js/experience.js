@@ -12,9 +12,9 @@
   var SK = [
     { id: 'dev', name: 'Software Development', short: 'Software', tools: ['HTML5', 'CSS3', 'JavaScript', 'React', 'Node.js', 'REST APIs', 'MySQL', 'PostgreSQL', 'MongoDB', 'Git & GitHub'], projects: ['kinvohub', 'duka', 'pos', 'school'],
       desc: 'Front-end and back-end web development: responsive interfaces connected to APIs and databases, then deployed online.', uses: 'Building full-stack web apps, connecting interfaces to back-end services, and deploying them on Render, Vercel and Railway.', note: 'App development is still in progress.' },
-    { id: 'design', name: 'UI/UX & Product Design', short: 'UI/UX', tools: ['Figma', 'Adobe XD', 'Wireframing', 'UI design', 'Responsive layouts', 'Design systems', 'Prototyping'], projects: ['seepoint', 'trustpay', 'chopnow', 'easytp', 'smarttank', 'solemn', 'lawfirm', 'school', 'kinvohub'],
+    { id: 'design', name: 'UI/UX & Product Design', short: 'UI/UX', tools: ['Figma', 'Adobe XD', 'Wireframing', 'UI design', 'Responsive layouts', 'Design systems', 'Prototyping'], projects: ['seepoint', 'trustpay', 'chopnow', 'easytp', 'smarttank', 'powen', 'lawfirm', 'school', 'kinvohub'],
       desc: 'Designing web and mobile interfaces, from wireframes to responsive, prototyped screens.', uses: 'Turning ideas into interface designs in Figma and handing them over as working front ends.' },
-    { id: 'ai', name: 'Artificial Intelligence', short: 'AI', tools: ['Prompt engineering', 'AI-assisted coding', 'Code review & refinement', 'AI API integration', 'Figma AI'], projects: ['lawfirm', 'solemn'],
+    { id: 'ai', name: 'Artificial Intelligence', short: 'AI', tools: ['Prompt engineering', 'AI-assisted coding', 'Code review & refinement', 'AI API integration', 'Figma AI'], projects: ['lawfirm', 'powen'],
       desc: 'Using AI tools to speed up design and development, then checking and refining the output for correctness and quality.', uses: 'Structured prompts for design, coding and prototyping, and iterating on AI-generated code and interfaces.' },
     { id: 'security', name: 'Cybersecurity', short: 'Security', status: 'In progress', tools: ['Security fundamentals'], projects: [],
       desc: 'Foundational experience, with learning still in progress.', uses: 'Applying the basics while learning more.' },
