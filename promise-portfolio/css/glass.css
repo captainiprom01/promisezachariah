@@ -1,0 +1,184 @@
+/* ==========================================================================
+   Glassmorphism layer
+   Loaded after site.css / pages.css so it only re-skins existing surfaces:
+   translucent tint, frosted blur, a light-catching top edge and a soft
+   specular sheen. No layout or behaviour changes.
+   ========================================================================== */
+
+:root {
+  --glass-blur: 20px;
+  --glass-sat: 150%;
+  --glass-tint: rgba(255, 255, 255, 0.075);
+  --glass-tint-2: rgba(255, 255, 255, 0.022);
+  --glass-line: rgba(255, 255, 255, 0.12);
+  --glass-line-strong: rgba(255, 255, 255, 0.22);
+  --glass-sheen: rgba(255, 255, 255, 0.18);
+  --glass-shadow: 0 34px 80px -46px rgba(0, 0, 0, 0.95), 0 2px 12px -8px rgba(0, 0, 0, 0.7);
+  --glass-field: rgba(255, 255, 255, 0.045);
+  --glass-field-line: rgba(255, 255, 255, 0.11);
+}
+
+[data-theme="light"] {
+  --glass-tint: rgba(255, 255, 255, 0.78);
+  --glass-tint-2: rgba(255, 255, 255, 0.42);
+  --glass-line: rgba(12, 22, 40, 0.1);
+  --glass-line-strong: rgba(12, 22, 40, 0.2);
+  --glass-sheen: rgba(255, 255, 255, 0.95);
+  --glass-shadow: 0 28px 64px -38px rgba(12, 22, 40, 0.38), 0 2px 10px -6px rgba(12, 22, 40, 0.14);
+  --glass-field: rgba(255, 255, 255, 0.6);
+  --glass-field-line: rgba(12, 22, 40, 0.12);
+}
+
+/* Slightly richer ambient blooms so frosted panels have colour to pick up. */
+body::before {
+  background:
+    radial-gradient(900px 520px at 78% -8%, rgba(var(--accent-rgb), 0.18), transparent 62%),
+    radial-gradient(760px 520px at 6% 20%, rgba(139, 124, 255, 0.13), transparent 60%),
+    radial-gradient(680px 420px at 50% 110%, rgba(var(--accent-rgb), 0.08), transparent 70%);
+}
+
+/* ---------- 1. flat surfaces become frosted panes ---------- */
+.site-nav.scrolled,
+.panel,
+.service-card,
+.project-card,
+.cmd-card,
+.case-card,
+.contact-card,
+.form-panel,
+.const-panel,
+.project-media,
+.modal-box,
+.drawer,
+.assistant,
+.pos-cart {
+  background:
+    linear-gradient(152deg, var(--glass-tint), var(--glass-tint-2) 56%, rgba(var(--accent-rgb), 0.07));
+  border-color: var(--glass-line);
+  box-shadow: inset 0 1px 0 var(--glass-sheen), var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+}
+
+/* ---------- 2. surfaces that already carry their own accent gradient ---------- */
+.quote-card,
+.cta-panel,
+.const-stage,
+.bank-balance,
+.assistant-launch,
+.hero-status,
+.hero-note {
+  border-color: var(--glass-line);
+  box-shadow: inset 0 1px 0 var(--glass-sheen), var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+}
+
+/* Nav keeps its own behaviour, only gains the frosted edge. */
+.site-nav.scrolled {
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  border-bottom-color: var(--glass-line);
+}
+
+/* ---------- 3. motion: a specular lift on hover ---------- */
+.project-card:hover,
+.service-card:hover,
+.case-card:hover,
+.cmd-card:hover,
+.contact-card:hover {
+  border-color: var(--glass-line-strong);
+  box-shadow:
+    inset 0 1px 0 var(--glass-sheen),
+    0 0 0 1px rgba(var(--accent-rgb), 0.14),
+    0 44px 96px -48px rgba(0, 0, 0, 0.95);
+}
+
+/* Keep the project thumbnail pinned inside the frosted frame. */
+.project-card .pc-media,
+.case-card .case-media {
+  background-color: transparent;
+}
+
+/* ---------- 4. inset glass for fields and small chips ---------- */
+.field input,
+.field select,
+.field textarea,
+.search-field input,
+.a-form textarea,
+.sort-field select,
+.project-editor input,
+.project-editor textarea,
+.project-editor select,
+.bank-form input,
+.bank-form select,
+.hub-chat input,
+.store-toolbar input,
+.enquiry-actions select {
+  background-color: var(--glass-field);
+  border-color: var(--glass-field-line);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus,
+.search-field input:focus,
+.a-form textarea:focus {
+  border-color: rgba(var(--accent-rgb), 0.6);
+  box-shadow: inset 0 1px 0 var(--glass-sheen), 0 0 0 3px rgba(var(--accent-rgb), 0.12);
+}
+
+.a-msg.bot,
+.a-form,
+.drawer-overlay .drawer {
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+}
+
+.a-msg.bot {
+  background: linear-gradient(150deg, var(--glass-tint), var(--glass-tint-2));
+  border-color: var(--glass-line);
+  box-shadow: inset 0 1px 0 var(--glass-sheen);
+}
+
+.assistant .a-form {
+  background: color-mix(in srgb, var(--panel-2) 42%, transparent);
+}
+
+/* ---------- 5. graceful fallback without backdrop-filter ---------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-nav.scrolled,
+  .panel,
+  .service-card,
+  .project-card,
+  .cmd-card,
+  .case-card,
+  .contact-card,
+  .form-panel,
+  .const-panel,
+  .project-media,
+  .modal-box,
+  .drawer,
+  .assistant,
+  .pos-cart {
+    background: var(--panel);
+    border-color: var(--line);
+  }
+}
+
+/* ---------- 6. lighter frosting on small screens ---------- */
+@media (max-width: 620px) {
+  :root {
+    --glass-blur: 12px;
+    --glass-shadow: 0 22px 54px -38px rgba(0, 0, 0, 0.9);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-tint: rgba(10, 16, 25, 0.86);
+    --glass-tint-2: rgba(10, 16, 25, 0.74);
+  }
+}

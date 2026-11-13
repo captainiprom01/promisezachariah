@@ -1,5 +1,15 @@
 {
   "name": "promise-portfolio",
+  "version": "2.0.0",
   "private": true,
-  "engines": { "node": ">=18" }
+  "description": "Promise Captain Zachariah — interactive portfolio (static front end + Express/PostgreSQL backend)",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  }
 }

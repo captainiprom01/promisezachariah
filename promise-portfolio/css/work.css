@@ -1,0 +1,249 @@
+/* ==========================================================================
+   Work & services pages — re-skinned to the glass command bar (nav.css)
+   Loaded last. Carries the nav's language onto these two pages: frosted panes,
+   pill controls, a hairline accent edge and accent-glow hover states.
+   Only surfaces and controls change — no layout or behaviour.
+   ========================================================================== */
+
+/* ---------- 1. hero: the eyebrow becomes a nav-style accent pill ---------- */
+.page-work .page-hero .eyebrow,
+.page-service .page-hero .eyebrow {
+  padding: 7px 15px 7px 13px;
+  border: 1px solid rgba(var(--accent-rgb), 0.26);
+  border-radius: 999px;
+  background: linear-gradient(160deg, rgba(var(--accent-rgb), 0.14), rgba(var(--accent-rgb), 0.03));
+  box-shadow: inset 0 1px 0 var(--glass-sheen), 0 0 26px -14px rgba(var(--accent-rgb), 0.9);
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+}
+.page-work .page-hero .hero-meta .status {
+  box-shadow: inset 0 1px 0 var(--glass-sheen);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(150%);
+}
+
+/* ---------- 2. projects: the filter bar reads as a second command bar ---------- */
+.page-work .filter-bar {
+  position: relative;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--glass-line);
+  border-radius: 22px;
+  background: linear-gradient(158deg, var(--glass-tint), var(--glass-tint-2) 60%, rgba(var(--accent-rgb), 0.06));
+  box-shadow: inset 0 1px 0 var(--glass-sheen), var(--glass-shadow);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+}
+.page-work .filter-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  border-radius: 22px 22px 0 0;
+  background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.55), rgba(139, 124, 255, 0.4), transparent);
+  opacity: 0.7;
+  pointer-events: none;
+}
+.page-work .filter-bar .search-field { max-width: 100%; }
+.page-work .search-field input {
+  min-height: 40px;
+  border-color: var(--glass-field-line);
+  background: var(--glass-field);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.page-work .search-field input:focus {
+  border-color: rgba(var(--accent-rgb), 0.55);
+  box-shadow: inset 0 1px 0 var(--glass-sheen), 0 0 0 3px rgba(var(--accent-rgb), 0.12);
+}
+
+/* chips mirror the nav's pill links and their active state */
+.page-work .chip {
+  min-height: 34px;
+  padding: 0 13px;
+  border-color: var(--glass-line);
+  background: linear-gradient(160deg, var(--glass-tint), var(--glass-tint-2));
+  color: var(--ink-soft);
+  box-shadow: inset 0 1px 0 var(--glass-sheen);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: color 0.2s, background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.page-work .chip:hover {
+  color: var(--ink);
+  border-color: var(--glass-line-strong);
+  background: linear-gradient(160deg, rgba(var(--accent-rgb), 0.1), rgba(var(--accent-rgb), 0.03));
+}
+.page-work .chip .count { color: var(--dim); opacity: 1; }
+.page-work .chip.on {
+  color: var(--ink);
+  border-color: rgba(var(--accent-rgb), 0.34);
+  background: linear-gradient(160deg, rgba(var(--accent-rgb), 0.18), rgba(var(--accent-rgb), 0.05));
+  box-shadow: inset 0 1px 0 var(--glass-sheen), 0 0 26px -12px rgba(var(--accent-rgb), 0.9);
+}
+.page-work .chip.on .count { color: var(--accent); }
+
+/* results row + sort control */
+.page-work .results-bar { margin: 20px 2px 16px; }
+.page-work .results-bar > span { font-size: 9.5px; letter-spacing: 0.16em; }
+.page-work .sort-field select {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border-color: var(--glass-field-line);
+  background: var(--glass-field);
+  color: var(--ink-soft);
+  box-shadow: inset 0 1px 0 var(--glass-sheen);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.page-work .sort-field select:hover { border-color: var(--glass-line-strong); color: var(--ink); }
+
+/* ---------- 3. project cards: frosted frame, hairline edge, accent glow ---------- */
+.page-work .project-card {
+  border-color: var(--glass-line);
+  box-shadow: inset 0 1px 0 var(--glass-sheen), var(--glass-shadow);
+  transition: border-color 0.35s, box-shadow 0.35s;
+}
+.page-work .project-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.5), rgba(139, 124, 255, 0.38), transparent);
+  opacity: 0.6;
+  pointer-events: none;
+}
+.page-work .project-card:hover {
+  border-color: rgba(var(--accent-rgb), 0.32);
+  box-shadow:
+    inset 0 1px 0 var(--glass-sheen),
+    0 0 0 1px rgba(var(--accent-rgb), 0.12),
+    0 44px 96px -48px rgba(0, 0, 0, 0.95),
+    0 0 44px -30px rgba(var(--accent-rgb), 0.9);
+}
+.page-work .project-card .pc-media { border-bottom-color: var(--glass-line); }
+.page-work .project-card .pc-index {
+  padding: 4px 9px;
+  border: 1px solid var(--glass-line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 66%, transparent);
+  color: var(--ink-soft);
+  font-size: 8.5px;
+  letter-spacing: 0.16em;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.page-work .project-card .pc-status {
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 var(--glass-sheen);
+}
+.page-work .project-card .pc-kicker { color: var(--accent); opacity: 0.85; letter-spacing: 0.16em; }
+.page-work .project-card .tag {
+  border-color: var(--glass-field-line);
+  background: var(--glass-field);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.page-work .project-card .pc-arrow {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--glass-line);
+  border-radius: 50%;
+  background: linear-gradient(150deg, rgba(var(--accent-rgb), 0.16), rgba(139, 124, 255, 0.12));
+  box-shadow: inset 0 1px 0 var(--glass-sheen);
+  font-size: 12px;
+  line-height: 1;
+}
+.page-work .empty-state {
+  border-style: solid;
+  border-color: var(--glass-line);
+  background: linear-gradient(158deg, var(--glass-tint), var(--glass-tint-2));
+  box-shadow: inset 0 1px 0 var(--glass-sheen);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+}
+
+/* ---------- 4. services: glyph tiles and glow, same as the nav panels ---------- */
+.page-service .service-card {
+  border-color: var(--glass-line);
+  border-radius: 18px;
+  box-shadow: inset 0 1px 0 var(--glass-sheen), var(--glass-shadow);
+  transition: transform 0.3s var(--ease), border-color 0.3s, box-shadow 0.3s;
+}
+.page-service .service-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  border-radius: 18px 18px 0 0;
+  background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.5), rgba(139, 124, 255, 0.38), transparent);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.page-service .service-card:hover {
+  border-color: rgba(var(--accent-rgb), 0.34);
+  transform: translateY(-4px);
+  box-shadow:
+    inset 0 1px 0 var(--glass-sheen),
+    0 0 0 1px rgba(var(--accent-rgb), 0.12),
+    0 40px 90px -46px rgba(0, 0, 0, 0.95);
+}
+.page-service .service-card .s-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border-color: var(--glass-line);
+  background: linear-gradient(150deg, rgba(var(--accent-rgb), 0.16), rgba(139, 124, 255, 0.12));
+  box-shadow: inset 0 1px 0 var(--glass-sheen);
+}
+.page-service .service-card .s-kicker { color: var(--accent); opacity: 0.8; }
+.page-service .service-card .s-more { transition: gap 0.25s var(--ease), color 0.25s; }
+.page-service .service-card:hover .s-more { gap: 10px; }
+
+.page-service .stack-note {
+  margin-top: 22px;
+  padding: 14px 18px;
+  border: 1px solid var(--glass-line);
+  border-left: 2px solid rgba(var(--accent-rgb), 0.55);
+  border-radius: 0 14px 14px 0;
+  background: linear-gradient(158deg, var(--glass-tint), var(--glass-tint-2));
+  box-shadow: inset 0 1px 0 var(--glass-sheen);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+}
+
+/* engagement cards join the same family */
+.page-service .cmd-card {
+  border-color: var(--glass-line);
+  border-radius: 16px;
+  box-shadow: inset 0 1px 0 var(--glass-sheen), var(--glass-shadow);
+  transition: transform 0.3s var(--ease), border-color 0.3s, box-shadow 0.3s;
+}
+.page-service .cmd-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(var(--accent-rgb), 0.28);
+  box-shadow: inset 0 1px 0 var(--glass-sheen), 0 0 0 1px rgba(var(--accent-rgb), 0.1), 0 36px 80px -48px rgba(0, 0, 0, 0.95);
+}
+
+/* ---------- 5. fallback without backdrop-filter ---------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .page-work .filter-bar,
+  .page-work .chip,
+  .page-work .project-card .pc-index,
+  .page-work .empty-state,
+  .page-service .stack-note {
+    background: var(--panel);
+    border-color: var(--line);
+  }
+}
+
+/* ---------- 6. small screens clear the extra padding ---------- */
+@media (max-width: 620px) {
+  .page-work .filter-bar { padding: 10px; border-radius: 18px; }
+  .page-work .filter-bar::before { border-radius: 18px 18px 0 0; }
+  .page-work .chip { min-height: 32px; font-size: 12px; }
+}
