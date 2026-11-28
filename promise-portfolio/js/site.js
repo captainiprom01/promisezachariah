@@ -831,7 +831,7 @@
   /* ---------------------------------------------------------------- */
   /* ASK PROMISE assistant                                            */
   /* ---------------------------------------------------------------- */
-  var assistant = null, aBody = null, aInput = null, aSend = null;
+  var assistant = null, aLaunch = null, aBody = null, aInput = null, aSend = null, aRequest = null, aFocusReturn = null;
   var chat = [];
   try { chat = JSON.parse(sessionStorage.getItem('pz:chat:v2') || '[]'); } catch (e) { chat = []; }
 
@@ -844,16 +844,24 @@
     launch.className = 'assistant-launch';
     launch.id = 'assistantLaunch';
     launch.setAttribute('aria-label', "Promise's assistant — open the secretary chat");
+    launch.setAttribute('aria-controls', 'promiseAssistant');
+    launch.setAttribute('aria-expanded', 'false');
     launch.innerHTML = '<img class="a-dot a-dp" src="/assets/cip-photo.jpg" alt="" aria-hidden="true"><span>Ask his assistant</span><span class="a-ping"></span>';
     launch.addEventListener('click', function () { openAssistant(); });
     document.body.appendChild(launch);
+    aLaunch = launch;
 
     assistant = document.createElement('section');
     assistant.className = 'assistant';
+    assistant.id = 'promiseAssistant';
+    assistant.setAttribute('role', 'dialog');
+    assistant.setAttribute('aria-modal', 'true');
+    assistant.setAttribute('aria-labelledby', 'assistantTitle');
+    assistant.setAttribute('aria-hidden', 'true');
     assistant.setAttribute('aria-label', "Promise's assistant — personal secretary");
     assistant.innerHTML =
-      '<div class="a-head"><img class="a-avatar a-dp" src="/assets/cip-photo.jpg" alt="" aria-hidden="true"><div><b>PZ ASSISTANT</b><small><i></i> Promise\'s personal secretary</small></div><button class="icon-btn close" aria-label="Close assistant">×</button></div>' +
-      '<div class="a-body" aria-live="polite"></div>' +
+      '<div class="a-head"><img class="a-avatar a-dp" src="/assets/cip-photo.jpg" alt="" aria-hidden="true"><div><b id="assistantTitle">PZ ASSISTANT</b><small><i></i> Promise\'s personal secretary</small></div><button class="icon-btn close" type="button" aria-label="Close assistant">×</button></div>' +
+      '<div class="a-body" role="log" aria-live="polite" aria-relevant="additions text"></div>' +
       '<div class="a-note">Promise\'s secretary — I answer only from his verified portfolio, and I pass anything else on to him.</div>' +
       '<form class="a-form"><textarea rows="1" placeholder="Ask about his work, availability, services…" aria-label="Your question" maxlength="600"></textarea><button class="a-send" type="submit" aria-label="Send question"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>';
     document.body.appendChild(assistant);
@@ -862,7 +870,15 @@
     aSend = $('.a-send', assistant);
 
     $('.close', assistant).addEventListener('click', closeAssistant);
-    assistant.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAssistant(); });
+    assistant.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); closeAssistant(); return; }
+      if (e.key !== 'Tab') return;
+      var focusable = Array.prototype.slice.call(assistant.querySelectorAll('button:not([disabled]), textarea:not([disabled]), a[href]'));
+      if (!focusable.length) return;
+      var first = focusable[0], last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
     aInput.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submitAssistant(); }
     });
@@ -873,7 +889,7 @@
     $('.a-form', assistant).addEventListener('submit', function (e) { e.preventDefault(); submitAssistant(); });
 
     if (!chat.length) {
-      chat.push({ role: 'assistant', content: 'Hello — I\'m Promise\'s personal assistant. Think of me as his secretary: I handle questions about his work, skills, availability and services, and I\'ll take your details if you\'d like him to follow up. What can I help you with?' });
+      chat.push({ role: 'assistant', content: 'Hello — I\'m Promise\'s personal assistant. Think of me as his secretary: I handle questions about his work, skills, availability and services, and I can point you to the enquiry form if you\'d like him to follow up. What can I help you with?' });
       saveChat();
     }
     renderChat();
@@ -933,17 +949,19 @@
 
   function openAssistant() {
     if (!assistant) buildAssistant();
+    aFocusReturn = document.activeElement;
     assistant.classList.add('open');
-    var launch = $('#assistantLaunch');
-    if (launch) launch.style.display = 'none';
+    assistant.setAttribute('aria-hidden', 'false');
+    if (aLaunch) { aLaunch.style.display = 'none'; aLaunch.setAttribute('aria-expanded', 'true'); }
     setTimeout(function () { aInput.focus(); }, 120);
     track('assistant', { section: 'open' });
   }
   function closeAssistant() {
     if (!assistant) return;
     assistant.classList.remove('open');
-    var launch = $('#assistantLaunch');
-    if (launch) launch.style.display = '';
+    assistant.setAttribute('aria-hidden', 'true');
+    if (aLaunch) { aLaunch.style.display = ''; aLaunch.setAttribute('aria-expanded', 'false'); }
+    if (aFocusReturn && typeof aFocusReturn.focus === 'function') aFocusReturn.focus();
   }
 
   function submitAssistant() {
@@ -957,16 +975,23 @@
 
     var typing = document.createElement('div');
     typing.className = 'a-msg bot a-typing';
-    typing.innerHTML = '<i></i><i></i><i></i>';
+    typing.setAttribute('role', 'status');
+    typing.innerHTML = '<span class="sr-only">Assistant is thinking</span><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>';
     aBody.appendChild(typing);
     aBody.scrollTop = aBody.scrollHeight;
     aSend.disabled = true;
+    aInput.disabled = true;
+    assistant.setAttribute('aria-busy', 'true');
 
     var historyPayload = chat.slice(-7, -1).map(function (m) { return { role: m.role, content: m.content }; });
+    aRequest = window.AbortController ? new AbortController() : null;
+    var timeout = setTimeout(function () { if (aRequest) aRequest.abort(); }, 22000);
     fetch('/api/assistant', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
       body: JSON.stringify({ message: text, history: historyPayload }),
+      signal: aRequest ? aRequest.signal : undefined,
     })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (res) {
@@ -979,11 +1004,20 @@
       })
       .catch(function (err) {
         typing.remove();
-        chat.push({ role: 'assistant', content: err.message + ' You can email promisecaptainzachariah@gmail.com or use /contact.' });
+        var message = err.name === 'AbortError' ? 'The assistant took too long to respond.' : (err.message || 'The assistant could not answer right now.');
+        chat.push({ role: 'assistant', content: message + ' You can email promisecaptainzachariah@gmail.com or use /contact.' });
         saveChat();
         renderChat();
       })
-      .finally(function () { aSend.disabled = false; aInput.focus(); });
+      .finally(function () {
+        clearTimeout(timeout);
+        aRequest = null;
+        aSend.disabled = false;
+        aInput.disabled = false;
+        assistant.setAttribute('aria-busy', 'false');
+        if (assistant.classList.contains('open')) aInput.focus();
+        else if (aLaunch) aLaunch.focus();
+      });
   }
 
   // Build the launcher (and greeting state) on every page load.
