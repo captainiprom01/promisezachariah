@@ -767,6 +767,16 @@ strong { font-weight: 600; color: var(--ink); }
 body.menu-open .bot-say { opacity: 0 !important; visibility: hidden; }
 @media (max-width: 560px) { .brand-mark.bot-box { width: 38px; height: 38px; } }
 
+/* ---------- text rhythm ---------- */
+.section-intro, .section-note { line-height: 1.75; }
+.about-copy p + p, .project-block p + p, .case-section p + p, .form-panel > p + p, .contact-side p + p { margin-top: 1rem; }
+.service-card p, .project-card p, .case-card p, .cmd-card li, .process-row p { line-height: 1.75; }
+.service-card p, .project-card p, .case-card p { margin-top: 12px; }
+.cmd-card ul { gap: 14px; }
+.process-row { row-gap: 12px; }
+.quote-card blockquote { line-height: 1.45; }
+.a-msg { line-height: 1.7; }
+
 /* profile photo used as the mark / display picture */
 .brand-mark.brand-dp { border-radius: 50%; object-fit: cover; object-position: 50% 18%; background: var(--panel-2); border: 1px solid rgba(var(--accent-rgb), 0.45); }
 .assistant-launch .a-dot.a-dp { object-fit: cover; object-position: 50% 18%; border: 1px solid rgba(var(--accent-rgb), 0.5); }
