@@ -122,14 +122,8 @@
     window.requestAnimationFrame(loop);
   }
 
+  // Three.js is optional. Keep the accessible PZ text fallback visible when it is not bundled.
   if (window.THREE) init();
-  else {
-    var s = document.createElement('script');
-    s.src = '/assets/vendor/three.min.js';
-    s.async = true;
-    s.onload = init;
-    document.head.appendChild(s);
-  }
 
   /* speech bubbles */
   function say(text, ms) {

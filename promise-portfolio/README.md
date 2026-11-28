@@ -9,9 +9,10 @@ in the content model invents clients, metrics, qualifications or testimonials.
 
 ## Stack
 
-- **Front end** — semantic HTML, a custom CSS design system and vanilla ES
-  modules/scripts (no build step). Three.js r160 is vendored locally for the
-  hero scene, with a canvas fallback when WebGL is unavailable.
+- **Front end** — semantic HTML, a custom CSS design system and vanilla
+  JavaScript (no build step). The hero scene is a dependency-free 2D canvas
+  renderer; the navigation bot keeps an accessible PZ text fallback when an
+  optional WebGL renderer is not bundled.
 - **Backend** — Node.js 22, Express 4 and PostgreSQL (`pg`).
 - **Database** — PostgreSQL 16. Schema is created on boot; projects are seeded
   from `data/portfolio.json`.
@@ -50,11 +51,16 @@ DATABASE_URL=postgres://user:pass@host:5432/portfolio PORT=3000 npm start
 
 The schema is migrated and content seeded at startup, idempotently.
 
+For a front-end/API smoke test without PostgreSQL, omit `DATABASE_URL`. The
+server starts in an explicit in-memory development mode; enquiries and admin
+changes are discarded when the process stops. The health endpoint reports
+this as `mode: "memory-development"`.
+
 ### Environment variables
 
 | Variable | Required | Purpose |
 | --- | --- | --- |
-| `DATABASE_URL` | yes | PostgreSQL connection string |
+| `DATABASE_URL` | production/persistent mode | PostgreSQL connection string; omit only for the non-persistent development fallback |
 | `ADMIN_PASSWORD` | for admin | Enables `/admin.html` sign-in. Without it the login returns 503. |
 | `OPENAI_API_KEY` | optional | Enables conversational ASK PROMISE answers |
 | `OPENAI_BASE_URL` | optional | OpenAI-compatible endpoint (default `https://api.openai.com/v1`) |
@@ -128,34 +134,35 @@ managed database). `vercel.json` remains for the legacy static configuration.
 
 ## Verification performed
 
-- Home renders with the live Three.js scene and a canvas fallback path;
-  project/service/skill/timeline content is populated from the API.
-- Constellation node selection updates the detail panel; service cards open
-  capability overlays.
-- Projects: 11 loaded, fintech filter returns TrustPay + Seepoint, search
-  “kinvo” returns KinvoHub.
-- Project detail: KinvoHub live status, 9 case-study sections, working links.
-- Case studies: 5 entries.
-- Playground: SmartTank critical alert at 12%; POS cart + VAT + receipt;
-  Seepoint transfer updates balance/history; KinvoHub task progress and demo
-  assistant; Duka search/add/checkout.
-- Contact: enquiry saved with reference #0001 (test record removed), QR and
-  vCard present.
-- Assistant: answers from verified knowledge in knowledge mode (no LLM key).
-- Terminal: `projects` returns real project data; theme toggle and mobile menu
-  work, with no horizontal overflow at 390 px.
-- Admin API rejects unauthenticated requests; login is disabled until
-  `ADMIN_PASSWORD` is set.
+Source and terminal checks completed during the audit:
 
-Not automatically verified: the LLM answer path and Resend email notification
-(no credentials in the sandbox), and authenticated admin CRUD screens (requires
-the owner's password).
+- All JavaScript files pass `node --check`; `git diff --check` passes.
+- The Express server starts without PostgreSQL in explicit
+  `memory-development` mode; `/api/health` reports `db: false` and that mode.
+- HTTP 200 checks pass for `/`, `/about`, `/projects`, the KinvoHub project
+  route, `/api/knowledge`, `/api/projects`, `/manus-routes.json`, and the
+  restored CSS/JavaScript assets. `.html` routes redirect to clean URLs.
+- Invalid enquiry input returns structured validation errors; the knowledge
+  assistant returns grounded content; the vCard endpoint returns a valid
+  downloadable vCard; unauthenticated admin API requests return HTTP 401.
+- The canonical portfolio data contains 11 projects and 5 case studies; source
+  inspection covers the interactive project filters, playground simulations,
+  theme/menu handlers, form behavior, and responsive CSS rules.
+
+Browser screenshots, console logs, and real PostgreSQL-backed CRUD were not
+available in this sandbox. Visual behavior at small mobile, larger mobile,
+tablet, laptop, desktop, and wide widths is covered by source-level responsive
+rules but remains recommended for a final browser pass.
+
+Not automatically verified: the LLM answer path, Resend email notification,
+PostgreSQL-backed persistence (no database credentials in the sandbox), and
+authenticated admin CRUD screens (requires the owner's password).
 
 ## Notes
 
-- Legacy files (`css/style.css`, `js/main.js`, `js/experience.js`,
-  `js/hero3d.js`, `js/music.js`, `js/bot.js`, `api/contact.js`, `api/music.js`)
-  are retained from the previous static site but are no longer referenced by
-  the new pages.
+- Legacy files (`css/style.css`, `js/main.js`, `js/experience.js`, `js/music.js`,
+  `api/contact.js`, `api/music.js`) are retained from the previous static site.
+  `js/hero3d.js` is retained as the source of the current dependency-free
+  `js/hero.js` alias; `js/bot.js` is still used for its speech-bubble behavior.
 - Playgrounds are intentionally isolated simulations. They never connect to
   real banking, payment or sensor systems.

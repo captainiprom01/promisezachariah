@@ -31,7 +31,6 @@ app.use(express.json({ limit: '64kb' }));
 app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
-  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
   res.setHeader(
     'Content-Security-Policy',
@@ -136,7 +135,7 @@ function slug(s) {
 app.get('/api/health', async (req, res) => {
   try {
     await db.pool.query('SELECT 1');
-    res.json({ ok: true, db: true, time: new Date().toISOString() });
+    res.json({ ok: true, db: Boolean(db.persistent), mode: db.persistent ? 'postgres' : 'memory-development', time: new Date().toISOString() });
   } catch (err) {
     res.status(503).json({ ok: false, db: false, error: 'Database unavailable' });
   }
