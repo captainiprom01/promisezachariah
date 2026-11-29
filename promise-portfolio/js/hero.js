@@ -36,13 +36,13 @@
 
   var S = null; // state of the running scene
   function init() {
-    var cv = document.getElementById('heroScene');
+    var cv = document.getElementById('hero-canvas') || document.getElementById('heroScene');
     if (!cv) { dispose(); return; }
     if (S && S.cv === cv) return;
     dispose();
     var ctx = cv.getContext && cv.getContext('2d'); if (!ctx) return;
-    var hero = cv.parentNode, reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var st = { cv: cv, ctx: ctx, hero: hero, W: 0, H: 0, dpr: 1, cx: 0, cy: 0, sc: 1, mx: 0, my: 0, tx: 0, ty: 0, visible: true, raf: 0, t0: performance.now(), parts: [], small: false, gold: hex(getComputedStyle(document.documentElement).getPropertyValue('--gold')) };
+    var hero = cv.parentNode, root = cv.closest('.hero') || hero, reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var st = { cv: cv, ctx: ctx, hero: hero, W: 0, H: 0, dpr: 1, cx: 0, cy: 0, sc: 1, mx: 0, my: 0, tx: 0, ty: 0, visible: true, raf: 0, t0: performance.now(), parts: [], small: false, gold: hex(getComputedStyle(document.documentElement).getPropertyValue('--accent')) };
     S = st;
     function resize() {
       st.dpr = Math.min(window.devicePixelRatio || 1, 2); st.W = hero.clientWidth; st.H = hero.clientHeight; st.small = st.W < 760;
@@ -105,13 +105,38 @@
       draw((now - st.t0) / 1000);
     }
     function move(e) { var r = hero.getBoundingClientRect(); st.mx = ((e.clientX - r.left) / r.width - 0.5) * 2; st.my = ((e.clientY - r.top) / r.height - 0.5) * 2; }
-    function accent() { st.gold = hex(getComputedStyle(document.documentElement).getPropertyValue('--gold')); if (reduce) draw(3); }
+    function accent() { st.gold = hex(getComputedStyle(document.documentElement).getPropertyValue('--accent')); if (reduce) draw(3); }
     st.io = new IntersectionObserver(function (es) { st.visible = es[0].isIntersecting; if (st.visible && hero.clientWidth && st.W !== hero.clientWidth) resize(); }, { threshold: 0 }); st.io.observe(hero);
-    hero.addEventListener('pointermove', move); window.addEventListener('resize', resize); window.addEventListener('pz-accent', accent);
-    st.off = function () { hero.removeEventListener('pointermove', move); window.removeEventListener('resize', resize); window.removeEventListener('pz-accent', accent); st.io.disconnect(); };
+    hero.addEventListener('pointermove', move); window.addEventListener('resize', resize); window.addEventListener('pz:settings', accent);
+    st.portraitOff = initPortrait(root, reduce);
+    st.off = function () { hero.removeEventListener('pointermove', move); window.removeEventListener('resize', resize); window.removeEventListener('pz:settings', accent); st.portraitOff && st.portraitOff(); st.io.disconnect(); };
     resize(); cv.classList.add('ready');
     if (!reduce) st.raf = window.requestAnimationFrame(frame);
   }
+  function initPortrait(root, reduce) {
+    var card = root.querySelector('[data-portrait-card]');
+    if (!card || reduce) return;
+    var target = { x: 0, y: 0 }, current = { x: 0, y: 0 }, frame = 0;
+    function move(e) {
+      var r = root.getBoundingClientRect();
+      target.x = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
+      target.y = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
+    }
+    function leave() { target.x = 0; target.y = 0; }
+    function loop() {
+      current.x += (target.x - current.x) * 0.08;
+      current.y += (target.y - current.y) * 0.08;
+      card.style.setProperty('--portrait-x', current.x.toFixed(3));
+      card.style.setProperty('--portrait-y', current.y.toFixed(3));
+      frame = window.requestAnimationFrame(loop);
+    }
+    root.addEventListener('pointermove', move, { passive: true });
+    root.addEventListener('pointerleave', leave, { passive: true });
+    window.addEventListener('scroll', function () { card.style.setProperty('--portrait-scroll', Math.min(1, window.scrollY / Math.max(1, root.offsetHeight))); }, { passive: true });
+    frame = window.requestAnimationFrame(loop);
+    return function () { window.cancelAnimationFrame(frame); root.removeEventListener('pointermove', move); root.removeEventListener('pointerleave', leave); };
+  }
   function dispose() { if (!S) return; window.cancelAnimationFrame(S.raf); S.off && S.off(); S = null; }
   window.pzHero = { init: init, dispose: dispose };
+  init();
 })();
