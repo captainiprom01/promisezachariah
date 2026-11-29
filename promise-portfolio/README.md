@@ -127,10 +127,13 @@ build.
 5. Point the domain at the host and update the canonical/OG URLs, sitemap and
    `robots.txt` if the domain changes.
 
-The previous deployment target was Vercel with two serverless functions. Vercel
-can still serve the front end, but the Express API and PostgreSQL need a Node
-host (or a refactor of `server/index.js` into Vercel functions backed by a
-managed database). `vercel.json` remains for the legacy static configuration.
+Vercel can still serve the front end and the repository now includes compatible
+serverless fallbacks for the public knowledge, projects, config, GitHub, vCard
+and enquiry routes under `api/`. Those fallbacks use the verified JSON content
+and the existing Resend handler; they do not provide PostgreSQL-backed admin,
+analytics or durable enquiry storage. The full API and owner dashboard still
+require the Express/PostgreSQL deployment described above. `vercel.json` remains
+for the legacy static configuration.
 
 ## Verification performed
 
@@ -145,6 +148,9 @@ Source and terminal checks completed during the audit:
 - Invalid enquiry input returns structured validation errors; the knowledge
   assistant returns grounded content; the vCard endpoint returns a valid
   downloadable vCard; unauthenticated admin API requests return HTTP 401.
+- Clean public routes, API fallbacks, canonical/OG metadata, sitemap/robots
+  consistency, the static portfolio QR asset and changed script cache versions
+  pass source and local HTTP smoke checks.
 - The canonical portfolio data contains 11 projects and 5 case studies; source
   inspection covers the interactive project filters, playground simulations,
   theme/menu handlers, form behavior, and responsive CSS rules.

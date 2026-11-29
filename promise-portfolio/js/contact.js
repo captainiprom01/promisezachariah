@@ -26,7 +26,12 @@
 
   function fieldOf(name) { return form.querySelector('[name="' + name + '"]'); }
   function wrapper(name) { var f = fieldOf(name); return f ? f.closest('.field') : null; }
-  function setInvalid(name, bad) { var w = wrapper(name); if (w) w.classList.toggle('invalid', bad); }
+  function setInvalid(name, bad) {
+    var input = fieldOf(name);
+    var w = wrapper(name);
+    if (w) w.classList.toggle('invalid', bad);
+    if (input) input.setAttribute('aria-invalid', String(Boolean(bad)));
+  }
 
   function validate() {
     var errors = {};
@@ -64,15 +69,22 @@
 
   /* v3 reCAPTCHA issues a fresh token per submission */
   function requestToken() {
-    if (!captchaKey || !window.grecaptcha || !window.grecaptcha.execute) return Promise.resolve();
-    /* never leave the submit hanging if Google's script stalls */
-    var timeout = new Promise(function (resolve) { setTimeout(resolve, 4000); });
-    return Promise.race([
-      window.grecaptcha.execute(captchaKey, { action: 'enquiry' })
-        .then(function (token) { recaptchaToken = token; })
-        .catch(function () {}),
-      timeout,
-    ]);
+    if (!captchaKey) return Promise.resolve(true);
+    recaptchaToken = '';
+    return new Promise(function (resolve) {
+      var started = Date.now();
+      function waitForCaptcha() {
+        if (window.grecaptcha && window.grecaptcha.execute) {
+          window.grecaptcha.execute(captchaKey, { action: 'enquiry' })
+            .then(function (token) { recaptchaToken = token || ''; resolve(Boolean(recaptchaToken)); })
+            .catch(function () { resolve(false); });
+          return;
+        }
+        if (Date.now() - started >= 4000) { resolve(false); return; }
+        setTimeout(waitForCaptcha, 100);
+      }
+      waitForCaptcha();
+    });
   }
 
   form.addEventListener('submit', function (e) {
@@ -86,7 +98,13 @@
       return;
     }
 
-    requestToken().then(sendEnquiry);
+    requestToken().then(function (ready) {
+      if (!ready) {
+        banner('err', 'Spam protection is still loading. Please wait a moment and try again.');
+        return;
+      }
+      sendEnquiry();
+    });
   });
 
   function sendEnquiry() {
@@ -150,6 +168,7 @@
       .finally(function () {
         submit.disabled = false;
         submit.innerHTML = original;
+        recaptchaToken = '';
       });
   }
 
@@ -168,30 +187,4 @@
     })
     .catch(function () {});
 
-  /* QR code for the digital business card */
-  var qrHost = document.getElementById('qr');
-  if (qrHost) {
-    var url = 'https://promisezachariah.vercel.app/';
-    var tries = 0;
-    (function draw() {
-      if (window.QRCode) {
-        try {
-          qrHost.innerHTML = '';
-          new window.QRCode(qrHost, {
-            text: url,
-            width: 92,
-            height: 92,
-            colorDark: '#05070c',
-            colorLight: '#ffffff',
-            correctLevel: window.QRCode.CorrectLevel.M,
-          });
-        } catch (e) {
-          qrHost.textContent = url;
-        }
-        return;
-      }
-      if (tries++ < 40) return setTimeout(draw, 100);
-      qrHost.textContent = url;
-    })();
-  }
 })();

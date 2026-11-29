@@ -1074,6 +1074,14 @@
     if (e.key === 'Escape') {
       closePalette(); closeTerminal(); closeAssistant(); closeDrawer();
       if (lb) closeLb();
+      if (links && links.classList.contains('open')) {
+        links.classList.remove('open');
+        document.body.classList.remove('menu-open');
+        if (toggle) {
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.focus();
+        }
+      }
       return;
     }
     if (typing) return;

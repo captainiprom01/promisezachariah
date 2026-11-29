@@ -26,7 +26,7 @@
   var LABELS = { all: 'All work', web: 'Web applications', mobile: 'Mobile applications', design: 'UI/UX design', 'ai-iot': 'AI & IoT', fintech: 'Fintech', creative: 'Creative', infrastructure: 'Infrastructure & security' };
 
   fetch('/api/projects')
-    .then(function (r) { return r.json(); })
+    .then(function (r) { if (!r.ok) throw new Error('projects ' + r.status); return r.json(); })
     .then(function (d) {
       all = d.projects || [];
       loaded = true;

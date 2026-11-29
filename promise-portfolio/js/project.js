@@ -36,6 +36,8 @@
     wrap.appendChild(a);
     root.appendChild(wrap);
     document.title = 'Project not found — Promise Captain Zachariah';
+    var canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.href = new URL('/projects', location.origin).href;
   }
 
   Promise.all([
@@ -57,6 +59,23 @@
     document.title = p.title + ' — Promise Captain Zachariah';
     var desc = document.querySelector('meta[name="description"]');
     if (desc) desc.setAttribute('content', p.description || p.title);
+    var projectUrl = new URL('/project?id=' + encodeURIComponent(p.id), location.origin).href;
+    var canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.href = projectUrl;
+    var ogTitle = document.querySelector('meta[property="og:title"]');
+    var ogDescription = document.querySelector('meta[property="og:description"]');
+    var ogUrl = document.querySelector('meta[property="og:url"]');
+    var ogImage = document.querySelector('meta[property="og:image"]');
+    if (ogTitle) ogTitle.setAttribute('content', p.title + ' — Promise Captain Zachariah');
+    if (ogDescription) ogDescription.setAttribute('content', p.description || p.title);
+    if (ogUrl) ogUrl.setAttribute('content', projectUrl);
+    if (ogImage && p.image) ogImage.setAttribute('content', new URL('/' + p.image.replace(/^\//, ''), location.origin).href);
+    var twitterTitle = document.querySelector('meta[name="twitter:title"]');
+    var twitterDescription = document.querySelector('meta[name="twitter:description"]');
+    var twitterImage = document.querySelector('meta[name="twitter:image"]');
+    if (twitterTitle) twitterTitle.setAttribute('content', p.title + ' — Promise Captain Zachariah');
+    if (twitterDescription) twitterDescription.setAttribute('content', p.description || p.title);
+    if (twitterImage && p.image) twitterImage.setAttribute('content', new URL('/' + p.image.replace(/^\//, ''), location.origin).href);
     root.innerHTML = '';
 
     /* hero */
@@ -93,6 +112,9 @@
       var img = el('img');
       img.src = p.image;
       img.alt = p.title + ' preview';
+      img.width = 1280;
+      img.height = 800;
+      img.decoding = 'async';
       img.loading = 'lazy';
       media.appendChild(img);
       main.appendChild(media);
@@ -154,7 +176,7 @@
             btn.setAttribute('data-title', item.title + ' — ' + item.desc);
             btn.type = 'button';
             var im = el('img');
-            im.src = item.src; im.alt = item.title; im.loading = 'lazy';
+            im.src = item.src; im.alt = item.title; im.width = 640; im.height = 480; im.decoding = 'async'; im.loading = 'lazy';
             btn.appendChild(im);
             grid.appendChild(btn);
           });
