@@ -993,7 +993,18 @@
       body: JSON.stringify({ message: text, history: historyPayload }),
       signal: aRequest ? aRequest.signal : undefined,
     })
-      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (r) {
+        return r.text().then(function (raw) {
+          var d;
+          try { d = JSON.parse(raw); }
+          catch (e) {
+            throw new Error(r.status === 404
+              ? 'The assistant is not connected on this deployment yet.'
+              : 'The assistant returned an invalid response.');
+          }
+          return { ok: r.ok, d: d };
+        });
+      })
       .then(function (res) {
         typing.remove();
         if (!res.ok || !res.d.ok) throw new Error((res.d && res.d.error) || 'The assistant could not answer right now.');
