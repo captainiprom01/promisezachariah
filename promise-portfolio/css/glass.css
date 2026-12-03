@@ -34,6 +34,7 @@ body::before {
   background:
     radial-gradient(900px 520px at 78% -8%, rgba(var(--accent-rgb), 0.18), transparent 62%),
     radial-gradient(760px 520px at 6% 20%, rgba(139, 124, 255, 0.13), transparent 60%),
+    radial-gradient(520px 360px at 92% 72%, rgba(var(--accent-3-rgb), 0.1), transparent 68%),
     radial-gradient(680px 420px at 50% 110%, rgba(var(--accent-rgb), 0.08), transparent 70%);
 }
 
