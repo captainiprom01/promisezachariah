@@ -7,19 +7,6 @@
   var views = $$('[data-view]'), bundle = views.length > 0;
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
-  /* boot screen (once per session) */
-  try {
-    if (!reduce && !sessionStorage.getItem('pz-boot')) {
-      sessionStorage.setItem('pz-boot', '1');
-      var b = document.createElement('div'); b.id = 'boot'; b.innerHTML = '<div class="boot-box"><img class="boot-logo" src="assets/logo-mark.png" alt=""><div class="boot-text"></div></div>'; document.body.appendChild(b);
-      var lines = ['$ booting portfolio…', '$ loading 11 works… ok', '$ waking up the bot… ok', '$ ready.'], li = 0, out = b.querySelector('.boot-text');
-      var iv = setInterval(function () {
-        out.textContent += (li ? '\n' : '') + lines[li++];
-        if (li >= lines.length) { clearInterval(iv); setTimeout(function () { b.classList.add('out'); setTimeout(function () { b.remove(); }, 600); }, 350); }
-      }, 260);
-    }
-  } catch (e) { /* storage blocked — skip the intro */ }
-
   /* typed roles (re-finds #typed each tick so it survives page swaps) */
   if (!reduce) {
     var P = ['a Full-Stack Developer', 'a UI/UX Designer', 'an App Developer (in progress)', 'into Cybersecurity & Networking (in progress)', 'a Graphics Designer', 'a CCTV Installer', 'an AI Prompt Engineer', 'a Photographer', 'a Cinematographer'];

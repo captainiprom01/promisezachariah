@@ -478,10 +478,6 @@ body.leaving main{opacity:0;transform:perspective(1400px) rotateY(-14deg) transl
 .tour button{width:34px;height:34px;border-radius:50%;border:0;background:var(--accent);color:#fff;cursor:pointer;font-size:17px;flex-shrink:0;transition:transform .2s}
 .tour button:hover{transform:scale(1.1)}
 
-/* boot screen */
-#boot{position:fixed;inset:0;z-index:1000;background:var(--bg);display:flex;align-items:center;justify-content:center;font:500 14px/2 ui-monospace,Menlo,Consolas,monospace;color:var(--accent-2);transition:opacity .5s}
-#boot.out{opacity:0;pointer-events:none}
-#boot div{white-space:pre}
 .back-to-top{bottom:24px}
 .m-info .kicker{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
 
@@ -648,11 +644,6 @@ body.menu-open .nav-backdrop{opacity:1;pointer-events:auto}
 .service-card[data-wip]{position:relative}
 .service-card[data-wip]::before{content:attr(data-wip);position:absolute;top:18px;right:16px;font-size:9.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);padding:3px 9px;border-radius:100px}
 
-/* boot screen with logo */
-.boot-box{display:flex;flex-direction:column;align-items:center;gap:26px}
-.boot-logo{height:92px;width:auto;opacity:0;transform:scale(.92);animation:bootLogo .9s .1s cubic-bezier(.16,.84,.44,1) forwards}
-@keyframes bootLogo{to{opacity:1;transform:none}}
-.boot-text{text-align:left;min-height:8em;min-width:15em}
 body.menu-open .bot-say{opacity:0!important;visibility:hidden}
 .m-gal-stage[data-set=mobile]{height:min(66vh,600px)}
 
