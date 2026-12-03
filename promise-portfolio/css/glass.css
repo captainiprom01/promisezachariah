@@ -75,6 +75,17 @@ body::before {
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
 }
 
+/* The About pull quote is intentionally editorial rather than a glass panel. */
+.quote-card {
+  border-top: 0;
+  border-right: 0;
+  border-bottom: 0;
+  border-left: 2px solid var(--accent-3);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
 /* Nav keeps its own behaviour, only gains the frosted edge. */
 .site-nav.scrolled {
   -webkit-backdrop-filter: blur(22px) saturate(160%);
