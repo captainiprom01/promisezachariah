@@ -724,6 +724,10 @@ strong { font-weight: 600; color: var(--ink); }
 .setting-label { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .setting-label b { font-size: 13.5px; font-weight: 500; }
 .setting-label small { display: block; color: var(--dim); font-size: 11px; margin-top: 2px; }
+.pop-indicator { display: flex; align-items: center; gap: 9px; margin-top: 12px; padding: 9px 10px; border: 1px solid rgba(var(--accent-3-rgb), .38); border-radius: 9px; background: rgba(var(--accent-3-rgb), .08); }
+.pop-indicator i { flex: 0 0 12px; width: 12px; height: 12px; border-radius: 4px; background: var(--accent-3); box-shadow: 0 0 14px rgba(var(--accent-3-rgb), .65); }
+.pop-indicator b { display: block; color: var(--ink); font: 11px var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+.pop-indicator small { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; }
 .seg { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg-soft); }
 .seg button { flex: 1; min-height: 32px; border: 0; border-radius: 6px; background: none; color: var(--muted); font-size: 11.5px; }
 .seg button.on { background: var(--panel-3); color: var(--ink); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset; }
