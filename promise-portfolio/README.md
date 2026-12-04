@@ -51,6 +51,27 @@ DATABASE_URL=postgres://user:pass@host:5432/portfolio PORT=3000 npm start
 
 The schema is migrated and content seeded at startup, idempotently.
 
+### PostgreSQL integration test
+
+With a running PostgreSQL database and an admin password configured, run the
+repeatable end-to-end persistence check with:
+
+```bash
+DATABASE_URL=postgres://user:pass@host:5432/portfolio \
+DATABASE_SSL=false \
+ADMIN_PASSWORD=your-test-password \
+PORT=3045 npm start
+
+BASE_URL=http://127.0.0.1:3045 \
+TEST_ADMIN_PASSWORD=your-test-password \
+npm run test:integration
+```
+
+The suite verifies PostgreSQL health, seed migration, admin authentication and
+session persistence, project create/read/update/delete, enquiry persistence and
+status changes, analytics persistence, and logout invalidation. It uses a
+temporary test project and enquiry and removes both when the run succeeds.
+
 For a front-end/API smoke test without PostgreSQL, omit `DATABASE_URL`. The
 server starts in an explicit in-memory development mode; enquiries and admin
 changes are discarded when the process stops. The health endpoint reports
@@ -142,6 +163,10 @@ Source and terminal checks completed during the audit:
 - All JavaScript files pass `node --check`; `git diff --check` passes.
 - The Express server starts without PostgreSQL in explicit
   `memory-development` mode; `/api/health` reports `db: false` and that mode.
+- A real PostgreSQL 16.15 connection was tested locally: `/api/health` reports
+  `db: true` and `mode: "postgres"`; 12 projects seed successfully; the
+  authenticated project, enquiry, analytics and session workflows pass through
+  `npm run test:integration`.
 - HTTP 200 checks pass for `/`, `/about`, `/projects`, the KinvoHub project
   route, `/api/knowledge`, `/api/projects`, `/manus-routes.json`, and the
   restored CSS/JavaScript assets. `.html` routes redirect to clean URLs.
@@ -155,14 +180,15 @@ Source and terminal checks completed during the audit:
   inspection covers the interactive project filters, playground simulations,
   theme/menu handlers, form behavior, and responsive CSS rules.
 
-Browser screenshots, console logs, and real PostgreSQL-backed CRUD were not
-available in this sandbox. Visual behavior at small mobile, larger mobile,
-tablet, laptop, desktop, and wide widths is covered by source-level responsive
-rules but remains recommended for a final browser pass.
+Browser screenshots, console logs, and production PostgreSQL deployment were not
+verified by this command-line integration test. Visual behavior at small mobile,
+larger mobile, tablet, laptop, desktop, and wide widths is covered by source-
+level responsive rules but remains recommended for a final browser pass.
 
 Not automatically verified: the LLM answer path, Resend email notification,
-PostgreSQL-backed persistence (no database credentials in the sandbox), and
-authenticated admin CRUD screens (requires the owner's password).
+reCAPTCHA verification, production database credentials/hosting, and browser
+interaction with the authenticated admin screens. The local API-level admin
+workflows are verified with a dedicated test password.
 
 ## Notes
 

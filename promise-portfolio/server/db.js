@@ -47,6 +47,8 @@ async function project(id) { return (await projects()).find((p) => p.id === id) 
 
 async function upsertProject(input, origin = 'custom') {
   const p = { ...input, origin: input.origin || origin, sort: Number.isFinite(input.sort) ? input.sort : 999 };
+  const galleryJson = p.gallery == null ? null : JSON.stringify(p.gallery);
+  const linksJson = JSON.stringify(p.links ?? []);
   if (!hasDatabase) {
     const i = state.projects.findIndex((x) => x.id === p.id);
     if (i >= 0) state.projects[i] = { ...state.projects[i], ...clone(p) };
@@ -54,7 +56,7 @@ async function upsertProject(input, origin = 'custom') {
     return clone(state.projects.find((x) => x.id === p.id));
   }
   const q = `INSERT INTO projects (id,title,kicker,description,problem,solution,role,tech,categories,status,status_note,image,gallery,links,playground,featured,year,origin,sort,updated_at) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,now()) ON CONFLICT (id) DO UPDATE SET title=EXCLUDED.title,kicker=EXCLUDED.kicker,description=EXCLUDED.description,problem=EXCLUDED.problem,solution=EXCLUDED.solution,role=EXCLUDED.role,tech=EXCLUDED.tech,categories=EXCLUDED.categories,status=EXCLUDED.status,status_note=EXCLUDED.status_note,image=EXCLUDED.image,gallery=EXCLUDED.gallery,links=EXCLUDED.links,playground=EXCLUDED.playground,featured=EXCLUDED.featured,year=EXCLUDED.year,origin=EXCLUDED.origin,sort=EXCLUDED.sort,updated_at=now() RETURNING id,title,kicker,description,problem,solution,role,tech,categories,status,status_note AS "statusNote",image,gallery,links,playground,featured,year,origin,sort,created_at,updated_at`;
-  const { rows } = await pool.query(q, [p.id,p.title,p.kicker,p.description,p.problem,p.solution,p.role,p.tech,p.categories,p.status,p.statusNote,p.image,p.gallery,p.links,p.playground,p.featured,p.year,p.origin,p.sort]);
+  const { rows } = await pool.query(q, [p.id,p.title,p.kicker,p.description,p.problem,p.solution,p.role,p.tech,p.categories,p.status,p.statusNote,p.image,galleryJson,linksJson,p.playground,p.featured,p.year,p.origin,p.sort]);
   return rows[0];
 }
 async function deleteProject(id) {
