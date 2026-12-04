@@ -559,17 +559,20 @@ strong { font-weight: 600; color: var(--ink); }
 
 /* ---------- case study cards ---------- */
 .case-grid { display: grid; gap: 18px; }
-.case-card { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--panel); transition: border-color 0.3s, transform 0.3s var(--ease); }
+.case-card { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); min-width: 0; gap: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--panel); transition: border-color 0.3s, transform 0.3s var(--ease); }
 .case-card:hover { border-color: var(--line-strong); transform: translateY(-3px); }
-.case-card .cc-media { min-height: 260px; background: var(--panel-2); position: relative; overflow: hidden; }
+.case-card:nth-child(even) { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); }
+.case-card:nth-child(even) .cc-media { order: 2; }
+.case-card .cc-media { min-height: 260px; background: radial-gradient(circle at 25% 20%, rgba(var(--accent-3-rgb), .1), transparent 45%), var(--panel-2); position: relative; overflow: hidden; }
+.case-card .cc-media::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .42; background-image: linear-gradient(120deg, transparent 0 44%, rgba(var(--accent-rgb), .12) 44.2% 44.5%, transparent 44.8%), linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: auto, 34px 34px, 34px 34px; mask-image: linear-gradient(135deg, #000, transparent 72%); }
 .case-card .cc-media img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.case-card .cc-media .cc-glyph { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--display); font-size: 4rem; color: rgba(var(--accent-rgb), 0.3); }
+.case-card .cc-media .cc-glyph { position: absolute; z-index: 1; inset: 0; display: grid; place-items: center; font-family: var(--display); font-size: clamp(4rem, 8vw, 7rem); letter-spacing: -.1em; color: rgba(var(--accent-rgb), 0.3); text-shadow: 0 0 40px rgba(var(--accent-rgb), .18); }
 .case-card .cc-body { padding: clamp(24px, 3.4vw, 40px); display: flex; flex-direction: column; }
 .case-card h3 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); margin-top: 14px; max-width: 22ch; }
 .case-card p { color: var(--muted); font-size: 14px; margin-top: 12px; line-height: 1.7; }
 .case-card .cc-links { margin-top: auto; padding-top: 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .case-card .cc-num { font-family: var(--mono); font-size: 10px; color: var(--dim); }
-@media (max-width: 760px) { .case-card { grid-template-columns: 1fr; } .case-card .cc-media { min-height: 190px; } }
+@media (max-width: 760px) { .case-card, .case-card:nth-child(even) { grid-template-columns: 1fr; } .case-card .cc-media, .case-card:nth-child(even) .cc-media { order: 0; min-height: 190px; } .case-card .cc-body { padding: 24px 20px; } .case-card .cc-links { align-items: flex-start; flex-direction: column; gap: 8px; } }
 
 /* ---------- contact ---------- */
 .contact-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 22px; align-items: start; }
