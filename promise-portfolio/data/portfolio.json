@@ -34,7 +34,7 @@
     ]
   },
   "stats": [
-    { "value": 11, "label": "Projects built" },
+    { "value": 12, "label": "Projects built" },
     { "value": 10, "label": "Disciplines" },
     { "value": 7, "label": "Skill areas" }
   ],
@@ -70,7 +70,7 @@
       "name": "Software Development",
       "short": "Software",
       "tools": ["HTML5", "CSS3", "JavaScript", "React", "Next.js", "Node.js", "Express", "REST APIs", "PostgreSQL", "MongoDB", "Git & GitHub"],
-      "projects": ["kinvohub", "duka", "pos", "school"],
+      "projects": ["kinvohub", "duka", "pos", "school", "mentrix"],
       "description": "Front-end and back-end web development: responsive interfaces connected to APIs and databases, then deployed.",
       "application": "Building full-stack web apps, connecting interfaces to back-end services, and deploying them on Render, Vercel and Railway.",
       "note": "App development is still in progress."
@@ -140,7 +140,7 @@
       "blurb": "Fast, responsive websites and web apps built to match the design — not a template with your logo dropped in.",
       "capabilities": ["Marketing sites", "Web applications", "Responsive builds", "Performance & accessibility"],
       "tech": ["React", "Next.js", "HTML/CSS/JS", "Tailwind CSS"],
-      "projects": ["kinvohub", "duka", "school"],
+      "projects": ["kinvohub", "duka", "school", "mentrix"],
       "icon": "globe"
     },
     {
@@ -227,6 +227,24 @@
     }
   ],
   "projects": [
+    {
+      "id": "mentrix",
+      "title": "Mentrix",
+      "kicker": "Brain Training Game · Web App",
+      "description": "A brain-training arena with nine games for logic, words, scripture knowledge and detective deduction, plus daily challenges, streaks, levels and progress tracking.",
+      "problem": "People need a short, repeatable way to practise different kinds of thinking and keep a visible sense of progress.",
+      "solution": "A web game arena that groups nine guided games into one daily practice loop, with a shared daily challenge, tutorials, streaks, XP, milestones and progress saving.",
+      "role": "Game development and product design",
+      "tech": ["Web App", "Game Development", "Logic & Word Games"],
+      "categories": ["web", "creative"],
+      "status": "live",
+      "statusNote": "Live at mentrix.base44.app.",
+      "image": null,
+      "links": [["Play Mentrix", "https://mentrix.base44.app"]],
+      "playground": null,
+      "featured": true,
+      "year": "2026"
+    },
     {
       "id": "smarttank",
       "title": "SmartTank IoT",
