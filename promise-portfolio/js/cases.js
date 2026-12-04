@@ -4,6 +4,7 @@
   var list = document.getElementById('caseList');
   var index = document.getElementById('caseIndex');
   if (!list) return;
+  var pz = window.PZ || { ready: Promise.resolve({ caseStudies: [] }), settings: { motion: 'full' } };
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -12,7 +13,7 @@
     return n;
   }
 
-  Promise.all([PZ.ready, fetch('/api/projects').then(function (r) { return r.json(); })])
+  Promise.all([pz.ready, fetch('/api/projects').then(function (r) { return r.json(); })])
     .then(function (res) {
       var knowledge = res[0] || {};
       var projects = (res[1] && res[1].projects) || [];
@@ -60,7 +61,7 @@
         jump.addEventListener('click', function (e) {
           e.preventDefault();
           var target = list.children[i];
-          if (target) target.scrollIntoView({ behavior: PZ.settings.motion === 'off' ? 'auto' : 'smooth', block: 'center' });
+          if (target) target.scrollIntoView({ behavior: pz.settings.motion === 'off' ? 'auto' : 'smooth', block: 'center' });
         });
         index.appendChild(jump);
       });

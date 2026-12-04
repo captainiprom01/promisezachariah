@@ -239,7 +239,7 @@
       "categories": ["web", "creative"],
       "status": "live",
       "statusNote": "Live at mentrix.base44.app.",
-      "image": null,
+      "image": "assets/mentrix-logo.png",
       "links": [["Play Mentrix", "https://mentrix.base44.app"]],
       "playground": null,
       "featured": true,
