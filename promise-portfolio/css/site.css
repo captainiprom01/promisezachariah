@@ -433,14 +433,14 @@ strong { font-weight: 600; color: var(--ink); }
 .tl-head .plus { width: 28px; height: 28px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; color: var(--muted); transition: transform 0.3s, color 0.2s, border-color 0.2s; }
 .tl-item.open .plus { transform: rotate(45deg); color: var(--accent-3); border-color: rgba(var(--accent-3-rgb), 0.5); }
 .tl-body { max-height: 0; overflow: hidden; transition: max-height 0.45s var(--ease); }
-.tl-body-inner { padding: 0 0 24px 128px; color: var(--muted); font-size: 14.5px; max-width: 74ch; }
+.tl-body-inner { padding: 0 0 24px 128px; color: var(--muted); font-size: 14.5px; max-width: 74ch; overflow-wrap: anywhere; }
 .tl-body-inner .tags { margin-top: 14px; }
 .tl-item.open .tl-body { max-height: 340px; }
 @media (max-width: 700px) {
   .timeline::before { left: 60px; }
   .tl-item::before { left: 56px; }
   .tl-head { grid-template-columns: 76px 1fr 28px; gap: 12px; }
-  .tl-body-inner { padding-left: 0; }
+  .tl-body-inner { padding-left: 88px; padding-right: 0; }
 }
 
 /* ---------- constellation ---------- */
