@@ -257,7 +257,7 @@
       "categories": ["web", "creative"],
       "status": "live",
       "statusNote": "Live at cravewave-meal.lovable.app.",
-      "image": null,
+      "image": "assets/cravewave-preview.png",
       "links": [["Open CraveWave", "https://cravewave-meal.lovable.app"]],
       "playground": null,
       "featured": true,
