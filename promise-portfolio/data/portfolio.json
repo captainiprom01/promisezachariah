@@ -34,7 +34,7 @@
     ]
   },
   "stats": [
-    { "value": 12, "label": "Projects built" },
+    { "value": 13, "label": "Projects built" },
     { "value": 10, "label": "Disciplines" },
     { "value": 7, "label": "Skill areas" }
   ],
@@ -140,7 +140,7 @@
       "blurb": "Fast, responsive websites and web apps built to match the design — not a template with your logo dropped in.",
       "capabilities": ["Marketing sites", "Web applications", "Responsive builds", "Performance & accessibility"],
       "tech": ["React", "Next.js", "HTML/CSS/JS", "Tailwind CSS"],
-      "projects": ["kinvohub", "duka", "school", "mentrix"],
+      "projects": ["kinvohub", "duka", "school", "mentrix", "cravewave"],
       "icon": "globe"
     },
     {
@@ -241,6 +241,24 @@
       "statusNote": "Live at mentrix.base44.app.",
       "image": "assets/mentrix-logo.png",
       "links": [["Play Mentrix", "https://mentrix.base44.app"]],
+      "playground": null,
+      "featured": true,
+      "year": "2026"
+    },
+    {
+      "id": "cravewave",
+      "title": "CraveWave",
+      "kicker": "Food Delivery · Web App",
+      "description": "A food-delivery web app for Abuja that helps people discover local restaurants and meals, browse offers, save favourites, manage a cart and follow orders.",
+      "problem": "People ordering meals in Abuja need a clear way to discover local food and manage an order from one place.",
+      "solution": "A delivery experience organised around restaurant discovery, offers, favourites, cart, orders and help, with pay-on-delivery messaging.",
+      "role": "Web app development",
+      "tech": ["Web App", "Food Delivery", "Restaurant Discovery", "Order Management"],
+      "categories": ["web", "creative"],
+      "status": "live",
+      "statusNote": "Live at cravewave-meal.lovable.app.",
+      "image": null,
+      "links": [["Open CraveWave", "https://cravewave-meal.lovable.app"]],
       "playground": null,
       "featured": true,
       "year": "2026"

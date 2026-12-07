@@ -164,7 +164,7 @@ Source and terminal checks completed during the audit:
 - The Express server starts without PostgreSQL in explicit
   `memory-development` mode; `/api/health` reports `db: false` and that mode.
 - A real PostgreSQL 16.15 connection was tested locally: `/api/health` reports
-  `db: true` and `mode: "postgres"`; 12 projects seed successfully; the
+  `db: true` and `mode: "postgres"`; 13 projects seed successfully; the
   authenticated project, enquiry, analytics and session workflows pass through
   `npm run test:integration`.
 - HTTP 200 checks pass for `/`, `/about`, `/projects`, the KinvoHub project
@@ -176,7 +176,7 @@ Source and terminal checks completed during the audit:
 - Clean public routes, API fallbacks, canonical/OG metadata, sitemap/robots
   consistency, the static portfolio QR asset and changed script cache versions
   pass source and local HTTP smoke checks.
-- The canonical portfolio data contains 11 projects and 5 case studies; source
+- The canonical portfolio data contains 13 projects and 5 case studies; source
   inspection covers the interactive project filters, playground simulations,
   theme/menu handlers, form behavior, and responsive CSS rules.
 

@@ -35,6 +35,7 @@ async function main() {
 
   result = await request('/api/projects');
   expectStatus(result, 200, 'seeded projects');
+  assert.ok(result.body.projects.length >= 13, 'seeded project count should include the current portfolio');
   assert.ok(result.body.projects.some((p) => p.id === 'mentrix'), 'seeded Mentrix project should be present');
   console.log(`PASS seed migration: ${result.body.projects.length} projects available`);
 
