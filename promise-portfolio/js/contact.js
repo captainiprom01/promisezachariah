@@ -173,7 +173,7 @@
   }
 
   /* optional reCAPTCHA v3 (invisible) if the deployment has a site key */
-  var captchaKey = '';
+  var captchaKey = '6LfcpRQuAAAAAE9WyYCg5XwwNRxf-KdNYAVpz7t9';
   fetch('/api/config')
     .then(function (r) { return r.json(); })
     .then(function (cfg) {
