@@ -67,6 +67,18 @@
     status.textContent = text;
   }
 
+  function setSubmitState(label, busy) {
+    submit.disabled = busy;
+    submit.setAttribute('aria-busy', String(Boolean(busy)));
+    if (busy) {
+      submit.innerHTML = '<span class="spinner" aria-hidden="true"></span><span>' + label + '</span>';
+      submit.classList.add('is-busy');
+    } else {
+      submit.innerHTML = 'Send enquiry <span class="arrow">→</span>';
+      submit.classList.remove('is-busy');
+    }
+  }
+
   /* v3 reCAPTCHA issues a fresh token per submission */
   function requestToken() {
     if (!captchaKey) return Promise.resolve(true);
@@ -98,7 +110,10 @@
       return;
     }
 
+    form.classList.add('is-checking');
+    banner('progress', 'Checking your details…');
     requestToken().then(function (ready) {
+      form.classList.remove('is-checking');
       if (!ready) {
         banner('err', 'Spam protection is still loading. Please wait a moment and try again.');
         return;
@@ -121,15 +136,8 @@
       token: recaptchaToken,
     };
 
-    submit.disabled = true;
-    var original = submit.innerHTML;
-    submit.innerHTML = '';
-    var spinner = document.createElement('span');
-    spinner.className = 'spinner';
-    submit.appendChild(spinner);
-    submit.appendChild(document.createTextNode(' Sending…'));
-    banner('', 'Saving your enquiry…');
-    status.classList.remove('show');
+    setSubmitState('Sending…', true);
+    banner('progress', 'Sending your enquiry…');
 
     fetch('/api/enquiries', {
       method: 'POST',
@@ -156,7 +164,7 @@
           return;
         }
         var ref = res.d.id ? ' Reference #' + String(res.d.id).padStart(4, '0') + '.' : '';
-        banner('ok', 'Enquiry received.' + ref + ' A real record was saved — Promise will reply to ' + data.email + '.');
+        banner('ok', 'Enquiry received.' + ref + ' Promise will reply to ' + data.email + '.');
         form.reset();
         FIELDS.forEach(function (f) { setInvalid(f, false); });
         if (window.PZ) PZ.track('cta', { section: 'enquiry-submitted' });
@@ -166,14 +174,13 @@
         banner('err', 'Could not reach the server. Please try again, or email promisecaptainzachariah@gmail.com directly.');
       })
       .finally(function () {
-        submit.disabled = false;
-        submit.innerHTML = original;
+        setSubmitState('', false);
         recaptchaToken = '';
       });
   }
 
   /* optional reCAPTCHA v3 (invisible) if the deployment has a site key */
-  var captchaKey = '6LfcpRQuAAAAAE9WyYCg5XwwNRxf-KdNYAVpz7t9';
+  var captchaKey = '';
   fetch('/api/config')
     .then(function (r) { return r.json(); })
     .then(function (cfg) {
