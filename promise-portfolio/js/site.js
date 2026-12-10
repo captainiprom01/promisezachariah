@@ -20,9 +20,40 @@
   };
 
   var settings = Object.assign(
-    { theme: 'dark', accent: 'mint', motion: reduceQuery ? 'off' : 'on', intensity: 'balanced', cursor: fine, sound: false },
+    { theme: 'light', accent: 'mint', motion: reduceQuery ? 'off' : 'on', intensity: 'balanced', cursor: fine, sound: false },
     store.get('settings', {})
   );
+
+  var themeToggle = null;
+
+  function syncThemeToggle() {
+    if (!themeToggle) return;
+    var light = settings.theme === 'light';
+    themeToggle.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+    themeToggle.setAttribute('title', light ? 'Switch to dark mode' : 'Switch to light mode');
+    themeToggle.setAttribute('aria-pressed', String(!light));
+    themeToggle.classList.toggle('is-dark', !light);
+  }
+
+  function buildThemeToggle() {
+    var tools = $('.nav-tools');
+    if (!tools || $('[data-theme-toggle]', tools)) return;
+    themeToggle = document.createElement('button');
+    themeToggle.className = 'icon-btn theme-toggle';
+    themeToggle.type = 'button';
+    themeToggle.setAttribute('data-theme-toggle', '');
+    themeToggle.innerHTML = '<span class="theme-sun" aria-hidden="true">☼</span><span class="theme-moon" aria-hidden="true">☾</span>';
+    themeToggle.addEventListener('click', function () {
+      settings.theme = settings.theme === 'light' ? 'dark' : 'light';
+      applySettings();
+      syncDrawer();
+      syncThemeToggle();
+      blip(660);
+    });
+    var settingsButton = $('[data-open="settings"]', tools);
+    tools.insertBefore(themeToggle, settingsButton || null);
+    syncThemeToggle();
+  }
 
   function applySettings() {
     var html = document.documentElement;
@@ -32,9 +63,11 @@
     html.setAttribute('data-intensity', settings.intensity);
     html.classList.toggle('custom-cursor', Boolean(settings.cursor) && fine);
     store.set('settings', settings);
+    syncThemeToggle();
     window.dispatchEvent(new CustomEvent('pz:settings', { detail: settings }));
   }
   applySettings();
+  buildThemeToggle();
 
   var knowledge = null;
   var ready = fetch('/api/knowledge')
@@ -447,7 +480,7 @@
       '<aside class="drawer" role="dialog" aria-modal="true" aria-label="Display settings">' +
         '<div class="drawer-head"><h3>Display settings</h3><button class="icon-btn" data-close-drawer aria-label="Close settings">×</button></div>' +
         '<p class="drawer-desc">Tune the experience. Preferences stay on this device.</p>' +
-        '<div class="setting"><div class="setting-label"><div><b>Theme</b><small>Dark is the default</small></div></div><div class="seg" data-seg="theme"><button data-value="dark">Dark</button><button data-value="light">Light</button></div></div>' +
+        '<div class="setting"><div class="setting-label"><div><b>Theme</b><small>Use the sun/moon button anytime</small></div></div><div class="seg" data-seg="theme"><button data-value="light">Light</button><button data-value="dark">Dark</button></div></div>' +
         '<div class="setting"><div class="setting-label"><div><b>Accent colour</b><small>Applies across every page</small></div></div><div class="swatches" data-swatches></div><div class="pop-indicator"><i aria-hidden="true"></i><span><b>Pop colour</b><small>Solid highlight for controls and details</small></span></div></div>' +
         '<div class="setting"><div class="setting-label"><div><b>Reduce motion</b><small>Calmer transitions and effects</small></div><button class="toggle" data-toggle="motion" aria-label="Reduce motion"></button></div></div>' +
         '<div class="setting"><div class="setting-label"><div><b>Animation intensity</b><small>How far cards and visuals move</small></div></div><div class="seg" data-seg="intensity"><button data-value="subtle">Subtle</button><button data-value="balanced">Balanced</button><button data-value="cinematic">Cinematic</button></div></div>' +
@@ -481,7 +514,7 @@
         if (key === 'cursor') location.reload();
       }
       if (e.target.closest('[data-reset-settings]')) {
-        settings = { theme: 'dark', accent: 'mint', motion: reduceQuery ? 'off' : 'on', intensity: 'balanced', cursor: fine, sound: false };
+        settings = { theme: 'light', accent: 'mint', motion: reduceQuery ? 'off' : 'on', intensity: 'balanced', cursor: fine, sound: false };
         applySettings(); syncDrawer(); toast('Preferences reset', 'Back to the defaults', '↺');
       }
     });
