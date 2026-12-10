@@ -81,7 +81,7 @@
     if (window.ResizeObserver) new window.ResizeObserver(fit).observe(box);
     else window.addEventListener('resize', fit);
 
-    var mx = 0, my = 0, lastY = window.scrollY, hold = 0, nextBlink = 1800, blinkAt = -1;
+    var mx = 0, my = 0, lastY = window.scrollY, hold = 0, nextBlink = 1800, blinkAt = -1, lastPaint = 0;
     window.addEventListener('pointermove', function (e) {
       var r = cv.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
       mx = Math.max(-1, Math.min(1, (e.clientX - cx) / (window.innerWidth * 0.5)));
@@ -99,6 +99,8 @@
     function loop(k) {
       window.requestAnimationFrame(loop);
       if (document.hidden) return;
+      if (k - lastPaint < 33) return;
+      lastPaint = k;
       var t = k / 1000;
       if (k > nextBlink) { blinkAt = k; nextBlink = k + 2800 + Math.random() * 2600; }
       var blinking = blinkAt > 0 && k - blinkAt < 130;
@@ -130,7 +132,7 @@
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var st = { x: 0, y: 0, tx: 0, ty: 0, tilt: 0, blinkUntil: 0, nextBlink: 1800, hold: 0, mood: 0, nextMood: 0, raf: 0, w: 0, h: 0 };
     function resize() {
-      var r = box.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var r = box.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       st.w = Math.max(1, r.width); st.h = Math.max(1, r.height); cv.width = Math.round(st.w * dpr); cv.height = Math.round(st.h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       draw(0);
     }
@@ -161,8 +163,11 @@
     }
     function move(e) { st.x = Math.max(-1, Math.min(1, (e.clientX - window.innerWidth / 2) / (window.innerWidth * .5))); st.y = Math.max(-1, Math.min(1, (e.clientY - window.innerHeight / 2) / (window.innerHeight * .5))); }
     function scroll() { var dy = window.scrollY - (st.lastY || window.scrollY); st.lastY = window.scrollY; if (Math.abs(dy) > 40) { st.mood = 3; st.hold = Date.now() + 700; st.tilt = Math.max(-1, Math.min(1, dy * .02)); } }
+    var lastPaint = 0;
     function frame(now) {
       st.raf = window.requestAnimationFrame(frame); if (document.hidden) return;
+      if (now - lastPaint < 33) return;
+      lastPaint = now;
       if (!reduce) { st.tx += (st.x - st.tx) * .08; st.ty += (st.y - st.ty) * .08; }
       if (now > st.nextBlink) { st.blinkUntil = performance.now() + 140; st.nextBlink = now + 2800 + Math.random() * 2600; }
       if (Date.now() > st.hold && now > st.nextMood) { st.mood = Math.floor((now / 1000) % 6); st.nextMood = now + 3200; }

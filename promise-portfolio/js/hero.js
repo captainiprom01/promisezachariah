@@ -42,13 +42,13 @@
     dispose();
     var ctx = cv.getContext && cv.getContext('2d'); if (!ctx) return;
     var hero = cv.parentNode, root = cv.closest('.hero') || hero, reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var st = { cv: cv, ctx: ctx, hero: hero, W: 0, H: 0, dpr: 1, cx: 0, cy: 0, sc: 1, mx: 0, my: 0, tx: 0, ty: 0, visible: true, raf: 0, t0: performance.now(), parts: [], small: false, gold: hex(getComputedStyle(document.documentElement).getPropertyValue('--accent')) };
+    var st = { cv: cv, ctx: ctx, hero: hero, W: 0, H: 0, dpr: 1, cx: 0, cy: 0, sc: 1, mx: 0, my: 0, tx: 0, ty: 0, visible: true, raf: 0, t0: performance.now(), lastPaint: 0, parts: [], small: false, gold: hex(getComputedStyle(document.documentElement).getPropertyValue('--accent')) };
     S = st;
     function resize() {
-      st.dpr = Math.min(window.devicePixelRatio || 1, 2); st.W = hero.clientWidth; st.H = hero.clientHeight; st.small = st.W < 760;
+      st.W = hero.clientWidth; st.H = hero.clientHeight; st.small = st.W < 760; st.dpr = Math.min(window.devicePixelRatio || 1, st.small ? 1.25 : 1.5);
       cv.width = Math.round(st.W * st.dpr); cv.height = Math.round(st.H * st.dpr); ctx.setTransform(st.dpr, 0, 0, st.dpr, 0, 0);
       st.cx = st.small ? st.W * 0.80 : st.W * 0.74; st.cy = st.small ? st.H * 0.17 : st.H * 0.58; st.sc = st.small ? st.W * 0.07 : Math.min(st.W * 0.098, st.H * 0.14);
-      var n = st.small ? 90 : 210; st.parts = [];
+      var n = st.small ? 48 : 132; st.parts = [];
       for (var i = 0; i < n; i++) st.parts.push([(Math.random() - 0.5) * 16, (Math.random() - 0.5) * 10, (Math.random() - 0.5) * 12, Math.random()]);
       if (reduce) draw(3);
     }
@@ -100,6 +100,9 @@
     function frame(now) {
       st.raf = window.requestAnimationFrame(frame);
       if (document.hidden || !st.visible) return;
+      var interval = st.small ? 50 : 33;
+      if (now - st.lastPaint < interval) return;
+      st.lastPaint = now;
       st.tx += (st.mx - st.tx) * 0.06; st.ty += (st.my - st.ty) * 0.06;
       var sy = window.scrollY, fade = Math.max(0, 1 - sy / (st.H * 0.85)); cv.style.opacity = fade; if (fade <= 0) return;
       draw((now - st.t0) / 1000);
