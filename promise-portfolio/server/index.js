@@ -19,6 +19,18 @@ const SESSION_HOURS = 8;
 
 const SANDBOX_DOMAIN = process.env.BASE44_SANDBOX_HOST_DOMAIN || '';
 const PUBLIC_SUFFIX = process.env.BASE44_PUBLIC_HOST_SUFFIX || '';
+const FRONTEND_ORIGINS = String(process.env.FRONTEND_ORIGINS || '')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean)
+  .map((origin) => {
+    try {
+      return new URL(origin).hostname;
+    } catch {
+      return '';
+    }
+  })
+  .filter(Boolean);
 
 const app = express();
 app.set('trust proxy', true);
@@ -111,6 +123,7 @@ function sameOrigin(req, res, next) {
     hostname === host ||
     hostname === 'localhost' ||
     hostname === '127.0.0.1' ||
+    FRONTEND_ORIGINS.includes(hostname) ||
     (SANDBOX_DOMAIN && (hostname === SANDBOX_DOMAIN || hostname.endsWith('.' + SANDBOX_DOMAIN))) ||
     (PUBLIC_SUFFIX &&
       (hostname === PUBLIC_SUFFIX ||
