@@ -20,7 +20,7 @@
       desc: 'Foundational experience, with learning still in progress.', uses: 'Applying the basics while learning more.' },
     { id: 'network', name: 'Networking & Infrastructure', short: 'Networking', status: 'In progress', tools: ['IP addressing', 'Router configuration', 'Network troubleshooting', 'CCTV installation', 'Camera configuration'], projects: ['smarttank', 'kinvohub'],
       desc: 'Hands-on networking and CCTV work from industrial training, plus deploying and troubleshooting hosted applications.', uses: 'Setting up routers and IP addressing, installing and configuring CCTV cameras, and fixing hosting and configuration issues.' },
-    { id: 'graphic', name: 'Graphic Design', short: 'Graphics', tools: ['Flyer & poster design', 'Brand identity', 'Visual communication', 'Promotional materials'], projects: [],
+    { id: 'graphic', name: 'Graphic Design', short: 'Graphics', tools: ['Flyer & poster design', 'Brand identity', 'Visual communication', 'Promotional materials'], projects: ['graphic-designs'],
       desc: 'Visual design for flyers, posters and brand identity.', uses: 'Creating promotional materials and practising brand identity design.' },
     { id: 'media', name: 'Photography & Cinematography', short: 'Photo & Film', tools: ['Photography', 'Cinematography', 'Visual content creation'], projects: [],
       desc: 'Visual storytelling through still and moving images.', uses: 'Producing photos and cinematic footage for digital content.' }

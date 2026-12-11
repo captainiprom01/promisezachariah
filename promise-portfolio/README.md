@@ -83,9 +83,9 @@ this as `mode: "memory-development"`.
 | --- | --- | --- |
 | `DATABASE_URL` | production/persistent mode | PostgreSQL connection string; omit only for the non-persistent development fallback |
 | `ADMIN_PASSWORD` | for admin | Enables `/admin.html` sign-in. Without it the login returns 503. |
-| `OPENAI_API_KEY` | optional | Enables conversational ASK PROMISE answers |
-| `OPENAI_BASE_URL` | optional | OpenAI-compatible endpoint (default `https://api.openai.com/v1`) |
-| `OPENAI_MODEL` | optional | Model name (default `gpt-4o-mini`) |
+| `LLM_API_KEY` or `OPENAI_API_KEY` | optional | Enables conversational ASK PROMISE answers; `LLM_*` takes precedence |
+| `LLM_BASE_URL` or `OPENAI_BASE_URL` | optional | OpenAI-compatible endpoint; default `https://api.openai.com/v1` |
+| `LLM_MODEL` or `OPENAI_MODEL` | optional | Model name; default `gpt-4o-mini` |
 | `RESEND_API_KEY` | optional | Emails a notification for each enquiry |
 | `CONTACT_TO`, `CONTACT_FROM` | optional | Override enquiry email addresses |
 | `RECAPTCHA_SECRET`, `RECAPTCHA_SITE_KEY` | optional | reCAPTCHA v2 on the enquiry form (both needed) |

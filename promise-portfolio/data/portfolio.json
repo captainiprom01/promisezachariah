@@ -118,7 +118,7 @@
       "name": "Branding & Graphic Design",
       "short": "Graphics",
       "tools": ["Flyer & poster design", "Brand identity", "Visual communication", "Promotional materials"],
-      "projects": [],
+      "projects": ["graphic-designs"],
       "description": "Visual design for flyers, posters and brand identity.",
       "application": "Creating promotional materials and practising brand identity design."
     },
@@ -483,6 +483,52 @@
       "playground": null,
       "featured": false,
       "year": "2025"
+    },
+    {
+      "id": "graphic-designs",
+      "title": "Graphic Design Collection",
+      "kicker": "Graphic Design · Visual Portfolio",
+      "description": "A collection of 27 supplied graphics covering posters, promotional materials, celebrations and visual identity work.",
+      "role": "Graphic design and visual communication",
+      "tech": ["Flyer & Poster Design", "Brand Identity", "Visual Communication", "Promotional Materials"],
+      "categories": ["design", "creative"],
+      "status": "completed",
+      "statusNote": "Collection of supplied graphic design work. Individual titles and dates are not provided in the source repository.",
+      "image": "assets/graphic-designs/0030b81f45e428f13c74c28bc215a840.webp",
+      "gallery": {
+        "collection": [
+          { "src": "assets/graphic-designs/0030b81f45e428f13c74c28bc215a840.webp", "title": "Graphic design work 01", "desc": "Supplied visual work from the Graphic-Designs repository." },
+          { "src": "assets/graphic-designs/1084009b1658ba161035b9f71a66a87f.webp", "title": "Graphic design work 02", "desc": "Supplied visual work from the Graphic-Designs repository." },
+          { "src": "assets/graphic-designs/1327122.webp", "title": "Graphic design work 03", "desc": "Supplied visual work from the Graphic-Designs repository." },
+          { "src": "assets/graphic-designs/1359366.webp", "title": "Graphic design work 04", "desc": "Supplied visual work from the Graphic-Designs repository." },
+          { "src": "assets/graphic-designs/1421762.webp", "title": "Graphic design work 05", "desc": "Supplied visual work from the Graphic-Designs repository." },
+          { "src": "assets/graphic-designs/1427012.webp", "title": "Graphic design work 06", "desc": "Supplied visual work from the Graphic-Designs repository." },
+          { "src": "assets/graphic-designs/1437020.webp", "title": "Graphic design work 07", "desc": "Supplied visual work from the Graphic-Designs repository." },
+          { "src": "assets/graphic-designs/1513419.webp", "title": "Graphic design work 08", "desc": "Supplied visual work from the Graphic-Designs repository." },
+          { "src": "assets/graphic-designs/1523290-1.webp", "title": "Graphic design work 09", "desc": "Supplied visual work from the Graphic-Designs repository." },
+          { "src": "assets/graphic-designs/1660320c506c77a3bb130d8a50b4f764.webp", "title": "Graphic design work 10", "desc": "Supplied visual work from the Graphic-Designs repository." },
+          { "src": "assets/graphic-designs/17cb8c3a40f2a6f40c9b7eb382157af8.webp", "title": "Graphic design work 11", "desc": "Supplied visual work from the Graphic-Designs repository." },
+          { "src": "assets/graphic-designs/34e724ca54a653bdbaeee1411bbb470b.webp", "title": "Graphic design work 12", "desc": "Supplied visual work from the Graphic-Designs repository." },
+          { "src": "assets/graphic-designs/4ec155449f237f3b829564524722b290.webp", "title": "Graphic design work 13", "desc": "Supplied visual work from the Graphic-Designs repository." },
+          { "src": "assets/graphic-designs/4ecb6a70-deca-11f1-b945-99d002452870.webp", "title": "Graphic design work 14", "desc": "Supplied visual work from the Graphic-Designs repository." },
+          { "src": "assets/graphic-designs/64ca5e167547fc0f17e7dafc569b82f6.webp", "title": "Graphic design work 15", "desc": "Supplied visual work from the Graphic-Designs repository." },
+          { "src": "assets/graphic-designs/65326d1bbce6c727e9bd946d5381f26e.webp", "title": "Graphic design work 16", "desc": "Supplied visual work from the Graphic-Designs repository." },
+          { "src": "assets/graphic-designs/FB_IMG_1794920030899.webp", "title": "Graphic design work 17", "desc": "Supplied visual work from the Graphic-Designs repository." },
+          { "src": "assets/graphic-designs/IMG-20261107-WA0107.webp", "title": "Graphic design work 18", "desc": "Supplied visual work from the Graphic-Designs repository." },
+          { "src": "assets/graphic-designs/IMG-20261120-WA0006.webp", "title": "Graphic design work 19", "desc": "Supplied visual work from the Graphic-Designs repository." },
+          { "src": "assets/graphic-designs/Untitled---October-13,-2026-at-14.38.13.webp", "title": "Graphic design work 20", "desc": "Supplied visual work from the Graphic-Designs repository." },
+          { "src": "assets/graphic-designs/da14e1d91835bef03ac0733bdc9d17dd.webp", "title": "Graphic design work 21", "desc": "Supplied visual work from the Graphic-Designs repository." },
+          { "src": "assets/graphic-designs/f876d770-bd74-11f1-aa92-01973a18f6ba.webp", "title": "Graphic design work 22", "desc": "Supplied visual work from the Graphic-Designs repository." },
+          { "src": "assets/graphic-designs/file_00000000e57482108f7c7c89148c9134.webp", "title": "Graphic design work 23", "desc": "Supplied visual work from the Graphic-Designs repository." },
+          { "src": "assets/graphic-designs/file_1791065314017.webp", "title": "Graphic design work 24", "desc": "Supplied visual work from the Graphic-Designs repository." },
+          { "src": "assets/graphic-designs/file_1791214026057-1.webp", "title": "Graphic design work 25", "desc": "Supplied visual work from the Graphic-Designs repository." },
+          { "src": "assets/graphic-designs/file_1794949199131.webp", "title": "Graphic design work 26", "desc": "Supplied visual work from the Graphic-Designs repository." },
+          { "src": "assets/graphic-designs/file_1794959147083.webp", "title": "Graphic design work 27", "desc": "Supplied visual work from the Graphic-Designs repository." }
+        ]
+      },
+      "links": [["Open source repository", "https://github.com/captainiprom01/Graphic-Designs"]],
+      "playground": null,
+      "featured": false
     }
   ],
   "caseStudies": [

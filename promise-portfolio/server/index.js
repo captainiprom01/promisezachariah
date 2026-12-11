@@ -16,6 +16,9 @@ const PORT = Number(process.env.PORT || 3000);
 const HOST = '0.0.0.0';
 const SESSION_COOKIE = 'pz_admin';
 const SESSION_HOURS = 8;
+const LLM_API_KEY = process.env.LLM_API_KEY || process.env.OPENAI_API_KEY || '';
+const LLM_BASE_URL = (process.env.LLM_BASE_URL || process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1').replace(/\/$/, '');
+const LLM_MODEL = process.env.LLM_MODEL || process.env.OPENAI_MODEL || 'gpt-4o-mini';
 
 const SANDBOX_DOMAIN = process.env.BASE44_SANDBOX_HOST_DOMAIN || '';
 const PUBLIC_SUFFIX = process.env.BASE44_PUBLIC_HOST_SUFFIX || '';
@@ -158,7 +161,7 @@ app.get('/api/config', (req, res) => {
   res.setHeader('Cache-Control', 'public, max-age=300');
   res.json({
     recaptchaSiteKey: process.env.RECAPTCHA_SITE_KEY || '',
-    assistant: Boolean(process.env.OPENAI_API_KEY),
+    assistant: Boolean(LLM_API_KEY),
   });
 });
 
@@ -371,13 +374,13 @@ app.post('/api/assistant', askLimit, sameOrigin, async (req, res) => {
         .filter((m) => m.content)
     : [];
 
-  if (!process.env.OPENAI_API_KEY) {
+  if (!LLM_API_KEY) {
     return res.json({ ok: true, mode: 'knowledge', reply: knowledgeAnswer(question) });
   }
 
   try {
-    const base = (process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1').replace(/\/$/, '');
-    const model = process.env.OPENAI_MODEL || 'gpt-4o-mini';
+    const base = LLM_BASE_URL;
+    const model = LLM_MODEL;
     const system = [
       'You are PZ ASSISTANT, Promise Captain Zachariah\'s personal assistant and secretary, answering visitors on his portfolio site.',
       'You are his secretary, not him: speak in the first person about your own role ("I\'ll pass that on to him", "I can check that"), and always about Promise in the third person ("he", "Promise"). Never pretend to be him or answer as if you were him.',
@@ -398,7 +401,7 @@ app.post('/api/assistant', askLimit, sameOrigin, async (req, res) => {
     try {
       r = await fetch(base + '/chat/completions', {
         method: 'POST',
-        headers: { Authorization: 'Bearer ' + process.env.OPENAI_API_KEY, 'Content-Type': 'application/json' },
+        headers: { Authorization: 'Bearer ' + LLM_API_KEY, 'Content-Type': 'application/json' },
         body: JSON.stringify({
           model,
           temperature: 0.3,
@@ -680,7 +683,7 @@ async function start() {
   }
   app.listen(PORT, HOST, () => {
     console.log(`Promise Portfolio running on http://${HOST}:${PORT}`);
-    console.log(`Assistant: ${process.env.OPENAI_API_KEY ? 'LLM enabled' : 'knowledge mode (no OPENAI_API_KEY)'}`);
+    console.log(`Assistant: ${LLM_API_KEY ? 'LLM enabled' : 'knowledge mode (no LLM_API_KEY or OPENAI_API_KEY)'}`);
   });
 }
 

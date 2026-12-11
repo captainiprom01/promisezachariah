@@ -163,7 +163,7 @@
       var keys = Object.keys(p.gallery).filter(function (k) { return p.gallery[k] && p.gallery[k].length; });
       if (keys.length) {
         var gal = el('div', 'project-block');
-        gal.appendChild(el('h2', null, 'Screens'));
+        gal.appendChild(el('h2', null, p.id === 'graphic-designs' ? 'Graphic collection' : 'Screens'));
         var tabs = el('div', 'gallery-tabs');
         var grid = el('div', 'gallery-grid');
         function show(set) {
@@ -182,7 +182,8 @@
           });
         }
         keys.forEach(function (k) {
-          var b = el('button', 'chip' + (k === keys[0] ? ' on' : ''), k === 'web' ? 'Desktop · ' + p.gallery[k].length : 'Mobile · ' + p.gallery[k].length);
+          var label = k === 'web' ? 'Desktop · ' + p.gallery[k].length : k === 'mobile' ? 'Mobile · ' + p.gallery[k].length : k === 'collection' ? 'Collection · ' + p.gallery[k].length : k + ' · ' + p.gallery[k].length;
+          var b = el('button', 'chip' + (k === keys[0] ? ' on' : ''), label);
           b.type = 'button';
           b.dataset.set = k;
           b.addEventListener('click', function () { show(k); });
