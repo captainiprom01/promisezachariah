@@ -85,14 +85,31 @@
     recaptchaToken = '';
     return new Promise(function (resolve) {
       var started = Date.now();
+      var finished = false;
+      function finish(value) {
+        if (finished) return;
+        finished = true;
+        resolve(Boolean(value));
+      }
       function waitForCaptcha() {
         if (window.grecaptcha && window.grecaptcha.execute) {
-          window.grecaptcha.execute(captchaKey, { action: 'enquiry' })
-            .then(function (token) { recaptchaToken = token || ''; resolve(Boolean(recaptchaToken)); })
-            .catch(function () { resolve(false); });
+          var run = function () {
+            var execution;
+            try { execution = window.grecaptcha.execute(captchaKey, { action: 'enquiry' }); } catch (e) { finish(false); return; }
+            Promise.race([
+              Promise.resolve(execution),
+              new Promise(function (reject) { setTimeout(function () { reject(new Error('captcha-timeout')); }, 6500); }),
+            ])
+              .then(function (token) { recaptchaToken = token || ''; finish(recaptchaToken); })
+              .catch(function () { finish(false); });
+          };
+          try {
+            if (window.grecaptcha.ready) window.grecaptcha.ready(run);
+            else run();
+          } catch (e) { finish(false); }
           return;
         }
-        if (Date.now() - started >= 4000) { resolve(false); return; }
+        if (Date.now() - started >= 7000) { finish(false); return; }
         setTimeout(waitForCaptcha, 100);
       }
       waitForCaptcha();
@@ -115,7 +132,7 @@
     requestToken().then(function (ready) {
       form.classList.remove('is-checking');
       if (!ready) {
-        banner('err', 'Spam protection is still loading. Please wait a moment and try again.');
+        banner('err', 'Spam protection could not start. Refresh the page and try again.');
         return;
       }
       sendEnquiry();
