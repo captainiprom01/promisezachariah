@@ -128,10 +128,12 @@
     }
 
     form.classList.add('is-checking');
+    setSubmitState('Checking…', true);
     banner('progress', 'Checking your details…');
     requestToken().then(function (ready) {
       form.classList.remove('is-checking');
       if (!ready) {
+        setSubmitState('', false);
         banner('err', 'Spam protection could not start. Refresh the page and try again.');
         return;
       }
