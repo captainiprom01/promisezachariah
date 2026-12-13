@@ -40,6 +40,85 @@
     if (canonical) canonical.href = new URL('/projects', location.origin).href;
   }
 
+  function renderVisualArchive(p, main) {
+    var all = (p.gallery && p.gallery.collection) || [];
+    var albums = [
+      { id: 'celebration', title: 'Celebration stories', category: 'Portrait-led graphics', desc: 'Birthday, wedding and anniversary compositions built around people, colour and occasion.', items: [0, 2, 3, 5, 7, 8, 10, 11, 14, 16, 18, 20, 23, 25, 26] },
+      { id: 'campaigns', title: 'Campaign & event posters', category: 'Public-facing graphics', desc: 'Bold poster compositions for events, campaigns and moments that need to be seen quickly.', items: [4, 6, 13, 17, 19, 21] },
+      { id: 'identity', title: 'Identity & promotion', category: 'Brand communication', desc: 'Identity studies, profile pieces and promotional layouts that give a message a visual system.', items: [1, 9, 12, 15, 22, 24] },
+    ];
+    var section = el('section', 'visual-archive');
+    var head = el('div', 'archive-head');
+    var copy = el('div', 'archive-copy');
+    copy.appendChild(el('div', 'eyebrow', 'The Visual Archive'));
+    copy.appendChild(el('h2', null, 'Graphic design, curated as an exhibition.'));
+    copy.appendChild(el('p', null, 'A cinematic collection of supplied graphic work — treated as visual communication, not photography. Explore the albums, then open any piece at full size.'));
+    head.appendChild(copy);
+    var readout = el('div', 'archive-readout');
+    readout.innerHTML = '<span class="mono">ARCHIVE INDEX</span><strong>' + all.length + '</strong><small>graphic works</small>';
+    head.appendChild(readout);
+    section.appendChild(head);
+
+    var albumGrid = el('div', 'archive-albums');
+    var filters = el('div', 'archive-filters');
+    var gallery = el('div', 'archive-gallery');
+    var galleryHead = el('div', 'archive-gallery-head');
+    var galleryTitle = el('h3', null, 'All works');
+    var galleryCount = el('span', 'mono', all.length + ' pieces');
+    galleryHead.appendChild(galleryTitle); galleryHead.appendChild(galleryCount);
+    section.appendChild(albumGrid);
+    section.appendChild(filters);
+    section.appendChild(galleryHead);
+    section.appendChild(gallery);
+    var source = el('div', 'archive-source');
+    source.innerHTML = '<span class="mono">SOURCE REPOSITORY</span><a href="https://github.com/captainiprom01/Graphic-Designs" target="_blank" rel="noopener noreferrer">Graphic-Designs on GitHub ↗</a>';
+    section.appendChild(source);
+    main.appendChild(section);
+
+    function renderItems(items) {
+      gallery.innerHTML = '';
+      items.forEach(function (item, index) {
+        var tile = el('article', 'archive-item' + (index % 5 === 0 ? ' archive-item-featured' : ''));
+        var button = el('button');
+        button.type = 'button';
+        button.setAttribute('data-lightbox', 'visual-archive');
+        button.setAttribute('data-src', item.src);
+        button.setAttribute('data-title', item.title + ' — ' + item.desc);
+        var image = el('img');
+        image.src = item.src; image.alt = item.title; image.loading = index < 3 ? 'eager' : 'lazy'; image.decoding = 'async';
+        button.appendChild(image);
+        var meta = el('span', 'archive-item-meta'); meta.textContent = item.title;
+        button.appendChild(meta); tile.appendChild(button); gallery.appendChild(tile);
+      });
+      galleryTitle.textContent = gallery.dataset.title || 'All works';
+      galleryCount.textContent = items.length + (items.length === 1 ? ' piece' : ' pieces');
+    }
+
+    function selectAlbum(id) {
+      var album = albums.find(function (x) { return x.id === id; });
+      var items = album ? album.items.map(function (i) { return all[i]; }).filter(Boolean) : all;
+      filters.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.album === (album ? id : 'all')); });
+      albumGrid.querySelectorAll('button[data-album]').forEach(function (b) { b.classList.toggle('on', b.dataset.album === id); });
+      gallery.dataset.title = album ? album.title : 'All works';
+      renderItems(items);
+    }
+
+    var allFilter = el('button', 'chip on', 'All works · ' + all.length); allFilter.type = 'button'; allFilter.dataset.album = 'all'; filters.appendChild(allFilter);
+    allFilter.addEventListener('click', function () { selectAlbum('all'); });
+    albums.forEach(function (album) {
+      var card = el('button', 'archive-album'); card.type = 'button'; card.dataset.album = album.id;
+      var stack = el('span', 'archive-stack');
+      album.items.slice(0, 3).forEach(function (index, n) { var im = el('img'); im.src = all[index].src; im.alt = ''; im.loading = 'lazy'; im.style.setProperty('--stack', n); stack.appendChild(im); });
+      card.appendChild(stack);
+      var info = el('span', 'archive-album-info'); info.innerHTML = '<small>' + album.category + '</small><strong>' + album.title + '</strong><p>' + album.desc + '</p><em>' + album.items.length + ' works · explore ↗</em>'; card.appendChild(info);
+      albumGrid.appendChild(card);
+      var filter = el('button', 'chip', album.title + ' · ' + album.items.length); filter.type = 'button'; filter.dataset.album = album.id; filters.appendChild(filter);
+      function activate() { selectAlbum(album.id); gallery.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      card.addEventListener('click', activate); filter.addEventListener('click', activate);
+    });
+    selectAlbum('all');
+  }
+
   Promise.all([
     fetch('/api/projects').then(function (r) { return r.json(); }),
     PZ.ready,
@@ -120,6 +199,8 @@
       main.appendChild(media);
     }
 
+    if (p.id === 'graphic-designs') renderVisualArchive(p, main);
+
     if (p.problem) {
       var pb = el('div', 'project-block');
       pb.appendChild(el('h2', null, 'The problem'));
@@ -159,7 +240,7 @@
       main.appendChild(cs);
     }
 
-    if (p.gallery) {
+    if (p.gallery && p.id !== 'graphic-designs') {
       var keys = Object.keys(p.gallery).filter(function (k) { return p.gallery[k] && p.gallery[k].length; });
       if (keys.length) {
         var gal = el('div', 'project-block');
