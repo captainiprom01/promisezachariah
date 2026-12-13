@@ -98,7 +98,7 @@
         var tile = el('article', 'archive-item archive-item-rich'); tile.style.setProperty('--archive-index', position);
         var imageButton = el('button', 'archive-artwork'); imageButton.type = 'button'; imageButton.setAttribute('data-lightbox', 'archive-' + album.id); imageButton.setAttribute('data-src', item.src); imageButton.setAttribute('data-title', item.title + ' — ' + item.desc); imageButton.setAttribute('aria-label', 'Open ' + item.title);
         var image = el('img'); image.src = item.src; image.alt = item.title; image.loading = position < 3 ? 'eager' : 'lazy'; image.decoding = 'async';
-        image.addEventListener('load', function () { var format = image.naturalWidth >= image.naturalHeight ? 'Landscape format' : 'Portrait format'; imageButton.dataset.format = format; var formatNode = tile.querySelector('[data-format]'); if (formatNode) formatNode.textContent = format; });
+        image.addEventListener('load', function () { var format = image.naturalWidth >= image.naturalHeight ? 'Landscape format' : 'Portrait format'; imageButton.dataset.format = format; var formatNode = tile.querySelector('.archive-meta-fact'); if (formatNode) formatNode.textContent = format; });
         imageButton.appendChild(image); tile.appendChild(imageButton);
         var info = el('div', 'archive-item-info');
         var line = el('div', 'archive-item-line'); line.appendChild(el('strong', null, item.title)); line.appendChild(el('span', 'mono', 'ARCHIVE ' + String(entry.index + 1).padStart(2, '0'))); info.appendChild(line);

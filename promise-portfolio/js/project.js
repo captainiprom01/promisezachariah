@@ -60,51 +60,12 @@
     section.appendChild(head);
 
     var albumGrid = el('div', 'archive-albums');
-    var filters = el('div', 'archive-filters');
-    var gallery = el('div', 'archive-gallery');
-    var galleryHead = el('div', 'archive-gallery-head');
-    var galleryTitle = el('h3', null, 'All works');
-    var galleryCount = el('span', 'mono', all.length + ' pieces');
-    galleryHead.appendChild(galleryTitle); galleryHead.appendChild(galleryCount);
     section.appendChild(albumGrid);
-    section.appendChild(filters);
-    section.appendChild(galleryHead);
-    section.appendChild(gallery);
     var source = el('div', 'archive-source');
     source.innerHTML = '<span class="mono">SOURCE REPOSITORY</span><a href="https://github.com/captainiprom01/Graphic-Designs" target="_blank" rel="noopener noreferrer">Graphic-Designs on GitHub ↗</a>';
     section.appendChild(source);
     main.appendChild(section);
 
-    function renderItems(items) {
-      gallery.innerHTML = '';
-      items.forEach(function (item, index) {
-        var tile = el('article', 'archive-item' + (index % 5 === 0 ? ' archive-item-featured' : ''));
-        var button = el('button');
-        button.type = 'button';
-        button.setAttribute('data-lightbox', 'visual-archive');
-        button.setAttribute('data-src', item.src);
-        button.setAttribute('data-title', item.title + ' — ' + item.desc);
-        var image = el('img');
-        image.src = item.src; image.alt = item.title; image.loading = index < 3 ? 'eager' : 'lazy'; image.decoding = 'async';
-        button.appendChild(image);
-        var meta = el('span', 'archive-item-meta'); meta.textContent = item.title;
-        button.appendChild(meta); tile.appendChild(button); gallery.appendChild(tile);
-      });
-      galleryTitle.textContent = gallery.dataset.title || 'All works';
-      galleryCount.textContent = items.length + (items.length === 1 ? ' piece' : ' pieces');
-    }
-
-    function selectAlbum(id) {
-      var album = albums.find(function (x) { return x.id === id; });
-      var items = album ? album.items.map(function (i) { return all[i]; }).filter(Boolean) : all;
-      filters.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.album === (album ? id : 'all')); });
-      albumGrid.querySelectorAll('button[data-album]').forEach(function (b) { b.classList.toggle('on', b.dataset.album === id); });
-      gallery.dataset.title = album ? album.title : 'All works';
-      renderItems(items);
-    }
-
-    var allFilter = el('button', 'chip on', 'All works · ' + all.length); allFilter.type = 'button'; allFilter.dataset.album = 'all'; filters.appendChild(allFilter);
-    allFilter.addEventListener('click', function () { selectAlbum('all'); });
     albums.forEach(function (album) {
       var card = el('a', 'archive-album'); card.href = 'archive?collection=' + encodeURIComponent(album.id); card.dataset.album = album.id;
       var stack = el('span', 'archive-stack');
@@ -112,10 +73,7 @@
       card.appendChild(stack);
       var info = el('span', 'archive-album-info'); info.innerHTML = '<small>' + album.category + '</small><strong>' + album.title + '</strong><p>' + album.desc + '</p><em>' + album.items.length + ' works · explore ↗</em>'; card.appendChild(info);
       albumGrid.appendChild(card);
-      var filter = el('button', 'chip', album.title + ' · ' + album.items.length); filter.type = 'button'; filter.dataset.album = album.id; filters.appendChild(filter);
-      filter.addEventListener('click', function () { selectAlbum(album.id); gallery.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     });
-    selectAlbum('all');
   }
 
   Promise.all([
