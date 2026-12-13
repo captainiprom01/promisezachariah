@@ -293,7 +293,13 @@
       "categories": ["web", "creative"],
       "status": "completed",
       "statusNote": "In-house product build.",
-      "image": null,
+      "image": "assets/graphic-designs/duka-logo.png",
+      "gallery": {
+        "identity": [
+          { "src": "assets/graphic-designs/duka-logo.png", "title": "Duka logo artwork", "desc": "Supplied logo artwork for the Duka storefront identity." },
+          { "src": "assets/graphic-designs/vendora-logo.png", "title": "Vendora logo artwork", "desc": "Supplied logo artwork for the Vendora storefront identity." }
+        ]
+      },
       "links": [],
       "playground": "duka",
       "featured": true,
@@ -401,7 +407,7 @@
       "categories": ["web", "design"],
       "status": "design-concept",
       "statusNote": "Design concept — ready for development.",
-      "image": null,
+      "image": "assets/graphic-designs/hartwell-law-firm-logo.png",
       "links": [["View Design", "https://chute-hungry-91507129.figma.site"]],
       "playground": null,
       "featured": false,
@@ -488,7 +494,7 @@
       "id": "graphic-designs",
       "title": "The Visual Archive",
       "kicker": "Graphic Design · Visual Portfolio",
-      "description": "A collection of 27 supplied graphics covering posters, promotional materials, celebrations and visual identity work.",
+      "description": "A collection of 30 supplied graphics covering posters, promotional materials, celebrations and visual identity work.",
       "role": "Graphic design and visual communication",
       "tech": ["Flyer & Poster Design", "Brand Identity", "Visual Communication", "Promotional Materials"],
       "categories": ["design", "creative"],
