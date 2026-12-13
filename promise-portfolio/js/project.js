@@ -106,15 +106,14 @@
     var allFilter = el('button', 'chip on', 'All works · ' + all.length); allFilter.type = 'button'; allFilter.dataset.album = 'all'; filters.appendChild(allFilter);
     allFilter.addEventListener('click', function () { selectAlbum('all'); });
     albums.forEach(function (album) {
-      var card = el('button', 'archive-album'); card.type = 'button'; card.dataset.album = album.id;
+      var card = el('a', 'archive-album'); card.href = 'archive?collection=' + encodeURIComponent(album.id); card.dataset.album = album.id;
       var stack = el('span', 'archive-stack');
       album.items.slice(0, 3).forEach(function (index, n) { var im = el('img'); im.src = all[index].src; im.alt = ''; im.loading = 'lazy'; im.style.setProperty('--stack', n); stack.appendChild(im); });
       card.appendChild(stack);
       var info = el('span', 'archive-album-info'); info.innerHTML = '<small>' + album.category + '</small><strong>' + album.title + '</strong><p>' + album.desc + '</p><em>' + album.items.length + ' works · explore ↗</em>'; card.appendChild(info);
       albumGrid.appendChild(card);
       var filter = el('button', 'chip', album.title + ' · ' + album.items.length); filter.type = 'button'; filter.dataset.album = album.id; filters.appendChild(filter);
-      function activate() { selectAlbum(album.id); gallery.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-      card.addEventListener('click', activate); filter.addEventListener('click', activate);
+      filter.addEventListener('click', function () { selectAlbum(album.id); gallery.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     });
     selectAlbum('all');
   }
