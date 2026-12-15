@@ -23,7 +23,7 @@
     return n;
   }
   var STATUS = { live: 'Live', completed: 'Completed', 'in-development': 'In development', prototype: 'Prototype', 'design-concept': 'Design concept' };
-  var LABELS = { all: 'All work', web: 'Web applications', mobile: 'Mobile applications', design: 'UI/UX design', 'ai-iot': 'AI & IoT', fintech: 'Fintech', creative: 'Creative', infrastructure: 'Infrastructure & security' };
+  var LABELS = { all: 'All work', web: 'Web applications', mobile: 'Mobile applications', design: 'UI/UX design', 'ai-iot': 'AI & IoT', fintech: 'Fintech', creative: 'Creative', motion: 'Motion graphics', infrastructure: 'Infrastructure & security' };
 
   fetch('/api/projects')
     .then(function (r) { if (!r.ok) throw new Error('projects ' + r.status); return r.json(); })

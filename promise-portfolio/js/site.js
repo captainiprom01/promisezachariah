@@ -231,6 +231,7 @@
       'a Full-Stack Developer',
       'a UI/UX Designer',
       'a Creative Technologist',
+      'a Motion Graphics Designer',
       'an AI-Assisted Builder',
       'a Photographer & Filmmaker',
     ];

@@ -9,7 +9,7 @@
 
   /* typed roles (re-finds #typed each tick so it survives page swaps) */
   if (!reduce) {
-    var P = ['a Full-Stack Developer', 'a UI/UX Designer', 'an App Developer (in progress)', 'into Cybersecurity & Networking (in progress)', 'a Graphics Designer', 'a CCTV Installer', 'an AI Prompt Engineer', 'a Photographer', 'a Cinematographer'];
+    var P = ['a Full-Stack Developer', 'a UI/UX Designer', 'an App Developer (in progress)', 'into Cybersecurity & Networking (in progress)', 'a Graphics Designer', 'a Motion Graphics Designer', 'a CCTV Installer', 'an AI Prompt Engineer', 'a Photographer', 'a Cinematographer'];
     var pi = 0, ci = P[0].length, del = true;
     (function tick() {
       var typed = $('#typed');

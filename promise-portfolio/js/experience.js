@@ -22,10 +22,12 @@
       desc: 'Hands-on networking and CCTV work from industrial training, plus deploying and troubleshooting hosted applications.', uses: 'Setting up routers and IP addressing, installing and configuring CCTV cameras, and fixing hosting and configuration issues.' },
     { id: 'graphic', name: 'Graphic Design', short: 'Graphics', tools: ['Flyer & poster design', 'Brand identity', 'Visual communication', 'Promotional materials'], projects: ['graphic-designs'],
       desc: 'Visual design for flyers, posters and brand identity.', uses: 'Creating promotional materials and practising brand identity design.' },
+    { id: 'motion', name: 'Motion Graphics', short: 'Motion', tools: ['Motion graphics', 'Compositing', 'Vertical video', 'Visual rhythm'], projects: ['vanta'],
+      desc: 'Animated visual communication for teasers, promos and other short-form digital pieces.', uses: 'Building motion-led visual pieces with compositing, pacing and vertical-video composition.' },
     { id: 'media', name: 'Photography & Cinematography', short: 'Photo & Film', tools: ['Photography', 'Cinematography', 'Visual content creation'], projects: [],
       desc: 'Visual storytelling through still and moving images.', uses: 'Producing photos and cinematic footage for digital content.' }
   ];
-  var SERVICES = ['Web & App Development (app development in progress)', 'UI/UX Design', 'Cybersecurity & Networking (in progress)', 'CCTV Installation', 'Graphics Design', 'AI Prompt Engineering', 'Photography', 'Cinematography'];
+  var SERVICES = ['Web & App Development (app development in progress)', 'UI/UX Design', 'Motion Graphics', 'Cybersecurity & Networking (in progress)', 'CCTV Installation', 'Graphics Design', 'AI Prompt Engineering', 'Photography', 'Cinematography'];
 
   /* ---------- GitHub (public API, cached for an hour) ---------- */
   function ghRepos() {

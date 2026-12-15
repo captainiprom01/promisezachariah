@@ -25,7 +25,8 @@
       "IoT and physical systems",
       "Fintech clarity",
       "Security and networking fundamentals",
-      "Photography and cinematography"
+      "Photography and cinematography",
+      "Motion graphics and animated visual storytelling"
     ],
     "ambitions": [
       "Build products that solve real Nigerian problems",
@@ -35,15 +36,15 @@
   },
   "stats": [
     { "value": 13, "label": "Projects built" },
-    { "value": 10, "label": "Disciplines" },
-    { "value": 7, "label": "Skill areas" }
+    { "value": 11, "label": "Disciplines" },
+    { "value": 8, "label": "Skill areas" }
   ],
   "timeline": [
     {
       "period": "Foundation",
       "title": "Self-taught design and code",
       "body": "Started with graphics and interface design, then moved into front-end development — learning by rebuilding real interfaces and shipping them.",
-      "tags": ["Figma", "Adobe XD", "HTML/CSS/JS"]
+      "tags": ["Figma", "Adobe XD", "HTML/CSS/JS", "Motion graphics"]
     },
     {
       "period": "Practice",
@@ -60,8 +61,8 @@
     {
       "period": "Now",
       "title": "Shipping and widening the stack",
-      "body": "KinvoHub is live, more projects are in development, and I am deepening app development, cybersecurity and networking while working with AI-assisted workflows.",
-      "tags": ["KinvoHub", "AI workflows", "Security"]
+      "body": "KinvoHub is live, more projects are in development, and I am deepening app development, cybersecurity and networking while building motion graphics and AI-assisted workflows.",
+      "tags": ["KinvoHub", "AI workflows", "Security", "Motion graphics"]
     }
   ],
   "skills": [
@@ -121,6 +122,15 @@
       "projects": ["graphic-designs"],
       "description": "Visual design for flyers, posters and brand identity.",
       "application": "Creating promotional materials and practising brand identity design."
+    },
+    {
+      "id": "motion",
+      "name": "Motion Graphics",
+      "short": "Motion",
+      "tools": ["Motion graphics", "Compositing", "Vertical video", "Visual rhythm"],
+      "projects": ["vanta"],
+      "description": "Animated visual communication for teasers, promos and other short-form digital pieces.",
+      "application": "Building motion-led visual pieces with compositing, pacing and vertical-video composition."
     },
     {
       "id": "media",
@@ -214,6 +224,16 @@
       "tech": ["Figma", "Adobe tools"],
       "projects": [],
       "icon": "palette"
+    },
+    {
+      "id": "motion",
+      "title": "Motion Graphics",
+      "kicker": "Creative",
+      "blurb": "Short-form animated visual pieces that give a campaign, product or idea movement and rhythm.",
+      "capabilities": ["Motion graphics", "Vertical video", "Compositing", "Visual storytelling"],
+      "tech": ["Motion graphics", "Compositing", "Vertical video"],
+      "projects": ["vanta"],
+      "icon": "spark"
     },
     {
       "id": "media",
@@ -546,7 +566,7 @@
       "description": "A 30-second vertical motion-graphics teaser created for Vanta.",
       "role": "Motion graphics design",
       "tech": ["Motion Graphics", "Compositing", "Vertical Video"],
-      "categories": ["design", "creative"],
+      "categories": ["motion", "design", "creative"],
       "status": "completed",
       "statusNote": "Supplied motion-graphics teaser.",
       "image": "assets/projects/vanta-teaser-poster.jpg",

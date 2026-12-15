@@ -14,7 +14,7 @@
   var map = {
     web: 'Web development', fullstack: 'Full-stack development', ux: 'UI/UX & product design',
     mobile: 'Mobile application', ai: 'AI integration', security: 'Cybersecurity',
-    network: 'Networking & infrastructure', graphic: 'Branding & graphic design', media: 'Photography & cinematography',
+    network: 'Networking & infrastructure', graphic: 'Branding & graphic design', motion: 'Motion graphics', media: 'Photography & cinematography',
     brand: 'Branding & graphic design', design: 'UI/UX & product design',
   };
   var params = new URLSearchParams(location.search);
