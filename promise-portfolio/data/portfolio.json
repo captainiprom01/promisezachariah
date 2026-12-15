@@ -572,9 +572,9 @@
       "image": "assets/projects/vanta-teaser-poster.jpg",
       "video": "assets/projects/vanta-teaser-v2-vertical.mp4",
       "videoPoster": "assets/projects/vanta-teaser-poster.jpg",
-      "links": [],
+      "links": [["Watch motion showreel", "assets/projects/vanta-teaser-v2-vertical.mp4"]],
       "playground": null,
-      "featured": false,
+      "featured": true,
       "year": "2026"
     }
   ],
