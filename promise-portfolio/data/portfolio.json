@@ -538,6 +538,24 @@
       "links": [["Open source repository", "https://github.com/captainiprom01/Graphic-Designs"]],
       "playground": null,
       "featured": false
+    },
+    {
+      "id": "vanta",
+      "title": "Vanta Motion Graphics",
+      "kicker": "Motion Graphics · Vertical Teaser",
+      "description": "A 30-second vertical motion-graphics teaser created for Vanta.",
+      "role": "Motion graphics design",
+      "tech": ["Motion Graphics", "Compositing", "Vertical Video"],
+      "categories": ["design", "creative"],
+      "status": "completed",
+      "statusNote": "Supplied motion-graphics teaser.",
+      "image": "assets/projects/vanta-teaser-poster.jpg",
+      "video": "assets/projects/vanta-teaser-v2-vertical.mp4",
+      "videoPoster": "assets/projects/vanta-teaser-poster.jpg",
+      "links": [],
+      "playground": null,
+      "featured": false,
+      "year": "2026"
     }
   ],
   "caseStudies": [

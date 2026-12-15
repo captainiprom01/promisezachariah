@@ -143,7 +143,14 @@
     if (p.statusNote) intro.appendChild(el('p', 'stack-note', p.statusNote));
     main.appendChild(intro);
 
-    if (p.image) {
+    if (p.video) {
+      var motion = el('div', 'project-media project-media-video');
+      var player = el('video');
+      player.src = p.video; player.poster = p.videoPoster || p.image || ''; player.controls = true; player.playsInline = true; player.preload = 'metadata';
+      player.setAttribute('aria-label', p.title + ' motion graphics video');
+      motion.appendChild(player);
+      main.appendChild(motion);
+    } else if (p.image) {
       var media = el('div', 'project-media');
       var img = el('img');
       img.src = p.image;

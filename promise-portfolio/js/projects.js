@@ -81,7 +81,12 @@
       card.setAttribute('data-tilt', '');
       card.setAttribute('data-status', p.status || '');
       var media = el('div', 'pc-media');
-      if (p.image) {
+      if (p.video) {
+        var video = el('video');
+        video.src = p.video; video.poster = p.videoPoster || p.image || ''; video.muted = true; video.loop = true; video.autoplay = true; video.playsInline = true; video.preload = 'metadata';
+        video.setAttribute('aria-label', p.title + ' motion preview');
+        media.appendChild(video);
+      } else if (p.image) {
         var img = el('img');
         img.src = p.image; img.alt = p.title + ' preview'; img.loading = 'lazy';
         img.width = 640; img.height = 400;

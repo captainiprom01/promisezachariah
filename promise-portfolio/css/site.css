@@ -537,6 +537,7 @@ main > .section, main > .section-tight { content-visibility: auto; contain-intri
 .project-card .pc-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: radial-gradient(circle at 30% 20%, rgba(var(--accent-rgb), 0.16), transparent 60%), var(--panel-2); border-bottom: 1px solid var(--line); }
 .project-card .pc-media::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; background: linear-gradient(135deg, rgba(255,255,255,0.12), transparent 32%, transparent 68%, rgba(var(--accent-3-rgb), 0.1)); transition: opacity 0.4s ease; }
 .project-card .pc-media img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 0.65s var(--ease), filter 0.4s ease; }
+.project-card .pc-media video { width: 100%; height: 100%; display: block; object-fit: cover; object-position: top center; }
 .project-card:hover .pc-media::after { opacity: 1; }
 .project-card:hover .pc-media img { transform: scale(1.045) translate3d(-0.4%, -0.4%, 0); filter: saturate(1.06) contrast(1.02); }
 .project-card .pc-media img[src*="mentrix-logo"] { object-fit: contain; object-position: center; padding: 12%; background: #000; }
@@ -633,6 +634,7 @@ main > .section, main > .section-tight { content-visibility: auto; contain-intri
 .case-card .cc-media { min-height: 260px; background: radial-gradient(circle at 25% 20%, rgba(var(--accent-3-rgb), .1), transparent 45%), var(--panel-2); position: relative; overflow: hidden; }
 .case-card .cc-media::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .42; background-image: linear-gradient(120deg, transparent 0 44%, rgba(var(--accent-rgb), .12) 44.2% 44.5%, transparent 44.8%), linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: auto, 34px 34px, 34px 34px; mask-image: linear-gradient(135deg, #000, transparent 72%); }
 .case-card .cc-media img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.case-card .cc-media video { width: 100%; height: 100%; display: block; object-fit: cover; object-position: top; }
 .case-card .cc-media .cc-glyph { position: absolute; z-index: 1; inset: 0; display: grid; place-items: center; font-family: var(--display); font-size: clamp(4rem, 8vw, 7rem); letter-spacing: -.1em; color: rgba(var(--accent-rgb), 0.3); text-shadow: 0 0 40px rgba(var(--accent-rgb), .18); }
 .case-card .cc-body { padding: clamp(24px, 3.4vw, 40px); display: flex; flex-direction: column; }
 .case-card h3 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); margin-top: 14px; max-width: 22ch; }

@@ -29,7 +29,12 @@
         var card = el('a', 'case-card reveal');
         card.href = '/project?id=' + encodeURIComponent(c.projectId);
         var media = el('div', 'cc-media');
-        if (project && project.image) {
+        if (project && project.video) {
+          var video = el('video');
+          video.src = project.video; video.poster = project.videoPoster || project.image || ''; video.muted = true; video.loop = true; video.autoplay = true; video.playsInline = true; video.preload = 'metadata';
+          video.setAttribute('aria-label', project.title + ' motion preview');
+          media.appendChild(video);
+        } else if (project && project.image) {
           var img = el('img');
           img.src = project.image;
           img.alt = c.title;
