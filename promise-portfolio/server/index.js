@@ -616,6 +616,8 @@ function normaliseProject(b) {
       status,
       statusNote: clean(b.statusNote, 300),
       image: clean(b.image, 300) || null,
+      video: clean(b.video, 400) || null,
+      videoPoster: clean(b.videoPoster, 300) || null,
       gallery: b.gallery && typeof b.gallery === 'object' ? b.gallery : null,
       links,
       playground: clean(b.playground, 40) || null,
