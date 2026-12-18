@@ -542,8 +542,8 @@ main > .section, main > .section-tight { content-visibility: auto; contain-intri
 .project-card:hover .pc-media img { transform: scale(1.045) translate3d(-0.4%, -0.4%, 0); filter: saturate(1.06) contrast(1.02); }
 .project-card .pc-media img[src*="mentrix-logo"] { object-fit: contain; object-position: center; padding: 12%; background: #000; }
 .project-card:hover .pc-media img[src*="mentrix-logo"] { transform: scale(1.02); }
-.project-card .pc-media img[src*="powen-logo"] { object-fit: contain; object-position: center; padding: 6%; background: #05070d; }
-.project-card:hover .pc-media img[src*="powen-logo"] { transform: scale(1.02); }
+.project-card .pc-media img[src*="capzora-pos-logo"] { object-fit: contain; object-position: center; padding: 6%; background: #05070d; }
+.project-card:hover .pc-media img[src*="capzora-pos-logo"] { transform: scale(1.02); }
 .project-card .pc-fallback { position: absolute; inset: 0; display: grid; place-items: center; }
 .project-card .pc-fallback svg { width: 64px; height: 64px; color: rgba(var(--accent-rgb), 0.55); }
 .project-card .pc-fallback .pc-init { font-family: var(--display); font-size: 3rem; letter-spacing: -0.06em; color: rgba(var(--accent-rgb), 0.4); }
