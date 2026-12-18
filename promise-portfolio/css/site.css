@@ -1113,3 +1113,16 @@ body.menu-open .bot-say { opacity: 0 !important; visibility: hidden; }
 @media (max-width: 860px) { .archive-albums { grid-template-columns: 1fr 1fr; } .archive-album:last-child { grid-column: 1 / -1; min-height: 320px; } }
 @media (max-width: 620px) { .archive-head { grid-template-columns: 1fr; gap: 22px; } .archive-readout { justify-items: start; text-align: left; grid-template-columns: auto auto; align-items: end; column-gap: 10px; } .archive-readout .mono, .archive-readout small { grid-column: 1 / -1; } .archive-albums { grid-template-columns: 1fr; } .archive-album, .archive-album:last-child { grid-column: auto; min-height: 330px; } .archive-gallery { columns: 2 130px; column-gap: 9px; } .archive-item { margin-bottom: 9px; } .archive-item-meta { left: 9px; right: 9px; bottom: 8px; font-size: 8px; } }
 @media (prefers-reduced-motion: reduce) { .archive-album, .archive-stack img, .archive-item, .archive-item img, .archive-item-meta, .archive-artwork::before { transition: none; animation: none; transform: none !important; } .archive-item { opacity: 1; } }
+
+/* Mobile safety for motion media and dense project cards. */
+@media (max-width: 760px) {
+  .case-card .cc-media { min-height: 0; aspect-ratio: 16 / 10; }
+  .case-card .cc-media img, .case-card .cc-media video { height: 100%; min-height: 0; }
+  .case-card h3, .project-card h3, .project-card p { overflow-wrap: anywhere; }
+  .project-card .pc-body { min-width: 0; }
+}
+@media (max-width: 420px) {
+  .project-card .pc-body { padding-inline: 15px; }
+  .project-card .pc-foot { align-items: flex-start; flex-wrap: wrap; }
+  .case-card .cc-body { padding-inline: 16px; }
+}

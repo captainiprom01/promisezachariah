@@ -43,7 +43,7 @@
   function renderVisualArchive(p, main) {
     var all = (p.gallery && p.gallery.collection) || [];
     var albums = [
-      { id: 'celebration', title: 'Celebration stories', category: 'Portrait-led graphics', desc: 'Birthday, wedding and anniversary compositions built around people, colour and occasion.', items: [0, 2, 3, 5, 7, 8, 10, 11, 14, 16, 18, 20, 23, 25, 26] },
+      { id: 'celebration', title: 'Celebration stories', category: 'Portrait-led graphics', desc: 'Birthday, wedding and anniversary compositions built around people, colour and occasion.', items: [0, 2, 3, 5, 7, 8, 10, 11, 14, 16, 18, 20, 23, 25, 26, 30] },
       { id: 'campaigns', title: 'Campaign & event posters', category: 'Public-facing graphics', desc: 'Bold poster compositions for events, campaigns and moments that need to be seen quickly.', items: [4, 6, 13, 17, 19, 21] },
       { id: 'identity', title: 'Identity & promotion', category: 'Brand communication', desc: 'Identity studies, profile pieces and promotional layouts that give a message a visual system.', items: [1, 9, 12, 15, 22, 24, 27, 28, 29] },
     ];

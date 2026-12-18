@@ -168,3 +168,12 @@
 .store-cart { margin-top: 12px; }
 @media (max-width: 760px) { .demo-grid, .pos-layout, .hub-layout, .store-grid { grid-template-columns: 1fr; } .pos-cart { position: static; } .pos-products { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .pg-bar { align-items: flex-start; } .pg-bar #pgProjectLink { width: 100%; margin-left: 0; } .pg-body { padding: 12px; } .demo-stat-row { grid-template-columns: 1fr; } .pos-products { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bank-form { grid-template-columns: 1fr; } .bank-form .mini-btn, .bank-form p { grid-column: auto; } .bb-safe { align-items: flex-start; flex-direction: column; gap: 6px; } }
+
+/* Keep portrait motion graphics usable on narrow screens without horizontal overflow. */
+.project-media-video { min-width: 0; }
+.project-media-video video { width: min(100%, 420px); max-width: 100%; max-height: min(720px, calc(100svh - 170px)); }
+@media (max-width: 620px) {
+  .project-media-video { margin-inline: -1px; }
+  .project-media-video video { width: 100%; max-height: none; aspect-ratio: 9 / 16; }
+  .project-media { max-width: 100%; }
+}

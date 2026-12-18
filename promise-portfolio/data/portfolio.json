@@ -514,7 +514,7 @@
       "id": "graphic-designs",
       "title": "The Visual Archive",
       "kicker": "Graphic Design · Visual Portfolio",
-      "description": "A collection of 30 supplied graphics covering posters, promotional materials, celebrations and visual identity work.",
+      "description": "A collection of 31 supplied graphics covering posters, promotional materials, celebrations and visual identity work.",
       "role": "Graphic design and visual communication",
       "tech": ["Flyer & Poster Design", "Brand Identity", "Visual Communication", "Promotional Materials"],
       "categories": ["design", "creative"],
@@ -552,7 +552,8 @@
           { "src": "assets/graphic-designs/file_1794959147083.webp", "title": "Graphic design work 27", "desc": "Supplied visual work from the Graphic-Designs repository." },
           { "src": "assets/graphic-designs/duka-logo.png", "title": "Duka logo composition", "desc": "Supplied logo artwork added to the Graphic-Designs archive." },
           { "src": "assets/graphic-designs/vendora-logo.png", "title": "Vendora logo composition", "desc": "Supplied logo artwork added to the Graphic-Designs archive." },
-          { "src": "assets/graphic-designs/hartwell-law-firm-logo.png", "title": "Law firm logo composition", "desc": "Supplied logo artwork added to the Graphic-Designs archive." }
+          { "src": "assets/graphic-designs/hartwell-law-firm-logo.png", "title": "Law firm logo composition", "desc": "Supplied logo artwork added to the Graphic-Designs archive." },
+          { "src": "assets/graphic-designs/pastor-samuel-edino-birthday.jpg", "title": "Pastor Samuel Edino birthday design", "desc": "Supplied birthday celebration artwork added to the Graphic-Designs visual archive." }
         ]
       },
       "links": [["Open source repository", "https://github.com/captainiprom01/Graphic-Designs"]],
