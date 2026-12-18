@@ -337,7 +337,7 @@
       "categories": ["web"],
       "status": "completed",
       "statusNote": "In-house product build.",
-      "image": null,
+      "image": "assets/powen-logo.png",
       "links": [],
       "playground": "pos",
       "featured": true,
