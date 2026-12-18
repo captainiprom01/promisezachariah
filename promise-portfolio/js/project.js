@@ -163,6 +163,18 @@
       main.appendChild(media);
     }
 
+    if (p.testimonial && p.testimonial.quote) {
+      var testimonial = el('section', 'project-block testimonial-block');
+      testimonial.appendChild(el('div', 'eyebrow', 'Client perspective'));
+      var quote = el('div', 'quote-card');
+      quote.appendChild(el('blockquote', null, '“' + p.testimonial.quote + '”'));
+      var credit = p.testimonial.name || '';
+      if (p.testimonial.role) credit += (credit ? ' · ' : '') + p.testimonial.role;
+      quote.appendChild(el('cite', null, credit));
+      testimonial.appendChild(quote);
+      main.appendChild(testimonial);
+    }
+
     if (p.id === 'graphic-designs') renderVisualArchive(p, main);
 
     if (p.problem) {

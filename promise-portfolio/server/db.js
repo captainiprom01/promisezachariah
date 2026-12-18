@@ -25,7 +25,7 @@ async function init() {
   }
   await pool.query(`
     CREATE TABLE IF NOT EXISTS projects (
-      id text PRIMARY KEY, title text NOT NULL, kicker text DEFAULT '', description text DEFAULT '', problem text DEFAULT '', solution text DEFAULT '', role text DEFAULT '', tech text[] DEFAULT '{}', categories text[] DEFAULT '{}', status text DEFAULT 'completed', status_note text DEFAULT '', image text, video text, video_poster text, gallery jsonb, links jsonb DEFAULT '[]', playground text, featured boolean DEFAULT false, year text DEFAULT '', origin text DEFAULT 'custom', sort integer DEFAULT 0, created_at timestamptz DEFAULT now(), updated_at timestamptz DEFAULT now()
+      id text PRIMARY KEY, title text NOT NULL, kicker text DEFAULT '', description text DEFAULT '', problem text DEFAULT '', solution text DEFAULT '', role text DEFAULT '', tech text[] DEFAULT '{}', categories text[] DEFAULT '{}', status text DEFAULT 'completed', status_note text DEFAULT '', image text, video text, video_poster text, gallery jsonb, testimonial jsonb, links jsonb DEFAULT '[]', playground text, featured boolean DEFAULT false, year text DEFAULT '', origin text DEFAULT 'custom', sort integer DEFAULT 0, created_at timestamptz DEFAULT now(), updated_at timestamptz DEFAULT now()
     );
     CREATE TABLE IF NOT EXISTS enquiries (
       id bigserial PRIMARY KEY, name text NOT NULL, email text NOT NULL, company text DEFAULT '', category text NOT NULL, budget text DEFAULT '', timeline text DEFAULT '', contact_method text DEFAULT '', message text NOT NULL, status text DEFAULT 'new', created_at timestamptz DEFAULT now()
@@ -33,7 +33,7 @@ async function init() {
     CREATE TABLE IF NOT EXISTS analytics_events (event text NOT NULL, path text DEFAULT '', section text DEFAULT '', project_id text DEFAULT '', referrer text DEFAULT '', created_at timestamptz DEFAULT now());
     CREATE TABLE IF NOT EXISTS admin_sessions (token_hash text PRIMARY KEY, expires_at timestamptz NOT NULL, created_at timestamptz DEFAULT now());
   `);
-  await pool.query('ALTER TABLE projects ADD COLUMN IF NOT EXISTS video text, ADD COLUMN IF NOT EXISTS video_poster text');
+  await pool.query('ALTER TABLE projects ADD COLUMN IF NOT EXISTS video text, ADD COLUMN IF NOT EXISTS video_poster text, ADD COLUMN IF NOT EXISTS testimonial jsonb');
   for (const [sort, project] of portfolio.projects.entries()) {
     await upsertProject({ ...project, id: project.id, sort }, 'seed');
   }
@@ -41,7 +41,7 @@ async function init() {
 
 async function projects() {
   if (!hasDatabase) return clone(state.projects.filter((p) => !p.deleted).sort((a, b) => a.sort - b.sort));
-  const { rows } = await pool.query('SELECT id,title,kicker,description,problem,solution,role,tech,categories,status,status_note AS "statusNote",image,video,video_poster AS "videoPoster",gallery,links,playground,featured,year FROM projects ORDER BY sort,id');
+  const { rows } = await pool.query('SELECT id,title,kicker,description,problem,solution,role,tech,categories,status,status_note AS "statusNote",image,video,video_poster AS "videoPoster",gallery,testimonial,links,playground,featured,year FROM projects ORDER BY sort,id');
   return rows;
 }
 async function project(id) { return (await projects()).find((p) => p.id === id) || null; }
@@ -49,6 +49,7 @@ async function project(id) { return (await projects()).find((p) => p.id === id) 
 async function upsertProject(input, origin = 'custom') {
   const p = { ...input, origin: input.origin || origin, sort: Number.isFinite(input.sort) ? input.sort : 999 };
   const galleryJson = p.gallery == null ? null : JSON.stringify(p.gallery);
+  const testimonialJson = p.testimonial == null ? null : JSON.stringify(p.testimonial);
   const linksJson = JSON.stringify(p.links ?? []);
   if (!hasDatabase) {
     const i = state.projects.findIndex((x) => x.id === p.id);
@@ -56,8 +57,8 @@ async function upsertProject(input, origin = 'custom') {
     else state.projects.push(clone(p));
     return clone(state.projects.find((x) => x.id === p.id));
   }
-  const q = `INSERT INTO projects (id,title,kicker,description,problem,solution,role,tech,categories,status,status_note,image,video,video_poster,gallery,links,playground,featured,year,origin,sort,updated_at) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,now()) ON CONFLICT (id) DO UPDATE SET title=EXCLUDED.title,kicker=EXCLUDED.kicker,description=EXCLUDED.description,problem=EXCLUDED.problem,solution=EXCLUDED.solution,role=EXCLUDED.role,tech=EXCLUDED.tech,categories=EXCLUDED.categories,status=EXCLUDED.status,status_note=EXCLUDED.status_note,image=EXCLUDED.image,video=EXCLUDED.video,video_poster=EXCLUDED.video_poster,gallery=EXCLUDED.gallery,links=EXCLUDED.links,playground=EXCLUDED.playground,featured=EXCLUDED.featured,year=EXCLUDED.year,origin=EXCLUDED.origin,sort=EXCLUDED.sort,updated_at=now() RETURNING id,title,kicker,description,problem,solution,role,tech,categories,status,status_note AS "statusNote",image,video,video_poster AS "videoPoster",gallery,links,playground,featured,year,origin,sort,created_at,updated_at`;
-  const { rows } = await pool.query(q, [p.id,p.title,p.kicker,p.description,p.problem,p.solution,p.role,p.tech,p.categories,p.status,p.statusNote,p.image,p.video,p.videoPoster,galleryJson,linksJson,p.playground,p.featured,p.year,p.origin,p.sort]);
+  const q = `INSERT INTO projects (id,title,kicker,description,problem,solution,role,tech,categories,status,status_note,image,video,video_poster,gallery,testimonial,links,playground,featured,year,origin,sort,updated_at) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,now()) ON CONFLICT (id) DO UPDATE SET title=EXCLUDED.title,kicker=EXCLUDED.kicker,description=EXCLUDED.description,problem=EXCLUDED.problem,solution=EXCLUDED.solution,role=EXCLUDED.role,tech=EXCLUDED.tech,categories=EXCLUDED.categories,status=EXCLUDED.status,status_note=EXCLUDED.status_note,image=EXCLUDED.image,video=EXCLUDED.video,video_poster=EXCLUDED.video_poster,gallery=EXCLUDED.gallery,testimonial=EXCLUDED.testimonial,links=EXCLUDED.links,playground=EXCLUDED.playground,featured=EXCLUDED.featured,year=EXCLUDED.year,origin=EXCLUDED.origin,sort=EXCLUDED.sort,updated_at=now() RETURNING id,title,kicker,description,problem,solution,role,tech,categories,status,status_note AS "statusNote",image,video,video_poster AS "videoPoster",gallery,testimonial,links,playground,featured,year,origin,sort,created_at,updated_at`;
+  const { rows } = await pool.query(q, [p.id,p.title,p.kicker,p.description,p.problem,p.solution,p.role,p.tech,p.categories,p.status,p.statusNote,p.image,p.video,p.videoPoster,galleryJson,testimonialJson,linksJson,p.playground,p.featured,p.year,p.origin,p.sort]);
   return rows[0];
 }
 async function deleteProject(id) {

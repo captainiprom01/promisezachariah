@@ -575,7 +575,12 @@
       "links": [["Watch motion showreel", "assets/projects/vanta-teaser-v2-vertical.mp4"]],
       "playground": null,
       "featured": true,
-      "year": "2026"
+      "year": "2026",
+      "testimonial": {
+        "quote": "The creativity, attention to detail, and professionalism were exceptional. Working with Captain iProm was a great experience. I was particularly impressed by the quality of the motion graphics and graphic designs. The animations were smooth, engaging, and thoughtfully executed, while the graphic designs were visually appealing and communicated exactly what we wanted. What stood out most was the ability to turn ideas into visually compelling designs without losing the original vision. The creativity, timely delivery, and attention to detail made the entire experience worthwhile. I would definitely recommend Captain iProm to anyone looking for quality graphic design and motion graphics.",
+        "name": "Daniel Okafor",
+        "role": "Client · Brand & Creative Projects"
+      }
     }
   ],
   "caseStudies": [
