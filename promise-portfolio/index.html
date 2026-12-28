@@ -28,7 +28,7 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css?v=13">
 <link rel="stylesheet" href="css/pages.css?v=5">
 <link rel="stylesheet" href="css/glass.css?v=2">
@@ -38,6 +38,7 @@
 {"@context":"https://schema.org","@type":"Person","name":"Promise Captain Zachariah","alternateName":"Promise Zachariah","jobTitle":"Full-Stack Developer, UI/UX Designer & Motion Graphics Designer","email":"mailto:promisecaptainzachariah@gmail.com","url":"https://promisezachariah.vercel.app/","address":{"@type":"PostalAddress","addressLocality":"Abuja","addressCountry":"NG"},"sameAs":["https://github.com/captainiprom01","https://linkedin.com/in/promise-captain-zachariah"],"knowsAbout":["Full-stack development","UI/UX design","React","Next.js","Node.js","PostgreSQL","IoT dashboards","Fintech design","Cybersecurity fundamentals","Networking","CCTV installation","Graphic design","Motion graphics","Photography","Cinematography"]}
 </script>
 <meta name="keywords" content="full-stack developer Abuja, UI/UX designer Nigeria, motion graphics designer, creative technologist">
+<link rel="stylesheet" href="css/redesign.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -45,43 +46,19 @@
 <nav class="site-nav" id="siteNav" aria-label="Main navigation">
   <div class="nav-inner">
     <a class="brand" href="/" aria-label="Promise Captain Zachariah — home">
-      <span class="brand-mark bot-box" aria-hidden="true"><canvas id="bot" width="112" height="112"></canvas><span class="bot-fallback">PZ</span></span>
+      <img class="brand-mark" src="assets/logo-mark.png" alt="" width="40" height="40">
       <span class="brand-text"><b>Promise Captain Zachariah</b><span>Creative technologist</span></span>
     </a>
     <ul class="nav-links" id="navLinks">
       <li><a href="/">Home</a></li>
       <li><a href="about">About</a></li>
       <li><a href="services">Services</a></li>
-      <li class="nav-group">
-        <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="navWork">Work
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <div class="nav-panel" id="navWork">
-          <a href="projects"><span class="np-glyph">&#9638;</span><span class="np-text"><b>Projects</b><small>Filter and search all work</small></span></a>
-          <a href="case-studies"><span class="np-glyph">&#9636;</span><span class="np-text"><b>Case studies</b><small>Problem, decisions, outcome</small></span></a>
-          <a href="playground"><span class="np-glyph">&#9654;</span><span class="np-text"><b>Playground</b><small>Interactive, simulated demos</small></span></a>
-        </div>
-      </li>
-      <li class="nav-group">
-        <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="navExplore">Explore
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <div class="nav-panel" id="navExplore">
-          <a href="expertise"><span class="np-glyph">&#10022;</span><span class="np-text"><b>Expertise</b><small>Skills constellation</small></span></a>
-          <a href="command-center"><span class="np-glyph">&#9673;</span><span class="np-text"><b>Command center</b><small>What I'm building now</small></span></a>
-        </div>
-      </li>
+      <li><a href="projects">My Work</a></li>
       <li><a href="contact">Contact</a></li>
     </ul>
     <div class="nav-tools">
       <button class="icon-btn" data-open="palette" aria-label="Open command menu (Ctrl K)" title="Command menu (Ctrl K)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4" stroke-linecap="round"/></svg>
-      </button>
-      <button class="icon-btn" data-open="terminal" aria-label="Open developer terminal" title="Developer terminal">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m5 7 4 5-4 5M12 17h7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-      <button class="icon-btn" data-open="settings" aria-label="Display settings" title="Display settings">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" stroke-linecap="round"/></svg>
       </button>
       <a class="btn btn-primary btn-sm nav-cta" href="contact" data-cta="nav">Let's collaborate <span class="arrow">→</span></a>
       <button class="icon-btn nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
@@ -94,67 +71,19 @@
 
 <main id="main">
   <!-- ============================== HERO ============================== -->
-  <header class="hero" id="home">
-    <div class="hero-stage" aria-hidden="true">
-      <canvas id="hero-canvas"></canvas>
-    </div>
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <div class="hero-status hero-enter"><span class="dot"></span> Abuja, Nigeria · Available for work</div>
-        <h1>
-          <span class="line">PROMISE</span>
-          <span class="line accent-word">ZACHARIAH</span>
-        </h1>
-        <div class="hero-role" aria-live="polite">
-          <span class="prompt">&gt;</span>
-          <span id="typed">a Full-Stack Developer</span>
-          <span class="caret" aria-hidden="true"></span>
-        </div>
-        <p class="hero-lede">Most of my work starts with a problem someone describes to me. I work out how it should look and feel, then build the front end, the back end and the database that hold it together.</p>
-        <div class="btn-row hero-actions">
-          <a class="btn btn-primary" href="#work" data-cta="explore-work">Explore my work <span class="arrow">→</span></a>
-          <a class="btn" href="contact" data-cta="collaborate">Let's collaborate</a>
-          <a class="btn btn-quiet" href="assets/resume.pdf" data-resume download="Promise-Captain-Zachariah-CV.pdf">Download résumé <span aria-hidden="true">↓</span></a>
-        </div>
-        <div class="hero-stats">
-          <div class="hero-stat"><div class="num"><span data-count="13">13</span><em>+</em></div><div class="lbl">Projects built</div></div>
-          <div class="hero-stat"><div class="num"><span data-count="11">11</span></div><div class="lbl">Disciplines</div></div>
-          <div class="hero-stat"><div class="num"><span data-count="8">8</span></div><div class="lbl">Skill areas</div></div>
-          <div class="hero-stat"><div class="num">Abuja</div><div class="lbl">Nigeria · remote</div></div>
-        </div>
+  <header class="wp-hero" id="home">
+    <div class="wrap wp-grid">
+      <div class="wp-copy">
+        <h1>I turn ideas into meaningful digital experiences.</h1>
+        <p>I’m Promise, a creative technologist working across design, development and AI to bring ideas to life.</p>
+        <div class="btn-row"><a class="btn btn-primary" href="#work" data-cta="explore-work">Explore my work</a><a class="btn" href="contact" data-cta="collaborate">Let’s collaborate</a><a class="btn btn-quiet" href="assets/resume.pdf" data-resume download="Promise-Captain-Zachariah-CV.pdf">Download CV</a></div>
+        <ul class="wp-skills"><li>Creative design</li><li>Development</li><li>Motion graphics</li><li>AI solutions</li></ul>
       </div>
-
-      <div class="hero-visual" aria-hidden="true">
-        <div class="portrait-aura"></div>
-        <div class="portrait-orbit orbit-a"></div>
-        <div class="portrait-orbit orbit-b"></div>
-        <div class="portrait-card" data-portrait-card>
-          <div class="portrait-media">
-            <img src="assets/cip-photo.jpg" alt="" width="768" height="1376" loading="eager" fetchpriority="high" decoding="async">
-            <span class="portrait-tint"></span>
-            <span class="portrait-sheen"></span>
-            <span class="portrait-scan"></span>
-          </div>
-        </div>
-        <div class="portrait-readout readout-top"><i></i><span>FIELD NOTE 01</span><b>BUILD / FEEL / SHIP</b></div>
-        <div class="portrait-readout readout-bottom"><span>LAT 09.07° N</span><span>LONG 7.40° E</span></div>
-        <div class="hero-frame"></div>
-        <div class="hero-frame f2"></div>
-        <div class="hero-note n1"><i></i> Full-stack developer</div>
-        <div class="hero-note n2"><i></i> Creative technologist</div>
-        <div class="hero-note n3"><i></i> AI &amp; automation</div>
-        <div class="hero-note n4"><i></i> UI / UX</div>
-      </div>
+      <figure class="wp-portrait"><img src="assets/portrait.webp" width="1000" height="1251" alt="Promise Zachariah in a blue check suit, arms folded" fetchpriority="high"></figure>
     </div>
-    <div class="hero-scroll"><span>Scroll</span><span class="track"></span></div>
+  <div class="wp-reel" aria-label="Selected projects"><div class="wp-track"><div class="wp-set"><a href="project?id=cravewave"><img src="assets/cravewave-preview.jpg" alt="" loading="lazy"><span>CraveWave</span></a><a href="project?id=chopnow"><img src="assets/chopnow-preview.jpg" alt="" loading="lazy"><span>ChopNow</span></a><a href="project?id=smarttank"><img src="assets/smarttank-preview.jpg" alt="" loading="lazy"><span>SmartTank IoT</span></a><a href="project?id=trustpay"><img src="assets/trustpay-preview.jpg" alt="" loading="lazy"><span>TrustPay</span></a><a href="project?id=school"><img src="assets/school-dashboard-preview.jpg" alt="" loading="lazy"><span>School Database</span></a><a href="project?id=vanta"><img src="assets/projects/vanta-teaser-poster.jpg" alt="" loading="lazy"><span>Vanta Motion</span></a></div><div class="wp-set" aria-hidden="true"><a href="project?id=cravewave" tabindex="-1"><img src="assets/cravewave-preview.jpg" alt="" loading="lazy"><span>CraveWave</span></a><a href="project?id=chopnow" tabindex="-1"><img src="assets/chopnow-preview.jpg" alt="" loading="lazy"><span>ChopNow</span></a><a href="project?id=smarttank" tabindex="-1"><img src="assets/smarttank-preview.jpg" alt="" loading="lazy"><span>SmartTank IoT</span></a><a href="project?id=trustpay" tabindex="-1"><img src="assets/trustpay-preview.jpg" alt="" loading="lazy"><span>TrustPay</span></a><a href="project?id=school" tabindex="-1"><img src="assets/school-dashboard-preview.jpg" alt="" loading="lazy"><span>School Database</span></a><a href="project?id=vanta" tabindex="-1"><img src="assets/projects/vanta-teaser-poster.jpg" alt="" loading="lazy"><span>Vanta Motion</span></a></div></div></div>
   </header>
-
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>Full-stack development</span><span>UI/UX design</span><span>AI &amp; emerging tech</span><span>Cybersecurity</span><span>Networking &amp; CCTV</span><span>Graphic design</span><span>Motion graphics</span><span>Photography</span><span>Cinematography</span>
-      <span>Full-stack development</span><span>UI/UX design</span><span>AI &amp; emerging tech</span><span>Cybersecurity</span><span>Networking &amp; CCTV</span><span>Graphic design</span><span>Motion graphics</span><span>Photography</span><span>Cinematography</span>
-    </div>
-  </div>
+  <section class="section wp-needs" aria-labelledby="need-title"><div class="wrap"><h2 id="need-title">What do you need?</h2><div class="wp-need-row"><div class="wp-need"><h3>A website or app</h3><a href="project?id=cravewave">See an example</a><a class="btn btn-primary" href="contact?category=Web%20development#enCategory">Start this</a></div><div class="wp-need"><h3>A brand or design</h3><a href="project?id=graphic-designs">See an example</a><a class="btn btn-primary" href="contact?category=Branding%20%26%20graphic%20design#enCategory">Start this</a></div><div class="wp-need"><h3>A video or animation</h3><a href="project?id=vanta">See an example</a><a class="btn btn-primary" href="contact?category=Motion%20graphics#enCategory">Start this</a></div><div class="wp-need"><h3>An AI helper</h3><a href="project?id=mentrix">See an example</a><a class="btn btn-primary" href="contact?category=AI%20integration#enCategory">Start this</a></div></div></div></section>
 
   <!-- ============================== WORK ============================== -->
   <section class="section" id="work" aria-labelledby="work-title">
@@ -174,6 +103,8 @@
   </section>
 
   <!-- ============================== CONTACT CTA ============================== -->
+  <section class="wp-cinema" aria-labelledby="reel-title"><div class="wrap"><div><h2 id="reel-title">Motion is part of the story.</h2><p>Watch the Vanta motion graphics teaser.</p><a class="btn" href="project?id=vanta">See the project</a></div><video controls playsinline preload="none" poster="assets/projects/vanta-teaser-poster.jpg" src="assets/projects/vanta-teaser-v2-vertical.mp4"></video></div></section>
+
   <section class="section contact-cta" id="contact" aria-labelledby="cta-title">
     <div class="wrap">
       <div class="cta-panel reveal">
@@ -232,8 +163,7 @@
 
 <script src="js/site.js?v=7" defer></script>
 <script src="js/nav.js?v=1" defer></script>
-<script src="js/bot.js?v=2" defer></script>
-<script src="js/hero.js?v=4" defer></script>
 <script src="js/home.js?v=2" defer></script>
+<script src="js/redesign.js?v=2" defer></script>
 </body>
 </html>

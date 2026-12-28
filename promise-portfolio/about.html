@@ -24,49 +24,30 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css?v=13">
 <link rel="stylesheet" href="css/pages.css?v=5">
 <link rel="stylesheet" href="css/glass.css?v=2">
 <link rel="stylesheet" href="css/nav.css?v=2">
+<link rel="stylesheet" href="css/redesign.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <nav class="site-nav" id="siteNav" aria-label="Main navigation">
   <div class="nav-inner">
     <a class="brand" href="/" aria-label="Promise Captain Zachariah — home">
-      <span class="brand-mark bot-box" aria-hidden="true"><canvas id="bot" width="112" height="112"></canvas><span class="bot-fallback">PZ</span></span>
+      <img class="brand-mark" src="assets/logo-mark.png" alt="" width="40" height="40">
       <span class="brand-text"><b>Promise Captain Zachariah</b><span>Creative technologist</span></span>
     </a>
     <ul class="nav-links" id="navLinks">
       <li><a href="/">Home</a></li>
       <li><a href="about">About</a></li>
       <li><a href="services">Services</a></li>
-      <li class="nav-group">
-        <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="navWork">Work
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <div class="nav-panel" id="navWork">
-          <a href="projects"><span class="np-glyph">&#9638;</span><span class="np-text"><b>Projects</b><small>Filter and search all work</small></span></a>
-          <a href="case-studies"><span class="np-glyph">&#9636;</span><span class="np-text"><b>Case studies</b><small>Problem, decisions, outcome</small></span></a>
-          <a href="playground"><span class="np-glyph">&#9654;</span><span class="np-text"><b>Playground</b><small>Interactive, simulated demos</small></span></a>
-        </div>
-      </li>
-      <li class="nav-group">
-        <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="navExplore">Explore
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <div class="nav-panel" id="navExplore">
-          <a href="expertise"><span class="np-glyph">&#10022;</span><span class="np-text"><b>Expertise</b><small>Skills constellation</small></span></a>
-          <a href="command-center"><span class="np-glyph">&#9673;</span><span class="np-text"><b>Command center</b><small>What I'm building now</small></span></a>
-        </div>
-      </li>
+      <li><a href="projects">My Work</a></li>
       <li><a href="contact">Contact</a></li>
     </ul>
     <div class="nav-tools">
       <button class="icon-btn" data-open="palette" aria-label="Open command menu (Ctrl K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4" stroke-linecap="round"/></svg></button>
-      <button class="icon-btn" data-open="terminal" aria-label="Open developer terminal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m5 7 4 5-4 5M12 17h7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button class="icon-btn" data-open="settings" aria-label="Display settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" stroke-linecap="round"/></svg></button>
       <a class="btn btn-primary btn-sm nav-cta" href="contact" data-cta="nav">Let's collaborate <span class="arrow">→</span></a>
       <button class="icon-btn nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
     </div>
@@ -149,6 +130,7 @@
       </div>
     </div>
   </section>
+<section class="section"><div class="wrap"><h2>How it connects</h2><p class="wp-story">Computer Science teaches me how things work. Design helps me make them clear. Motion helps me show why they matter. I also work with cybersecurity, networking and CCTV installation.</p></div></section>
 </main>
 
 <footer class="site-footer">
@@ -171,7 +153,6 @@
 
 <script src="js/site.js?v=7" defer></script>
 <script src="js/nav.js?v=1" defer></script>
-<script src="js/bot.js?v=2" defer></script>
 <script src="js/home.js?v=2" defer></script>
 </body>
 </html>
