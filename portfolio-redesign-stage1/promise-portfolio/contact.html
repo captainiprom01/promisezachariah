@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="mint">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Contact &amp; Enquiries — Promise Captain Zachariah</title>
+<meta name="description" content="Start a project with Promise Captain Zachariah — web and full-stack development, UI/UX design, motion graphics, AI integration and creative work. Enquiry form, email, WhatsApp, LinkedIn and a shareable digital business card.">
+<meta name="theme-color" content="#05070c">
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" href="https://promisezachariah.vercel.app/contact">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://promisezachariah.vercel.app/contact">
+<meta property="og:title" content="Contact — Promise Captain Zachariah">
+<meta property="og:description" content="Tell me about the project and what you are trying to solve.">
+<meta property="og:image" content="https://promisezachariah.vercel.app/assets/cip-photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Contact — Promise Captain Zachariah">
+<meta name="twitter:description" content="Tell me about the project and what you are trying to solve.">
+<meta name="twitter:image" content="https://promisezachariah.vercel.app/assets/cip-photo.jpg">
+
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=13">
+<link rel="stylesheet" href="css/pages.css?v=5">
+<link rel="stylesheet" href="css/glass.css?v=2">
+<link rel="stylesheet" href="css/nav.css?v=2">
+<link rel="stylesheet" href="css/redesign.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="site-nav" id="siteNav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Promise Captain Zachariah — home">
+      <img class="brand-mark" src="assets/logo-mark.png" alt="" width="40" height="40">
+      <span class="brand-text"><b>Promise Captain Zachariah</b><span>Creative technologist</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Home</a></li>
+      <li><a href="about">About</a></li>
+      <li><a href="services">Services</a></li>
+      <li><a href="projects">My Work</a></li>
+      <li><a href="contact">Contact</a></li>
+    </ul>
+    <div class="nav-tools">
+      <button class="icon-btn" data-open="palette" aria-label="Open command menu (Ctrl K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4" stroke-linecap="round"/></svg></button>
+      <a class="btn btn-primary btn-sm nav-cta" href="#enquiry" data-cta="nav">Start an enquiry <span class="arrow">→</span></a>
+      <button class="icon-btn nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="nav-progress" id="navProgress" aria-hidden="true"></div>
+  </div>
+</nav>
+
+<main id="main">
+  <header class="page-hero">
+    <div class="wrap">
+      <div class="eyebrow">Contact</div>
+      <h1>Let's build something that works.</h1>
+      <p>Tell me what you are trying to solve. I’m open to full-stack development, UI/UX design and creative technology work.</p>
+    </div>
+  </header>
+
+  <section class="section-tight" id="enquiry" aria-labelledby="enquiry-title">
+    <div class="wrap">
+      <div class="contact-hero-grid">
+        <div class="form-panel reveal">
+          <h2 id="enquiry-title">Project enquiry</h2>
+          <p>I reply by email.</p>
+
+          <form class="enquiry-form" id="enquiryForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="enName">Full name <span class="req">*</span></label>
+                <input id="enName" name="name" autocomplete="name" maxlength="120" required aria-describedby="enNameErr">
+                <span class="err" id="enNameErr">Please enter your full name.</span>
+              </div>
+              <div class="field">
+                <label for="enEmail">Email <span class="req">*</span></label>
+                <input id="enEmail" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="enEmailErr">
+                <span class="err" id="enEmailErr">Enter a valid email address.</span>
+              </div>
+              <div class="field">
+                <label for="enCompany">Company / organisation</label>
+                <input id="enCompany" name="company" autocomplete="organization" maxlength="160">
+              </div>
+              <div class="field">
+                <label for="enCategory">Project category <span class="req">*</span></label>
+                <select id="enCategory" name="category" required aria-describedby="enCategoryErr">
+                  <option value="">Choose a category…</option>
+                  <option value="Web development">Web development</option>
+                  <option value="Full-stack development">Full-stack development</option>
+                  <option value="UI/UX &amp; product design">UI/UX &amp; product design</option>
+                  <option value="Mobile application">Mobile application</option>
+                  <option value="AI integration">AI integration</option>
+                  <option value="Cybersecurity">Cybersecurity</option>
+                  <option value="Networking &amp; infrastructure">Networking &amp; infrastructure</option>
+                  <option value="Branding &amp; graphic design">Branding &amp; graphic design</option>
+                  <option value="Motion graphics">Motion graphics</option>
+                  <option value="Photography &amp; cinematography">Photography &amp; cinematography</option>
+                  <option value="Something else">Something else</option>
+                </select>
+                <span class="err" id="enCategoryErr">Choose the closest category.</span>
+              </div>
+              <div class="field full">
+                <label for="enMessage">Project description <span class="req">*</span></label>
+                <textarea id="enMessage" name="message" rows="6" maxlength="5000" required aria-describedby="enMessageErr" placeholder="What are you building, who is it for, and what would success look like?"></textarea>
+                <span class="err" id="enMessageErr">Tell me a little more — at least 20 characters.</span>
+              </div>
+              <div class="field">
+                <label for="enBudget">Budget range</label>
+                <select id="enBudget" name="budget">
+                  <option value="">Prefer not to say</option>
+                  <option value="Under ₦150,000">Under ₦150,000</option>
+                  <option value="₦150,000 – ₦400,000">₦150,000 – ₦400,000</option>
+                  <option value="₦400,000 – ₦1,000,000">₦400,000 – ₦1,000,000</option>
+                  <option value="₦1,000,000+">₦1,000,000+</option>
+                  <option value="Not sure yet">Not sure yet</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="enTimeline">Expected timeline</label>
+                <select id="enTimeline" name="timeline">
+                  <option value="">Flexible</option>
+                  <option value="ASAP">As soon as possible</option>
+                  <option value="2–4 weeks">2–4 weeks</option>
+                  <option value="1–2 months">1–2 months</option>
+                  <option value="3+ months">3+ months</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="enContactMethod">Preferred contact</label>
+                <select id="enContactMethod" name="contactMethod">
+                  <option value="Email">Email</option>
+                  <option value="WhatsApp">WhatsApp</option>
+                  <option value="LinkedIn">LinkedIn</option>
+                  <option value="Video call">Video call</option>
+                </select>
+              </div>
+              <div class="hp" aria-hidden="true">
+                <label>Website<input name="website" tabindex="-1" autocomplete="off"></label>
+              </div>
+              <div class="field full">
+                <div id="captchaSlot"></div>
+              </div>
+              <div class="field full">
+                <div class="form-banner" id="formStatus" role="status" aria-live="polite"></div>
+              </div>
+              <div class="field full">
+                <div class="btn-row" style="justify-content:space-between">
+                  <button class="btn btn-primary" type="submit" id="enquirySubmit">Send enquiry <span class="arrow">→</span></button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="contact-side reveal">
+          <div class="biz-card">
+            <div class="biz-top">
+              <img src="assets/cip-photo.jpg" alt="Promise Captain Zachariah" width="64" height="64">
+              <div>
+                <b>Promise Captain Zachariah</b>
+                <small>Full-stack · UI/UX · Creative tech</small>
+              </div>
+            </div>
+            <div class="biz-mid">
+              <div class="biz-qr"><img src="assets/portfolio-qr.png" alt="QR code linking to Promise Captain Zachariah's portfolio" width="92" height="92"></div>
+              <p>Scan to open this portfolio, save the contact card, or share it with someone who needs a builder.</p>
+            </div>
+            <div class="biz-actions">
+              <a class="btn btn-primary btn-sm" href="/api/vcard">Download vCard <span aria-hidden="true">↓</span></a>
+              <button class="btn btn-sm" data-copy="https://promisezachariah.vercel.app/">Copy portfolio link</button>
+            </div>
+          </div>
+
+          <div class="contact-cards">
+            <div class="contact-card">
+              <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
+              <a href="mailto:promisecaptainzachariah@gmail.com"><b>Email</b><small>promisecaptainzachariah@gmail.com</small></a>
+              <button class="icon-btn copy" data-copy="promisecaptainzachariah@gmail.com" aria-label="Copy email address">⧉</button>
+            </div>
+            <a class="contact-card" href="https://wa.me/2349067796989" target="_blank" rel="noopener noreferrer">
+              <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/></svg></span>
+              <span><b>WhatsApp</b><small>+234 906 779 6989</small></span>
+            </a>
+            <a class="contact-card" href="https://github.com/captainiprom01" target="_blank" rel="noopener noreferrer">
+              <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19c-4 1.5-4-2-5.5-2.5M16 19v-3.2a2.8 2.8 0 0 0-.8-2.2c2.6-.3 5.3-1.3 5.3-5.8a4.5 4.5 0 0 0-1.2-3.1 4.2 4.2 0 0 0-.1-3.1s-1-.3-3.3 1.2a11.4 11.4 0 0 0-6 0C8.6 1.3 7.6 1.6 7.6 1.6a4.2 4.2 0 0 0-.1 3.1A4.5 4.5 0 0 0 6.3 7.8c0 4.4 2.7 5.5 5.3 5.8a2.8 2.8 0 0 0-.8 2.2V19"/></svg></span>
+              <span><b>GitHub</b><small>github.com/captainiprom01</small></span>
+            </a>
+            <a class="contact-card" href="https://linkedin.com/in/promise-captain-zachariah" target="_blank" rel="noopener noreferrer">
+              <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7.5 10v6M7.5 7.5v.1M11.5 16v-3.5a2 2 0 0 1 4 0V16M11.5 10v1"/></svg></span>
+              <span><b>LinkedIn</b><small>Promise Captain Zachariah</small></span>
+            </a>
+          </div>
+
+          <div class="contact-cards">
+            <a class="contact-card" href="assets/resume.pdf" data-resume download="Promise-Captain-Zachariah-CV.pdf">
+              <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg></span>
+              <span><b>Résumé</b><small>PDF · view or download</small></span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq reveal">
+        <details>
+          <summary>What kind of projects do you take on?</summary>
+          <p>Web applications, full-stack products, UI/UX design and interface work, AI integration, plus networking, CCTV, motion graphics and creative media. If an area is still growing, the services section says so plainly rather than overclaiming.</p>
+        </details>
+        <details>
+          <summary>How does a typical project run?</summary>
+          <p>Frame the problem, design the flow, build the system, test it against the real task, then ship and refine. You get a working build, not just a mockup — and design files when design is the deliverable.</p>
+        </details>
+        <details>
+          <summary>Are you available for full-time roles?</summary>
+          <p>Yes — open to entry-level roles, internships and freelance projects, remote from Abuja. The enquiry form works for roles too; choose the closest category and mention it in the description.</p>
+        </details>
+        <details>
+          <summary>What happens after I submit the form?</summary>
+          <p>The enquiry is saved to a secure database and, when email credentials are configured, a notification is sent. You will get a reference number immediately — that is a real save, not a fake success message.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="f-brand"><img class="brand-mark brand-dp" src="assets/cip-photo.jpg" alt="" aria-hidden="true" loading="lazy"><strong>Promise Captain Zachariah</strong></div>
+        <p>Full-stack developer, UI/UX designer and creative technologist in Abuja, Nigeria.</p>
+      </div>
+      <div class="f-col">
+        <h4>Explore</h4>
+        <a href="projects">Projects</a>
+        <a href="case-studies">Case studies</a>
+        <a href="playground">Playground</a>
+      </div>
+      <div class="f-col">
+        <h4>Elsewhere</h4>
+        <a href="https://github.com/captainiprom01" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://linkedin.com/in/promise-captain-zachariah" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href="privacy">Privacy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Promise Captain Zachariah</span>
+      <span class="live"><i></i> Abuja <span id="localClock">--:--</span> WAT</span>
+      <button class="btn btn-quiet btn-sm" data-open="settings" type="button">Preferences</button>
+    </div>
+  </div>
+</footer>
+
+<script src="js/site.js?v=7" defer></script>
+<script src="js/nav.js?v=1" defer></script>
+<script src="js/contact.js?v=7" defer></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="mint">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Projects — Promise Captain Zachariah</title>
+<meta name="description" content="Explore selected projects by Promise Captain Zachariah: product interfaces, full-stack systems, POS software, IoT dashboards, payment products and creative technology experiments.">
+<meta name="theme-color" content="#05070c">
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" href="https://promisezachariah.vercel.app/projects">
+<meta property="og:site_name" content="Promise Captain Zachariah">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://promisezachariah.vercel.app/projects">
+<meta property="og:title" content="Projects — Promise Captain Zachariah">
+<meta property="og:description" content="Explore selected projects by Promise Captain Zachariah: product interfaces, full-stack systems, POS software, IoT dashboards, payment products and creative technology experiments.">
+<meta property="og:image" content="https://promisezachariah.vercel.app/assets/cip-photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Projects — Promise Captain Zachariah">
+<meta name="twitter:description" content="Explore selected projects by Promise Captain Zachariah: product interfaces, full-stack systems, POS software, IoT dashboards, payment products and creative technology experiments.">
+<meta name="twitter:image" content="https://promisezachariah.vercel.app/assets/cip-photo.jpg">
+
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=15">
+<link rel="stylesheet" href="css/pages.css?v=6">
+<link rel="stylesheet" href="css/glass.css?v=2">
+<link rel="stylesheet" href="css/nav.css?v=2">
+<link rel="stylesheet" href="css/work.css?v=1">
+<meta name="keywords" content="Promise Captain Zachariah projects, full-stack projects, UI/UX case studies, POS software, creative technology">
+<link rel="stylesheet" href="css/redesign.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="site-nav" id="siteNav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Promise Captain Zachariah — home">
+      <img class="brand-mark" src="assets/logo-mark.png" alt="" width="40" height="40">
+      <span class="brand-text"><b>Promise Captain Zachariah</b><span>Creative technologist</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Home</a></li>
+      <li><a href="about">About</a></li>
+      <li><a href="services">Services</a></li>
+      <li><a href="projects">My Work</a></li>
+      <li><a href="contact">Contact</a></li>
+    </ul>
+    <div class="nav-tools">
+      <button class="icon-btn" data-open="palette" aria-label="Open command menu (Ctrl K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4" stroke-linecap="round"/></svg></button>
+      <a class="btn btn-primary btn-sm nav-cta" href="contact" data-cta="nav">Let's collaborate <span class="arrow">→</span></a>
+      <button class="icon-btn nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="nav-progress" id="navProgress" aria-hidden="true"></div>
+  </div>
+</nav>
+
+<main id="main" class="page-work">
+  <header class="page-hero">
+    <div class="wrap">
+      <div class="eyebrow">Projects</div>
+      <h1>Systems, interfaces &amp; experiments.</h1>
+      <p>Filter by discipline, search by name or technology, and open any project for its problem, approach and real status. Prototypes and design concepts are labelled as such.</p>
+      <div class="hero-meta">
+        <span class="status live">Live products</span>
+        <span class="status completed">Completed builds</span>
+        <span class="status in-development">In development</span>
+        <span class="status prototype">Prototypes</span>
+        <span class="status design-concept">Design concepts</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="section-tight" aria-labelledby="all-work">
+    <div class="wrap">
+      <h2 id="all-work" class="sr-only">All projects</h2>
+      <div class="filter-bar" role="group" aria-label="Filter projects">
+        <div class="search-field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4" stroke-linecap="round"/></svg>
+          <input type="search" id="projectSearch" placeholder="Search projects, tools, categories…" aria-label="Search projects" autocomplete="off">
+        </div>
+        <div class="filter-chips" id="filterChips" role="group" aria-label="Project categories">
+          <button class="chip on" data-filter="all">All work <span class="count" data-count-for="all"></span></button>
+          <button class="chip" data-filter="web">Web applications <span class="count" data-count-for="web"></span></button>
+          <button class="chip" data-filter="mobile">Mobile applications <span class="count" data-count-for="mobile"></span></button>
+          <button class="chip" data-filter="design">UI/UX design <span class="count" data-count-for="design"></span></button>
+          <button class="chip" data-filter="ai-iot">AI &amp; IoT <span class="count" data-count-for="ai-iot"></span></button>
+          <button class="chip" data-filter="fintech">Fintech <span class="count" data-count-for="fintech"></span></button>
+          <button class="chip" data-filter="creative">Creative <span class="count" data-count-for="creative"></span></button>
+          <button class="chip" data-filter="motion">Motion graphics <span class="count" data-count-for="motion"></span></button>
+          <button class="chip" data-filter="infrastructure">Infrastructure &amp; security <span class="count" data-count-for="infrastructure"></span></button>
+        </div>
+      </div>
+
+      <div class="results-bar">
+        <span id="resultCount" class="mono">Loading projects…</span>
+        <label class="sort-field">Sort
+          <select id="projectSort">
+            <option value="featured">Featured first</option>
+            <option value="az">A → Z</option>
+            <option value="newest">Newest</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="project-grid" id="projectGrid" aria-live="polite">
+        <noscript><p class="muted">Browse SmartTank IoT, KinvoHub, Seepoint, TrustPay, Duka &amp; Vendora, POS, EasyTp, ChopNow and more.</p></noscript>
+      </div>
+      <div class="empty-state" id="projectEmpty" hidden>
+        <b>No project matches that</b>
+        Try a different search term or clear the category filter.
+      </div>
+      <p class="work-note">Projects marked design concept or prototype are not live production systems. Simulated demos run in isolation from any real data.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="f-brand"><img class="brand-mark brand-dp" src="assets/cip-photo.jpg" alt="" aria-hidden="true" loading="lazy"><strong>Promise Captain Zachariah</strong></div>
+        <p>Full-stack developer, UI/UX designer and creative technologist in Abuja, Nigeria. Designing experiences and engineering the systems behind them.</p>
+      </div>
+      <div class="f-col">
+        <h4>Explore</h4>
+        <a href="/">Home</a>
+        <a href="case-studies">Case studies</a>
+        <a href="playground">Playground</a>
+        <a href="command-center">Command center</a>
+      </div>
+      <div class="f-col">
+        <h4>Elsewhere</h4>
+        <a href="https://github.com/captainiprom01" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://linkedin.com/in/promise-captain-zachariah" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href="https://wa.me/2349067796989" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+        <a href="assets/resume.pdf" data-resume download="Promise-Captain-Zachariah-CV.pdf">Résumé ↓</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Promise Captain Zachariah</span>
+      <span class="live"><i></i> Abuja <span id="localClock">--:--</span> WAT</span>
+      <button class="btn btn-quiet btn-sm" data-open="settings" type="button">Preferences</button>
+    </div>
+  </div>
+</footer>
+
+<script src="js/site.js?v=7" defer></script>
+<script src="js/nav.js?v=1" defer></script>
+<script src="js/projects.js?v=5" defer></script>
+</body>
+</html>
