@@ -52,3 +52,25 @@ html[data-theme="light"] .project-grid .project-card{grid-column:span 6;border-r
 html[data-theme="light"] .project-grid .project-card:hover{transform:translateY(-6px);background:#A7C9BE}
 html[data-theme="light"] .project-grid .project-card:nth-child(3n+2):hover{background:#D9D5E9}
 @media(max-width:760px){.wp-service{grid-template-columns:1fr;gap:16px}.wp-service:nth-child(even) img{order:0}html[data-theme="light"] .project-grid .project-card{grid-column:1/-1}}
+
+/* stage 3: transitions, cinema, contact sheet */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:wp-out .25s ease both}
+::view-transition-new(root){animation:wp-in .45s ease both}
+@keyframes wp-out{to{opacity:0;transform:translateY(-16px)}}
+@keyframes wp-in{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.wp-cinema{background:#101820;padding:72px 0}
+.wp-cinema .wrap{display:grid;grid-template-columns:3fr 2fr;gap:40px;align-items:center}
+html body .wp-cinema h2{color:#F7F7F3;font-size:clamp(2rem,4.5vw,3.5rem)}
+.wp-cinema p{color:#A7C9BE}
+.wp-cinema .btn{color:#F7F7F3;border-color:#A7C9BE}
+.wp-cinema video{width:100%;max-width:340px;justify-self:center;border-radius:6px}
+html body .graphic-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;background:#101820;padding:14px;border-radius:6px}
+html body .graphic-gallery>*{grid-column:auto;grid-row:auto;aspect-ratio:4/5;margin:0;overflow:hidden}
+html body .graphic-gallery img{width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){.wp-cinema .wrap{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+html body .assistant-launch span{display:none}html body .assistant-launch{padding:6px;min-width:0;border-radius:50%}
+
+/* never leave content invisible while waiting for a scroll effect */
+html body .reveal{opacity:1;transform:none;visibility:visible}

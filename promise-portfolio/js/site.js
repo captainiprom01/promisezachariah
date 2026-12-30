@@ -1,3 +1,16 @@
+/* if the live API is down, slow or empty, show the content saved with the site */
+(function () {
+  var real = window.fetch.bind(window);
+  window.fetch = function (url, opts) {
+    var key = url === '/api/knowledge' ? 'process' : url === '/api/projects' ? 'projects' : null;
+    if (!key || (opts && opts.method && opts.method !== 'GET')) return real(url, opts);
+    var live = real(url, opts).then(function (r) {
+      return r.clone().json().then(function (d) { if (!r.ok || !d[key] || !d[key].length) throw new Error('empty'); return r; });
+    });
+    var limit = new Promise(function (_, no) { setTimeout(no, 6000); });
+    return Promise.race([live, limit]).catch(function () { return real('/data/portfolio.json'); });
+  };
+})();
 /* ==========================================================================
    PROMISE ZACHARIAH — shared experience layer
    Nav, reveal, settings, terminal, command palette, PZ ASSISTANT, analytics.
